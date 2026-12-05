@@ -1,0 +1,248 @@
+﻿<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px; height: 1920px; background: #F4F1EA;
+      position: relative; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #111111;
+    }
+    #cam { position: absolute; inset: 0; width: 1080px; height: 1920px; transform-origin: 50% 48%; }
+    .paper-grid {
+      position: absolute; inset: -120px;
+      background-image: linear-gradient(rgba(17,17,17,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(17,17,17,0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark { position: absolute; top: 360px; left: -40px; font-size: 210px; font-weight: 900; color: rgba(6,78,59,0.055); white-space: nowrap; pointer-events: none; }
+    .watermark-2 { position: absolute; top: 960px; left: 40px; font-size: 185px; font-weight: 900; color: rgba(217,43,43,0.05); white-space: nowrap; pointer-events: none; }
+    .top-pill {
+      position: absolute; top: 190px; left: 96px;
+      background: #064E3B; color: #F2A51C; font-family: 'JetBrainsMono', monospace; font-weight: 800; font-size: 26px;
+      padding: 10px 22px; border: 4px solid #111111; border-radius: 12px; box-shadow: 6px 6px 0 #111111;
+    }
+    .headline-wrap { position: absolute; top: 274px; left: 96px; width: 888px; }
+    .headline-big { font-size: 76px; font-weight: 900; line-height: 0.98; letter-spacing: -0.02em; text-transform: uppercase; color: #111111; }
+    .headline-big .red { color: #D92B2B; }
+    .headline-big .gold-bg { display: inline-block; background: #F2A51C; color: #111111; padding: 2px 16px; border: 4px solid #111111; box-shadow: 6px 6px 0 #111111; }
+
+    .beach-card {
+      position: absolute; top: 470px; left: 96px; width: 520px; height: 670px;
+      background: #041E16; border: 5px solid #111111; border-radius: 18px; padding: 12px;
+      box-shadow: 10px 10px 0 #111111; overflow: hidden;
+    }
+    #beach-cv-1 { width: 100%; height: 575px; border-radius: 10px; border: 3px solid #111111; display: block; }
+    .card-tag {
+      margin-top: 10px; display: flex; justify-content: space-between; align-items: center;
+      font-family: 'JetBrainsMono', monospace; font-weight: 800; font-size: 24px; color: #FFFFFF;
+    }
+    .card-tag .amt { background: #F2A51C; color: #111111; padding: 3px 12px; border-radius: 8px; }
+
+    .stamp-speed {
+      position: absolute; top: 1175px; left: 96px;
+      background: #D92B2B; color: #FFFFFF; font-size: 46px; font-weight: 900; padding: 14px 28px;
+      border: 5px solid #111111; border-radius: 14px; box-shadow: 8px 8px 0 #111111; opacity: 0; z-index: 8;
+    }
+
+    .raja-rig { position: absolute; left: 540px; top: 580px; width: 480px; height: 820px; z-index: 6; transform-origin: 50% 85%; }
+    .raja-head-wrap { position: absolute; left: 115px; top: 0px; width: 250px; height: 308px; transform-origin: 50% 86%; z-index: 4; }
+    .raja-head-wrap img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0,0,0,0.22)); }
+    .raja-body-svg { position: absolute; left: 0; top: 245px; width: 480px; height: 575px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-01-hook" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm1" class="watermark" data-layout-ignore="true">4 KM BEACH</div>
+      <div id="wm2" class="watermark-2" data-layout-ignore="true">100 KM/H</div>
+
+      <div class="top-pill">KERALA IN FRAME · BEACH PHYSICS</div>
+      <div class="headline-wrap">
+        <div class="headline-big">
+          <span class="gold-bg">4 KM</span> SAND<br/>
+          <span class="red">100 KM/H</span> DRIVE?!
+        </div>
+      </div>
+
+      <div id="beach-card" class="beach-card">
+        <canvas id="beach-cv-1" width="490" height="575"></canvas>
+        <div class="card-tag">
+          <span>MUZHAPPILANGAD</span>
+          <span id="speed-tag" class="amt">0 KM/H</span>
+        </div>
+      </div>
+
+      <div id="stamp-speed" class="stamp-speed">ZERO TIRE SINK!</div>
+
+      <div id="raja" class="raja-rig">
+        <div id="raja-head" class="raja-head-wrap">
+          <img src="assets/images/honey_bhasi_head.png" alt="Honey Bhasi" />
+        </div>
+        <svg class="raja-body-svg" viewBox="0 0 480 575">
+          <g id="leg-l">
+            <path d="M 205 250 L 185 375 L 175 490" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="158" cy="496" rx="34" ry="14" fill="#111111"/>
+          </g>
+          <g id="leg-r">
+            <path d="M 275 250 L 298 375 L 308 490" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="326" cy="496" rx="34" ry="14" fill="#111111"/>
+          </g>
+          <g id="arm-l">
+            <path d="M 156 116 L 96 146 L 66 76" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="63" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="arm-r">
+            <path d="M 324 116 L 386 146 L 414 76" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="417" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="torso">
+            <path d="M 155 55 Q 170 35 205 32 Q 240 48 275 32 Q 310 35 325 55 L 348 118 L 310 132 L 304 260 Q 240 272 176 260 L 170 132 L 132 118 Z"
+                  fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M 206 38 Q 240 82 274 38" stroke="#064E3B" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const cv = document.getElementById("beach-cv-1");
+      const ctx = cv.getContext("2d");
+      const speedTag = document.getElementById("speed-tag");
+      const state = { t: 0 };
+
+      function drawCar(x, y, s, col, sinkY, tilt) {
+        ctx.save();
+        ctx.translate(x, y + sinkY);
+        ctx.rotate(tilt);
+        ctx.scale(s, s);
+        // Shadow
+        ctx.fillStyle = "rgba(35,28,55,0.35)";
+        ctx.beginPath(); ctx.ellipse(0, 22, 64, 12, 0, 0, Math.PI * 2); ctx.fill();
+        // Body
+        ctx.fillStyle = col; ctx.strokeStyle = "#111"; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(-55, -18, 110, 32, 8); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(-34, -40, 62, 24, 7); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#5ba4d6";
+        ctx.beginPath(); ctx.roundRect(-26, -35, 46, 16, 4); ctx.fill(); ctx.stroke();
+        // Wheels
+        for (const wx of [-32, 32]) {
+          ctx.fillStyle = "#1a1a22"; ctx.beginPath(); ctx.arc(wx, 14, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#eee"; ctx.beginPath(); ctx.arc(wx, 14, 6, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function renderBeach() {
+        const t = state.t;
+        const W = 490, H = 575;
+        // Realistic sky gradient
+        const sky = ctx.createLinearGradient(0, 0, 0, 220);
+        sky.addColorStop(0, "#2563eb"); sky.addColorStop(1, "#bae6fd");
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, W, 220);
+
+        // Ocean with animated wave bands
+        const sea = ctx.createLinearGradient(0, 210, 0, 350);
+        sea.addColorStop(0, "#0369a1"); sea.addColorStop(1, "#06b6d4");
+        ctx.fillStyle = sea; ctx.fillRect(0, 210, W, 145);
+
+        // Foam crests
+        ctx.strokeStyle = "rgba(255,255,255,0.85)"; ctx.lineWidth = 4;
+        for (let i = 0; i < 4; i++) {
+          const wy = 240 + i * 26 + Math.sin(t * 2.5 + i) * 5;
+          ctx.beginPath();
+          for (let x = 0; x <= W; x += 20) {
+            const yy = wy + Math.sin(x * 0.03 + t * 3 + i) * 4;
+            if (x === 0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+          }
+          ctx.stroke();
+        }
+
+        // Wet reflective packed sand + dry upper sand
+        const wet = ctx.createLinearGradient(0, 345, 0, 455);
+        wet.addColorStop(0, "#9a7b4f"); wet.addColorStop(1, "#c4a36e");
+        ctx.fillStyle = wet; ctx.fillRect(0, 345, W, 115);
+        ctx.fillStyle = "#e8cf9a"; ctx.fillRect(0, 460, W, 115);
+
+        // Swaying coconut palms on horizon
+        for (let p = 0; p < 5; p++) {
+          const px = 45 + p * 95, py = 225;
+          ctx.strokeStyle = "#5c3a21"; ctx.lineWidth = 7;
+          ctx.beginPath(); ctx.moveTo(px, py); ctx.quadraticCurveTo(px + 12, py - 55, px + 18 + Math.sin(t * 2 + p) * 4, py - 105); ctx.stroke();
+          ctx.fillStyle = "#15803d";
+          const tx = px + 18 + Math.sin(t * 2 + p) * 4, ty = py - 105;
+          for (let a = 0; a < 5; a++) {
+            ctx.beginPath(); ctx.ellipse(tx + Math.cos(a * 1.2) * 20, ty + Math.sin(a * 1.2) * 8, 22, 6, a * 0.6, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+
+        // Crowded beachgoers silhouettes on dry sand
+        for (let c = 0; c < 9; c++) {
+          const cx = 35 + c * 52, cy = 495 + (c % 2) * 16;
+          ctx.fillStyle = "#111"; ctx.beginPath(); ctx.arc(cx, cy - 18, 6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = ["#ef4444", "#eab308", "#10b981", "#3b82f6"][c % 4];
+          ctx.fillRect(cx - 5, cy - 11, 10, 16);
+        }
+
+        if (t < 4.27) {
+          // Dry sand sink!
+          const sink = Math.min(18, t * 8);
+          drawCar(245, 495, 1.35, "#D92B2B", sink, 0.12);
+          speedTag.textContent = "STUCK · 0 KM/H";
+        } else {
+          // 100 km/h convoy of cars cruising on wet sand!
+          const dt = t - 4.27;
+          const x1 = ((dt * 340) % 720) - 110;
+          const x2 = ((dt * 280 + 240) % 720) - 110;
+          const x3 = ((dt * 310 + 480) % 720) - 110;
+          drawCar(x2, 385, 0.95, "#F2A51C", 0, 0);
+          drawCar(x3, 398, 1.05, "#064E3B", 0, 0);
+          drawCar(x1, 412, 1.25, "#D92B2B", 0, 0);
+          // Water spray behind red car
+          ctx.fillStyle = "rgba(255,255,255,0.75)";
+          for (let s = 0; s < 6; s++) {
+            ctx.beginPath(); ctx.arc(x1 - 58 - s * 10, 422 - (s % 3) * 6, 4 + (s % 2) * 3, 0, Math.PI * 2); ctx.fill();
+          }
+          speedTag.textContent = "100 KM/H";
+        }
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const AL = "152 124", AR = "328 124", LL = "205 252", LR = "275 252";
+
+      tl.to(state, { t: 8.71, duration: 8.71, ease: "none", onUpdate: renderBeach }, 0);
+      tl.to("#wm1", { x: -140, duration: 8.71, ease: "none" }, 0);
+      tl.to("#wm2", { x: 110, duration: 8.71, ease: "none" }, 0);
+      tl.fromTo("#cam", { scale: 1.05 }, { scale: 1.0, duration: 0.6, ease: "power3.out" }, 0);
+
+      // Raja energetic hop & gesture on Hook
+      tl.to("#raja", { y: -24, duration: 0.14, ease: "power2.out" }, 0.08);
+      tl.to("#raja", { y: 0, duration: 0.16, ease: "power2.in" }, 0.22);
+      tl.to("#raja-head", { rotation: -10, duration: 0.15 }, 0.08);
+      tl.to("#raja-head", { rotation: 9, duration: 0.16 }, 0.23);
+      tl.to("#arm-l", { rotation: -32, svgOrigin: AL, duration: 0.20, ease: "back.out(1.7)" }, 0.10);
+      tl.to("#arm-r", { rotation: -20, svgOrigin: AR, duration: 0.20, ease: "back.out(1.7)" }, 0.10);
+
+      // 4.27s: Car rockets past! Camera punch + Stamp slam + Raja cheer kick
+      tl.to("#cam", { scale: 1.06, x: 20, y: -15, duration: 0.35, ease: "power3.out" }, 4.27);
+      tl.fromTo("#stamp-speed", { opacity: 0, scale: 1.6, rotation: -14 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.22, ease: "power4.out" }, 4.40);
+      tl.to("#cam", { x: -14, y: 10, duration: 0.05 }, 4.42);
+      tl.to("#cam", { x: 0, y: 0, scale: 1.02, duration: 0.16, ease: "power2.out" }, 4.47);
+      tl.to("#raja", { y: -28, duration: 0.14, ease: "power2.out" }, 4.40);
+      tl.to("#raja", { y: 0, duration: 0.16, ease: "power2.in" }, 4.54);
+      tl.to("#leg-l", { rotation: 14, svgOrigin: LL, duration: 0.16 }, 4.40);
+      tl.to("#leg-r", { rotation: -14, svgOrigin: LR, duration: 0.16 }, 4.40);
+      tl.to("#leg-l", { rotation: 0, svgOrigin: LL, duration: 0.18 }, 4.70);
+      tl.to("#leg-r", { rotation: 0, svgOrigin: LR, duration: 0.18 }, 4.70);
+      tl.to("#arm-r", { rotation: -35, svgOrigin: AR, duration: 0.18 }, 4.45);
+      tl.to("#raja-head", { rotation: -8, duration: 0.18 }, 6.20);
+      tl.to("#raja-head", { rotation: 7, duration: 0.20 }, 7.10);
+
+      renderBeach();
+      window.__timelines["scene-01-hook"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

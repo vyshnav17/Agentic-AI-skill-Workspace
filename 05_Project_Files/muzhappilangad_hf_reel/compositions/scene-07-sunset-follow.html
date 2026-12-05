@@ -1,0 +1,158 @@
+﻿<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root { width: 1080px; height: 1920px; background: #F4F1EA; position: relative; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #111111; }
+    #cam { position: absolute; inset: 0; width: 1080px; height: 1920px; transform-origin: 50% 48%; }
+    .paper-grid {
+      position: absolute; inset: -120px;
+      background-image: linear-gradient(rgba(17,17,17,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(17,17,17,0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark { position: absolute; top: 340px; left: -30px; font-size: 185px; font-weight: 900; color: rgba(242,165,28,0.09); white-space: nowrap; pointer-events: none; }
+    .top-pill {
+      position: absolute; top: 190px; left: 96px;
+      background: #064E3B; color: #F2A51C; font-family: 'JetBrainsMono', monospace; font-weight: 800; font-size: 26px;
+      padding: 10px 22px; border: 4px solid #111111; border-radius: 12px; box-shadow: 6px 6px 0 #111111;
+    }
+    .sunset-card {
+      position: absolute; top: 280px; left: 96px; width: 888px; height: 610px;
+      background: #041E16; border: 5px solid #111111; border-radius: 20px; padding: 14px;
+      box-shadow: 12px 12px 0 #111111;
+    }
+    #sun-cv { width: 100%; height: 505px; border-radius: 12px; border: 3px solid #111111; display: block; }
+    .bar-lbl {
+      margin-top: 10px; display: flex; justify-content: space-between; align-items: center;
+      font-family: 'JetBrainsMono', monospace; font-weight: 800; font-size: 24px; color: #FFFFFF;
+    }
+    .bar-lbl .gold { background: #F2A51C; color: #111111; padding: 4px 14px; border-radius: 8px; }
+
+    /* Follow Card */
+    .follow-card {
+      position: absolute; top: 940px; left: 96px; width: 510px;
+      background: #064E3B; color: #FFFFFF; border: 5px solid #111111; border-radius: 22px; padding: 26px;
+      box-shadow: 10px 10px 0 #111111; opacity: 0;
+    }
+    .follow-top { display: flex; align-items: center; gap: 18px; }
+    .follow-top img { width: 86px; height: 86px; border-radius: 999px; border: 4px solid #F2A51C; object-fit: cover; }
+    .follow-handle { font-family: 'JetBrainsMono', monospace; font-size: 32px; font-weight: 900; color: #F2A51C; }
+    .follow-sub { font-size: 22px; font-weight: 700; color: #e2e8f0; margin-top: 4px; }
+    .follow-btn {
+      margin-top: 20px; background: #F2A51C; color: #111111; font-size: 30px; font-weight: 900;
+      text-align: center; padding: 14px 20px; border: 4px solid #111111; border-radius: 14px; box-shadow: 5px 5px 0 #111111;
+    }
+
+    .raja-rig { position: absolute; left: 585px; top: 780px; width: 450px; height: 740px; z-index: 6; transform-origin: 50% 85%; }
+    .raja-head-wrap { position: absolute; left: 105px; top: 0px; width: 240px; height: 295px; transform-origin: 50% 86%; z-index: 4; }
+    .raja-head-wrap img { width: 100%; height: 100%; object-fit: contain; }
+    .raja-body-svg { position: absolute; left: 0; top: 235px; width: 480px; height: 575px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-07-sunset-follow" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm1" class="watermark" data-layout-ignore="true">NATURAL HWY</div>
+      <div class="top-pill">4 KM NATURAL HIGHWAY</div>
+
+      <div class="sunset-card">
+        <canvas id="sun-cv" width="854" height="505"></canvas>
+        <div class="bar-lbl">
+          <span>MUZHAPPILANGAD SUNSET CRUISE</span>
+          <span class="gold">FOLLOW FOR PART 2</span>
+        </div>
+      </div>
+
+      <div id="follow-card" class="follow-card">
+        <div class="follow-top">
+          <img src="assets/images/keralainframe_dp.png" alt="@keralainframe" />
+          <div>
+            <div class="follow-handle">@keralainframe</div>
+            <div class="follow-sub">Kerala Physics · Business · Culture</div>
+          </div>
+        </div>
+        <div class="follow-btn">FOLLOW &amp; SAVE REEL</div>
+      </div>
+
+      <div id="raja" class="raja-rig">
+        <div id="raja-head" class="raja-head-wrap">
+          <img src="assets/images/honey_bhasi_head.png" alt="Honey Bhasi" />
+        </div>
+        <svg class="raja-body-svg" viewBox="0 0 480 575">
+          <g id="leg-l"><path d="M 205 250 L 185 375 L 175 490" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/><ellipse cx="158" cy="496" rx="34" ry="14" fill="#111111"/></g>
+          <g id="leg-r"><path d="M 275 250 L 298 375 L 308 490" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/><ellipse cx="326" cy="496" rx="34" ry="14" fill="#111111"/></g>
+          <g id="arm-l"><path d="M 156 116 L 96 146 L 66 76" stroke="#111111" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="63" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/></g>
+          <g id="arm-r"><path d="M 324 116 L 386 146 L 414 76" stroke="#111111" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="417" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/></g>
+          <g id="torso">
+            <path d="M 155 55 Q 170 35 205 32 Q 240 48 275 32 Q 310 35 325 55 L 348 118 L 310 132 L 304 260 Q 240 272 176 260 L 170 132 L 132 118 Z" fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M 206 38 Q 240 82 274 38" stroke="#064E3B" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const cv = document.getElementById("sun-cv");
+      const ctx = cv.getContext("2d");
+      const state = { t: 0 };
+
+      function drawSunset() {
+        const t = state.t;
+        const W = 854, H = 505;
+        const sky = ctx.createLinearGradient(0, 0, 0, 220);
+        sky.addColorStop(0, "#6a4f8c"); sky.addColorStop(0.55, "#e8967c"); sky.addColorStop(1, "#ffd08a");
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, W, 220);
+
+        // Glowing sun disc
+        ctx.fillStyle = "#ffcf9e";
+        ctx.beginPath(); ctx.arc(620, 185, 58, 0, Math.PI * 2); ctx.fill();
+
+        // Golden sea
+        const sea = ctx.createLinearGradient(0, 210, 0, 325);
+        sea.addColorStop(0, "#1e3a6e"); sea.addColorStop(1, "#d97757");
+        ctx.fillStyle = sea; ctx.fillRect(0, 210, W, 115);
+
+        // Mirror-like wet sand highway
+        const wet = ctx.createLinearGradient(0, 320, 0, H);
+        wet.addColorStop(0, "#d97706"); wet.addColorStop(1, "#78350f");
+        ctx.fillStyle = wet; ctx.fillRect(0, 320, W, H - 320);
+
+        // Convoy of cars cruising into sunset
+        const cols = ["#D92B2B", "#F2A51C", "#064E3B", "#2563eb"];
+        for (let i = 0; i < 4; i++) {
+          const cx = ((t * 140 + i * 210) % 980) - 60;
+          const cy = 365 + i * 28;
+          ctx.fillStyle = "rgba(45,25,65,0.45)";
+          ctx.beginPath(); ctx.ellipse(cx - 25, cy + 18, 52, 10, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = cols[i]; ctx.strokeStyle = "#111"; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.roundRect(cx - 42, cy - 14, 84, 24, 6); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.roundRect(cx - 26, cy - 30, 48, 18, 5); ctx.fill(); ctx.stroke();
+        }
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const AL = "152 124", AR = "328 124";
+      tl.to(state, { t: 9.20, duration: 9.20, ease: "none", onUpdate: drawSunset }, 0);
+      tl.to("#wm1", { x: -130, duration: 9.20, ease: "none" }, 0);
+      tl.fromTo("#cam", { scale: 1.04 }, { scale: 1.0, duration: 0.8, ease: "power2.out" }, 0);
+
+      // Follow card pop-in + Raja wave
+      tl.fromTo("#follow-card", { opacity: 0, y: 50, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.40, ease: "back.out(1.7)" }, 3.20);
+      tl.to("#raja", { y: -24, duration: 0.14 }, 3.30);
+      tl.to("#raja", { y: 0, duration: 0.16 }, 3.44);
+      tl.to("#arm-r", { rotation: -35, svgOrigin: AR, duration: 0.16 }, 3.30);
+      tl.to("#arm-r", { rotation: 10, svgOrigin: AR, duration: 0.16 }, 3.46);
+      tl.to("#arm-r", { rotation: -32, svgOrigin: AR, duration: 0.16 }, 3.62);
+      tl.to("#arm-l", { rotation: -24, svgOrigin: AL, duration: 0.20 }, 3.35);
+      tl.to("#raja-head", { rotation: 8, duration: 0.2 }, 3.5);
+      tl.to("#raja-head", { rotation: -6, duration: 0.2 }, 6.0);
+
+      drawSunset();
+      window.__timelines["scene-07-sunset-follow"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

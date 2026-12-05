@@ -1,0 +1,202 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      background: #F4F1EA;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+      color: #111111;
+    }
+    #cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 48%;
+    }
+    .paper-grid {
+      position: absolute;
+      inset: -120px;
+      background-image:
+        linear-gradient(rgba(17, 17, 17, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark {
+      position: absolute;
+      top: 400px;
+      left: -40px;
+      font-size: 190px;
+      font-weight: 900;
+      color: rgba(6, 78, 59, 0.055);
+      white-space: nowrap;
+    }
+    .car-card {
+      position: absolute;
+      top: 196px;
+      left: 112px;
+      width: 450px;
+      background: #042F2E;
+      border: 5px solid #111111;
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: 12px 12px 0 #111111;
+    }
+    .car-card img { width: 100%; height: 560px; object-fit: cover; border-radius: 12px; display: block; }
+    .rule-badge {
+      position: absolute;
+      top: 805px;
+      left: 112px;
+      width: 450px;
+      background: #F2A51C;
+      color: #111111;
+      border: 5px solid #111111;
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: 8px 8px 0 #111111;
+      font-size: 30px;
+      font-weight: 900;
+      text-align: center;
+    }
+    .cta-card {
+      position: absolute;
+      top: 196px;
+      left: 112px;
+      width: 856px;
+      background: #042F2E;
+      color: #FFFFFF;
+      border: 6px solid #111111;
+      border-radius: 26px;
+      padding: 28px 32px;
+      box-shadow: 14px 14px 0 #F2A51C;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      opacity: 0;
+      z-index: 8;
+    }
+    .cta-dp { width: 170px; height: 170px; border-radius: 28px; border: 4px solid #F2A51C; object-fit: cover; flex-shrink: 0; }
+    .cta-text .h { font-family: 'JetBrainsMono', monospace; font-size: 28px; font-weight: 800; color: #F2A51C; }
+    .cta-text .m { font-size: 56px; font-weight: 900; margin: 6px 0; }
+    .cta-text .p { font-size: 30px; font-weight: 800; background: #F2A51C; color: #111111; display: inline-block; padding: 8px 20px; border-radius: 10px; border: 3px solid #111111; margin-top: 6px; }
+    .raja-rig {
+      position: absolute;
+      left: 505px;
+      top: 635px;
+      width: 470px;
+      height: 790px;
+      z-index: 9;
+      transform-origin: 50% 85%;
+    }
+    .raja-head-wrap {
+      position: absolute;
+      left: 110px;
+      top: 0;
+      width: 250px;
+      height: 308px;
+      transform-origin: 50% 86%;
+      z-index: 4;
+    }
+    .raja-head-wrap img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0,0,0,0.22)); }
+    .raja-body-svg { position: absolute; left: 0; top: 245px; width: 470px; height: 545px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-08-cta" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm" class="watermark" data-layout-ignore="true">@KERALAINFRAME</div>
+
+      <div id="car-group">
+        <div class="car-card">
+          <img src="assets/images/khalifa_poster_car.jpg" alt="Khalifa Car Poster" />
+        </div>
+        <div class="rule-badge">ASK: PRODUCER SHARE?</div>
+      </div>
+
+      <div id="cta-card" class="cta-card">
+        <img class="cta-dp" src="assets/images/keralainframe_dp.png" alt="@keralainframe" />
+        <div class="cta-text">
+          <div class="h">SAVE FOR PART 2</div>
+          <div class="m">@keralainframe</div>
+          <div class="p">FOLLOW FOR MORE BREAKDOWNS</div>
+        </div>
+      </div>
+
+      <div id="raja" class="raja-rig">
+        <div id="raja-head" class="raja-head-wrap">
+          <img src="assets/images/raja_head.png" alt="Bellari Raja" />
+        </div>
+        <svg class="raja-body-svg" viewBox="0 0 470 545">
+          <g id="leg-l">
+            <path d="M 200 248 L 180 365 L 170 480" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <ellipse cx="152" cy="486" rx="34" ry="14" fill="#111111"/>
+          </g>
+          <g id="leg-r">
+            <path d="M 270 248 L 292 365 L 302 480" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <ellipse cx="320" cy="486" rx="34" ry="14" fill="#111111"/>
+          </g>
+          <g id="arm-l">
+            <path d="M 154 112 L 90 140 L 60 72" stroke="#111111" stroke-width="13" stroke-linecap="round" fill="none"/>
+            <circle cx="57" cy="63" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="arm-r">
+            <path d="M 316 112 L 380 140 L 408 72" stroke="#111111" stroke-width="13" stroke-linecap="round" fill="none"/>
+            <circle cx="411" cy="63" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="torso">
+            <path d="M 152 52 Q 167 32 202 30 Q 235 45 268 30 Q 303 32 318 52 L 340 114 L 304 128 L 298 255 Q 235 267 172 255 L 166 128 L 130 114 Z"
+                  fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M 203 36 Q 235 78 267 36" stroke="#F2A51C" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const AL = "150 120", AR = "320 120";
+
+      tl.to("#wm", { x: -160, duration: 10.88, ease: "none" }, 0);
+      tl.fromTo("#cam", { scale: 1.0, x: 18 }, { scale: 1.06, x: -12, duration: 2.5, ease: "power2.out" }, 0);
+
+      // 0.21 - 5.2s: Poster tap + rapid swagger head shake ("വിരണ്ടു പോവണ്ട!")
+      tl.to("#arm-l", { rotation: -28, svgOrigin: AL, duration: 0.20 }, 0.25);
+      tl.to("#arm-r", { rotation: 20, svgOrigin: AR, duration: 0.20 }, 0.25);
+      tl.to("#raja-head", { rotation: -10, duration: 0.16 }, 1.15);
+      tl.to("#raja-head", { rotation: 10, duration: 0.18 }, 1.32);
+      tl.to("#raja-head", { rotation: -8, duration: 0.16 }, 1.50);
+      tl.to("#raja", { y: -22, duration: 0.15 }, 3.20);
+      tl.to("#raja", { y: 0, duration: 0.18 }, 3.35);
+
+      // 5.77s: "@keralainframe" CTA card pops & Raja hops center!
+      tl.to("#cam", { scale: 1.0, x: 0, y: 0, duration: 0.35, ease: "power3.out" }, 5.65);
+      tl.to("#car-group", { x: -180, opacity: 0, duration: 0.26, ease: "power3.in" }, 5.45);
+      tl.fromTo("#cta-card", { opacity: 0, y: 55, scale: 0.90 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.6)" }, 5.77);
+      tl.to("#raja", { x: -200, y: 15, scale: 1.08, duration: 0.40, ease: "power3.out" }, 5.77);
+      tl.to("#arm-l", { rotation: 22, svgOrigin: AL, duration: 0.22 }, 5.85);
+      tl.to("#arm-r", { rotation: -22, svgOrigin: AR, duration: 0.22 }, 5.85);
+
+      // 9.11s: "നമ്മളൊരു വര കൂടെ വരേണ്ടി വരും!" — Energetic punch-in + double swagger wave!
+      tl.to("#cam", { scale: 1.08, y: -15, duration: 0.45, ease: "power3.out" }, 9.05);
+      tl.to("#raja", { scale: 1.15, y: 5, duration: 0.32, ease: "power3.out" }, 9.10);
+      tl.to("#arm-r", { rotation: -32, svgOrigin: AR, duration: 0.16 }, 9.12);
+      tl.to("#arm-r", { rotation: 10, svgOrigin: AR, duration: 0.16 }, 9.28);
+      tl.to("#arm-r", { rotation: -28, svgOrigin: AR, duration: 0.16 }, 9.44);
+      tl.to("#arm-r", { rotation: 6, svgOrigin: AR, duration: 0.18 }, 9.60);
+      tl.to("#raja-head", { rotation: 8, duration: 0.20 }, 9.15);
+      tl.to("#raja-head", { rotation: -5, duration: 0.22 }, 9.55);
+
+      window.__timelines["scene-08-cta"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

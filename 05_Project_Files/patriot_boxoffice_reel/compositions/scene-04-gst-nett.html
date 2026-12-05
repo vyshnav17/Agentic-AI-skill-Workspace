@@ -1,0 +1,152 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px; height: 1920px; background: #F4F1EA; position: relative; overflow: hidden;
+      font-family: 'Montserrat', sans-serif; color: #111111;
+    }
+    #cam { position: absolute; inset: 0; width: 1080px; height: 1920px; transform-origin: 50% 48%; }
+    .paper-grid {
+      position: absolute; inset: -120px;
+      background-image: linear-gradient(rgba(17,17,17,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(17,17,17,0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark {
+      position: absolute; top: 450px; left: -50px; font-size: 200px; font-weight: 900;
+      color: rgba(6,78,59,0.055); white-space: nowrap; pointer-events: none;
+    }
+    .top-pill {
+      position: absolute; top: 196px; left: 112px; background: #064E3B; color: #F2A51C;
+      font-family: 'JetBrainsMono', monospace; font-weight: 800; font-size: 28px;
+      padding: 10px 22px; border: 4px solid #111111; border-radius: 12px; box-shadow: 6px 6px 0 #111111;
+    }
+    .headline-big {
+      position: absolute; top: 280px; left: 112px; width: 856px;
+      font-size: 66px; font-weight: 900; line-height: 1.02; text-transform: uppercase;
+    }
+    .headline-big .red { color: #D92B2B; }
+
+    .ledger-stack {
+      position: absolute; top: 455px; left: 112px; width: 520px;
+      display: flex; flex-direction: column; gap: 22px;
+    }
+    .step-card {
+      background: #FFFFFF; border: 4px solid #111111; border-radius: 16px;
+      padding: 20px 24px; box-shadow: 8px 8px 0 #111111; opacity: 0;
+    }
+    .step-card.tax { background: #F2A51C; }
+    .step-card.nett { background: #042F2E; color: #FFFFFF; }
+    .step-card.kerala { background: #D92B2B; color: #FFFFFF; }
+    .step-card .lbl { font-family: 'JetBrainsMono', monospace; font-size: 22px; font-weight: 800; opacity: 0.9; }
+    .step-card .val { font-size: 50px; font-weight: 900; line-height: 1.05; margin-top: 4px; }
+    .step-card .sub { font-family: 'JetBrainsMono', monospace; font-size: 20px; font-weight: 700; margin-top: 4px; }
+
+    .vintage-card {
+      position: absolute; top: 455px; left: 665px; width: 303px;
+      background: #042F2E; border: 4px solid #111111; border-radius: 16px; padding: 10px;
+      box-shadow: 8px 8px 0 #111111;
+    }
+    .vintage-card img { width: 100%; height: 360px; object-fit: cover; border-radius: 8px; border: 2px solid #111111; display: block; }
+
+    .ajp-rig { position: absolute; left: 575px; top: 760px; width: 440px; height: 700px; z-index: 6; transform-origin: 50% 85%; }
+    .ajp-head-wrap { position: absolute; left: 110px; top: 0px; width: 215px; height: 265px; transform-origin: 50% 86%; z-index: 4; }
+    .ajp-head-wrap img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0,0,0,0.22)); }
+    .ajp-body-svg { position: absolute; left: 0; top: 215px; width: 440px; height: 500px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-04-gst-nett" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm1" class="watermark" data-layout-ignore="true">18% GST CUT</div>
+
+      <div class="top-pill">THE REAL MONEY THREAD · INDIA</div>
+      <div class="headline-big">
+        GROSS TO <span class="red">NETT</span><br/>WATERFALL
+      </div>
+
+      <div class="ledger-stack">
+        <div id="c1" class="step-card">
+          <div class="lbl">INDIA GROSS (LIFETIME)</div>
+          <div class="val">~₹37.34 CR</div>
+        </div>
+        <div id="c2" class="step-card tax">
+          <div class="lbl">LESS 18% GST DEDUCTION</div>
+          <div class="val">- ₹5.69 CR</div>
+          <div class="sub">DIRECT TAX TO GOVT</div>
+        </div>
+        <div id="c3" class="step-card nett">
+          <div class="lbl">INDIA NETT COLLECTION</div>
+          <div class="val">₹31.65 CR</div>
+        </div>
+        <div id="c4" class="step-card kerala">
+          <div class="lbl">KERALA HOME GROSS</div>
+          <div class="val">&lt; ₹30 CR!</div>
+          <div class="sub">~₹24–29.3 CR LIFETIME</div>
+        </div>
+      </div>
+
+      <div id="v-card" class="vintage-card">
+        <img src="assets/images/poster_vintage.jpg" alt="Patriot Vintage" />
+      </div>
+
+      <div id="ajp" class="ajp-rig">
+        <div id="ajp-head" class="ajp-head-wrap">
+          <img src="assets/images/ajp_head.png" alt="AJP" />
+        </div>
+        <svg class="ajp-body-svg" viewBox="0 0 480 575">
+          <g id="leg-l">
+            <path d="M 205 250 L 185 375 L 175 490" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="158" cy="496" rx="34" ry="14" fill="#111111"/>
+          </g>
+          <g id="leg-r">
+            <path d="M 275 250 L 298 375 L 308 490" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="326" cy="496" rx="34" ry="14" fill="#111111"/>
+          </g>
+          <g id="arm-l">
+            <path d="M 156 116 L 96 146 L 66 76" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="63" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="arm-r">
+            <path d="M 324 116 L 386 146 L 414 76" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="417" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="torso">
+            <path d="M 155 55 Q 170 35 205 32 Q 240 48 275 32 Q 310 35 325 55 L 348 118 L 310 132 L 304 260 Q 240 272 176 260 L 170 132 L 132 118 Z"
+                  fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M 206 38 Q 240 82 274 38" stroke="#F2A51C" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const AL = "152 124", AR = "328 124";
+
+      tl.to("#wm1", { x: -160, duration: 13.33, ease: "none" }, 0);
+      tl.fromTo("#cam", { scale: 1.04, x: 14, y: 0 }, { scale: 1.0, x: 0, y: 0, duration: 0.65, ease: "power3.out" }, 0);
+
+      // Staggered waterfall cards timed to VO: 0.3s, 3.4s, 6.7s, 9.6s
+      tl.fromTo("#c1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.32, ease: "power3.out" }, 0.35);
+      tl.fromTo("#c2", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.32, ease: "back.out(1.6)" }, 3.45);
+      tl.to("#arm-l", { rotation: -30, svgOrigin: AL, duration: 0.18 }, 3.45);
+      tl.to("#ajp-head", { rotation: -8, duration: 0.16 }, 3.50);
+
+      tl.fromTo("#c3", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.32, ease: "back.out(1.6)" }, 6.70);
+      tl.to("#cam", { scale: 1.04, x: -10, y: 12, duration: 0.35 }, 6.70);
+
+      tl.fromTo("#c4", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.30, ease: "back.out(1.7)" }, 9.60);
+      tl.to("#ajp", { y: -20, duration: 0.14 }, 9.65);
+      tl.to("#ajp", { y: 0, duration: 0.16 }, 9.79);
+      tl.to("#arm-r", { rotation: -24, svgOrigin: AR, duration: 0.18 }, 9.65);
+
+      window.__timelines["scene-04-gst-nett"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

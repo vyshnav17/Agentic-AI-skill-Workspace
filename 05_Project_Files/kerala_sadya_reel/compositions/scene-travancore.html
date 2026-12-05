@@ -1,0 +1,249 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'JetBrains Mono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 700; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      overflow: hidden;
+      background: #0B0E14;
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    #map-stage {
+      position: absolute;
+      width: 1792px;
+      height: 2048px;
+      left: -356px;
+      top: -64px;
+      transform-origin: 1120px 1100px;
+      will-change: transform;
+    }
+    #map-stage img {
+      width: 1792px;
+      height: 2048px;
+      display: block;
+    }
+    #map-svg {
+      position: absolute;
+      inset: 0;
+      width: 1792px;
+      height: 2048px;
+      overflow: visible;
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(11,14,20,0.05) 26%, rgba(11,14,20,0.82) 94%);
+      pointer-events: none;
+    }
+
+    .header-banner {
+      position: absolute;
+      top: 128px;
+      left: 60px;
+      right: 60px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 48px;
+      line-height: 1.14;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow: 0 4px 22px rgba(0,0,0,0.95);
+    }
+    .header-banner .hl { color: #30D158; }
+
+    .hud-pill {
+      position: absolute;
+      top: 266px;
+      left: 90px;
+      width: 900px;
+      background: rgba(15, 20, 25, 0.88);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.65);
+    }
+    .hud-col { display: flex; flex-direction: column; gap: 2px; }
+    .hud-tag { color: #B0B7C3; font-size: 16px; letter-spacing: 0.08em; }
+    .hud-green { color: #30D158; font-size: 26px; font-weight: 700; }
+    .hud-amber { color: #FFB800; font-size: 26px; font-weight: 700; }
+
+    .dish-card {
+      position: absolute;
+      width: 480px;
+      background: rgba(15, 20, 25, 0.90);
+      border: 2px solid #30D158;
+      border-radius: 14px;
+      padding: 18px 24px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 38px rgba(0,0,0,0.75);
+      opacity: 0;
+    }
+    .dish-card.c1 { left: 56px; top: 470px; }
+    .dish-card.c2 { right: 56px; top: 770px; border-color: #FFB800; }
+    .dish-card.c3 {
+      left: 140px;
+      width: 800px;
+      top: 1120px;
+      border: 2.5px solid #FFB800;
+      text-align: center;
+    }
+
+    .dc-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      color: #B0B7C3;
+      margin-bottom: 4px;
+    }
+    .dc-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 28px;
+      letter-spacing: 0.05em;
+      color: #30D158;
+      text-transform: uppercase;
+    }
+    .c2 .dc-title, .c3 .dc-title { color: #FFB800; }
+    .dc-ml {
+      font-family: 'Manjari', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-top: 6px;
+      line-height: 1.3;
+    }
+
+    .poi-card {
+      position: absolute;
+      right: 56px;
+      top: 440px;
+      width: 370px;
+      background: #FFFFFF;
+      border: 4px solid #FFFFFF;
+      border-radius: 8px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.78);
+      overflow: hidden;
+      opacity: 0;
+      transform: rotate(2.2deg);
+    }
+    .poi-card img { width: 100%; height: 240px; object-fit: cover; display: block; }
+    .poi-cap {
+      padding: 8px 12px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 17px;
+      letter-spacing: 0.06em;
+      color: #0B0E14;
+      text-transform: uppercase;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-travancore" data-width="1080" data-height="1920">
+    <div id="map-stage">
+      <img src="assets/maps/sat_travancore.jpg" alt="Travancore Satellite Map" />
+      <svg id="map-svg" viewBox="0 0 1792 2048">
+        <!-- Route Kuttanad -> Kollam -> Thiruvananthapuram -> Padmanabhapuram -->
+        <path id="route-trav" d="M 883.01,517.21 L 1004.69,922.01 L 1239.52,1193.91 L 1523.58,1395.08"
+              fill="none" stroke="#30D158" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+
+        <g id="pin-qlm">
+          <circle cx="1004.69" cy="922.01" r="13" fill="#30D158" stroke="#0B0E14" stroke-width="4" />
+          <rect x="750" y="900" width="220" height="42" rx="8" fill="rgba(11,14,20,0.9)" stroke="#30D158" stroke-width="2" />
+          <text x="860" y="928" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat" font-weight="800" font-size="21">KOLLAM</text>
+        </g>
+
+        <g id="pin-tvm2" opacity="0">
+          <circle cx="1239.52" cy="1193.91" r="15" fill="#FFB800" stroke="#0B0E14" stroke-width="4" />
+          <rect x="780" y="1170" width="420" height="46" rx="8" fill="rgba(11,14,20,0.92)" stroke="#FFB800" stroke-width="2" />
+          <text x="990" y="1200" text-anchor="middle" fill="#FFB800" font-family="Montserrat" font-weight="800" font-size="22">THIRUVANANTHAPURAM</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="vignette"></div>
+
+    <div class="header-banner">
+      03 • <span class="hl">TRAVANCORE</span>
+    </div>
+
+    <div class="hud-pill">
+      <div class="hud-col">
+        <span class="hud-tag">CORRIDOR</span>
+        <span class="hud-green">KOLLAM → TVM</span>
+      </div>
+      <div class="hud-col">
+        <span class="hud-tag">ROYAL STANDARD</span>
+        <span class="hud-amber">3–4 PAYASAMS</span>
+      </div>
+    </div>
+
+    <div id="card-1" class="dish-card c1">
+      <div class="dc-tag">PALACE &amp; TEMPLE</div>
+      <div class="dc-title">ROYAL TOUCH</div>
+      <div class="dc-ml">തിരുവിതാംകൂർ കൊട്ടാര • ക്ഷേത്ര സദ്യ</div>
+    </div>
+
+    <div id="card-2" class="dish-card c2">
+      <div class="dc-tag">MULTI-COURSE SWEET</div>
+      <div class="dc-title">3 TO 4 PAYASAMS</div>
+      <div class="dc-ml">പരിപ്പ് • അട • ചക്കപ്രഥമൻ</div>
+    </div>
+
+    <div id="card-3" class="dish-card c3">
+      <div class="dc-tag">THE ICONIC COMBO</div>
+      <div class="dc-title">BOLI + PAALPAYASAM</div>
+      <div class="dc-ml">പപ്പടം + പഴം + ബോളി + പാൽപ്പായസം</div>
+    </div>
+
+    <div id="poi-boli" class="poi-card">
+      <img src="assets/photos/boli_payasam.jpg" alt="Boli and Paalpayasam" />
+      <div class="poi-cap">BOLI + PAALPAYASAM</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const rt = document.getElementById("route-trav");
+      const rtLen = rt.getTotalLength();
+      gsap.set(rt, { strokeDasharray: rtLen, strokeDashoffset: rtLen });
+
+      const tl = gsap.timeline({ paused: true });
+
+      // Continuous glide + 1.18x checkpoint punch-in on Thiruvananthapuram
+      tl.fromTo("#map-stage",
+        { scale: 1.02, x: 40, y: 120 },
+        { scale: 1.18, x: -160, y: -140, duration: 18.50, ease: "power1.inOut" },
+        0
+      );
+
+      tl.to(rt, { strokeDashoffset: 0, duration: 10.0, ease: "power1.inOut" }, 0.3);
+      tl.to("#pin-tvm2", { opacity: 1, duration: 0.35 }, 2.4);
+
+      // 64.00s global -> 4.10s local
+      tl.fromTo("#card-1", { opacity: 0, scale: 0.88, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.4)" }, 4.10);
+      // 68.30s global -> 8.40s local
+      tl.fromTo("#card-2", { opacity: 0, scale: 0.88, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.4)" }, 8.40);
+      // 73.50s global -> 13.60s local
+      tl.fromTo("#card-3", { opacity: 0, scale: 0.86, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.5)" }, 13.60);
+      tl.fromTo("#poi-boli", { opacity: 0, scale: 0.85, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: "back.out(1.5)" }, 13.65);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-travancore"] = tl;
+    })();
+  </script>
+</template>

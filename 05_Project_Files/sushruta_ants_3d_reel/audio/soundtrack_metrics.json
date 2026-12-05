@@ -1,0 +1,8 @@
+{
+  "duration_sec": 65.0,
+  "overall_rms_dbfs": -20.66,
+  "peak_dbfs": -9.37,
+  "placed_sfx_events": 46,
+  "detected_transients": 29,
+  "cta_start_frame": 1879
+}

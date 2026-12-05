@@ -1,0 +1,284 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'JetBrains Mono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 700; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      overflow: hidden;
+      background: #0B0E14;
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    #map-stage {
+      position: absolute;
+      width: 1792px;
+      height: 2048px;
+      left: -356px;
+      top: -64px;
+      transform-origin: 896px 1024px;
+      will-change: transform;
+    }
+    #map-stage img {
+      width: 1792px;
+      height: 2048px;
+      display: block;
+    }
+    #map-svg {
+      position: absolute;
+      inset: 0;
+      width: 1792px;
+      height: 2048px;
+      overflow: visible;
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(11,14,20,0.05) 26%, rgba(11,14,20,0.82) 94%);
+      pointer-events: none;
+    }
+
+    .header-banner {
+      position: absolute;
+      top: 128px;
+      left: 60px;
+      right: 60px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 48px;
+      line-height: 1.14;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow: 0 4px 22px rgba(0,0,0,0.95);
+    }
+    .header-banner .hl { color: #00E5FF; }
+
+    .hud-pill {
+      position: absolute;
+      top: 266px;
+      left: 90px;
+      width: 900px;
+      background: rgba(15, 20, 25, 0.88);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.65);
+    }
+    .hud-col { display: flex; flex-direction: column; gap: 2px; }
+    .hud-tag { color: #B0B7C3; font-size: 16px; letter-spacing: 0.08em; }
+    .hud-cyan { color: #00E5FF; font-size: 26px; font-weight: 700; }
+    .hud-amber { color: #FFB800; font-size: 26px; font-weight: 700; }
+
+    .dish-card {
+      position: absolute;
+      width: 440px;
+      background: rgba(15, 20, 25, 0.90);
+      border: 2px solid #00E5FF;
+      border-radius: 14px;
+      padding: 16px 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 38px rgba(0,0,0,0.75);
+      opacity: 0;
+    }
+    .dish-card.c1 { right: 54px; top: 450px; }
+    .dish-card.c2 { left: 54px; top: 690px; }
+    .dish-card.c3 { right: 54px; top: 920px; }
+    .dish-card.hero {
+      left: 140px;
+      width: 800px;
+      top: 1170px;
+      border: 2.5px solid #FFB800;
+      text-align: center;
+      padding: 20px 28px;
+    }
+
+    .dc-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      color: #B0B7C3;
+      margin-bottom: 4px;
+    }
+    .dc-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 26px;
+      letter-spacing: 0.05em;
+      color: #00E5FF;
+      text-transform: uppercase;
+    }
+    .hero .dc-title { color: #FFB800; font-size: 32px; }
+    .dc-ml {
+      font-family: 'Manjari', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-top: 4px;
+    }
+
+    .poi-card {
+      position: absolute;
+      left: 54px;
+      top: 885px;
+      width: 370px;
+      background: #FFFFFF;
+      border: 4px solid #FFFFFF;
+      border-radius: 8px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.78);
+      overflow: hidden;
+      opacity: 0;
+      transform: rotate(-2.2deg);
+    }
+    .poi-card img { width: 100%; height: 215px; object-fit: cover; display: block; }
+    .poi-cap {
+      padding: 7px 12px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: 0.06em;
+      color: #0B0E14;
+      text-transform: uppercase;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-central" data-width="1080" data-height="1920">
+    <div id="map-stage">
+      <img src="assets/maps/sat_central.jpg" alt="Central Kerala & Bharathapuzha" />
+      <svg id="map-svg" viewBox="0 0 1792 2048">
+        <defs>
+          <filter id="glow-cyan" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="7" result="blur" />
+            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Bharathapuzha River -->
+        <path id="river-line" d="M 1410.62,558.93 L 1286.83,551.52 L 1141.19,566.34 L 1010.12,566.34 L 951.86,529.28 L 842.64,514.45 L 755.26,551.52"
+              fill="none" stroke="#00E5FF" stroke-width="10" stroke-linecap="round" filter="url(#glow-cyan)" />
+
+        <g id="river-badge" opacity="0">
+          <rect x="780" y="585" width="320" height="44" rx="8" fill="rgba(11,14,20,0.92)" stroke="#00E5FF" stroke-width="2" />
+          <text x="940" y="614" text-anchor="middle" fill="#00E5FF" font-family="Montserrat" font-weight="800" font-size="20" letter-spacing="1.2">BHARATHAPUZHA RIVER</text>
+        </g>
+
+        <!-- Route across river -> Thrissur -> Kochi -->
+        <path id="route-central" d="M 759.26,560.63 L 969.63,738.53 L 1008.15,1179.84"
+              fill="none" stroke="#FFB800" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+
+        <g id="pin-tsr" opacity="0">
+          <circle cx="969.63" cy="738.53" r="14" fill="#FFB800" stroke="#0B0E14" stroke-width="4" />
+          <rect x="690" y="716" width="240" height="44" rx="8" fill="rgba(11,14,20,0.9)" stroke="#FFB800" stroke-width="2" />
+          <text x="810" y="745" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat" font-weight="800" font-size="22">THRISSUR</text>
+        </g>
+
+        <g id="pin-cok" opacity="0">
+          <circle cx="1008.15" cy="1179.84" r="14" fill="#FFB800" stroke="#0B0E14" stroke-width="4" />
+          <rect x="1040" y="1158" width="190" height="44" rx="8" fill="rgba(11,14,20,0.9)" stroke="#FFB800" stroke-width="2" />
+          <text x="1135" y="1187" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat" font-weight="800" font-size="22">KOCHI</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="vignette"></div>
+
+    <div class="header-banner">
+      02 • <span class="hl">COCHIN BELT</span>
+    </div>
+
+    <div class="hud-pill">
+      <div class="hud-col">
+        <span class="hud-tag">CROSSING</span>
+        <span class="hud-cyan">BHARATHAPUZHA</span>
+      </div>
+      <div class="hud-col">
+        <span class="hud-tag">CENTRE STAGE</span>
+        <span class="hud-amber">PALADA PRADHAMAN</span>
+      </div>
+    </div>
+
+    <div id="card-1" class="dish-card c1">
+      <div class="dc-tag">COCHIN STAPLE</div>
+      <div class="dc-title">OLAN</div>
+      <div class="dc-ml">കുമ്പളങ്ങ + വൻപയർ</div>
+    </div>
+
+    <div id="card-2" class="dish-card c2">
+      <div class="dc-tag">THICK CURRY</div>
+      <div class="dc-title">KURUKKIYA KAALAN</div>
+      <div class="dc-ml">കുറുക്കിയ കാളൻ</div>
+    </div>
+
+    <div id="card-3" class="dish-card c3">
+      <div class="dc-tag">CRUNCH</div>
+      <div class="dc-title">SHARKARA VARATTI</div>
+      <div class="dc-ml">ശർക്കര വരട്ടി</div>
+    </div>
+
+    <div id="card-hero" class="dish-card hero">
+      <div class="dc-tag">KING OF THE SADYA</div>
+      <div class="dc-title">PALADA PRADHAMAN</div>
+      <div class="dc-ml">സദ്യയുടെ രാജാവ് • പാലട പ്രഥമൻ</div>
+    </div>
+
+    <div id="poi-palada" class="poi-card">
+      <img src="assets/photos/palada_payasam.jpg" alt="Palada Pradhaman" />
+      <div class="poi-cap">PALADA PRADHAMAN</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const riv = document.getElementById("river-line");
+      const rivLen = riv.getTotalLength();
+      gsap.set(riv, { strokeDasharray: rivLen, strokeDashoffset: rivLen });
+
+      const rt = document.getElementById("route-central");
+      const rtLen = rt.getTotalLength();
+      gsap.set(rt, { strokeDasharray: rtLen, strokeDashoffset: rtLen });
+
+      const tl = gsap.timeline({ paused: true });
+
+      // Continuous camera glide across Bharathapuzha -> Thrissur -> Kochi
+      tl.fromTo("#map-stage",
+        { scale: 1.05, x: -30, y: 140 },
+        { scale: 1.18, x: -70, y: -120, duration: 14.55, ease: "none" },
+        0
+      );
+
+      // 46.20s global -> 0.85s local: Bharathapuzha River lights up
+      tl.to(riv, { strokeDashoffset: 0, duration: 1.4, ease: "power2.out" }, 0.75);
+      tl.to("#river-badge", { opacity: 1, duration: 0.35 }, 0.95);
+
+      // Route trace southward
+      tl.to(rt, { strokeDashoffset: 0, duration: 8.5, ease: "power1.inOut" }, 1.6);
+      tl.to("#pin-tsr", { opacity: 1, duration: 0.3 }, 2.6);
+      tl.to("#pin-cok", { opacity: 1, duration: 0.3 }, 4.2);
+
+      // 50.20s global -> 4.85s local: Olan
+      tl.fromTo("#card-1", { opacity: 0, scale: 0.88, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.38, ease: "back.out(1.4)" }, 4.85);
+      // 53.40s global -> 8.05s local: Kaalan
+      tl.fromTo("#card-2", { opacity: 0, scale: 0.88, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.38, ease: "back.out(1.4)" }, 8.05);
+      // 54.90s global -> 9.55s local: Sharkara Varatti
+      tl.fromTo("#card-3", { opacity: 0, scale: 0.88, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.38, ease: "back.out(1.4)" }, 9.55);
+      // 56.50s global -> 11.15s local: Palada Pradhaman Hero
+      tl.fromTo("#card-hero", { opacity: 0, scale: 0.85, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, 11.15);
+      tl.fromTo("#poi-palada", { opacity: 0, scale: 0.85, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: "back.out(1.5)" }, 11.20);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-central"] = tl;
+    })();
+  </script>
+</template>

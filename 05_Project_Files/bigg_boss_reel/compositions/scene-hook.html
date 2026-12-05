@@ -1,0 +1,280 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      background: #0B0E14;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+      color: #FFFFFF;
+    }
+    .backdrop-img {
+      position: absolute;
+      inset: -80px;
+      width: 1240px;
+      height: 2080px;
+      object-fit: cover;
+      opacity: 0.22;
+      filter: saturate(0.6) contrast(1.2);
+    }
+    .grid-bg {
+      position: absolute;
+      inset: -120px;
+      background-image:
+        linear-gradient(rgba(255, 184, 0, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 184, 0, 0.06) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11,14,20,0.85) 0%, rgba(11,14,20,0.35) 45%, rgba(11,14,20,0.92) 100%);
+      pointer-events: none;
+    }
+    .rec-badge {
+      position: absolute;
+      top: 150px;
+      left: 90px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(15, 20, 25, 0.9);
+      border: 1.5px solid rgba(255, 59, 48, 0.65);
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .rec-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #FF3B30;
+      box-shadow: 0 0 14px #FF3B30;
+    }
+    .day-hud {
+      position: absolute;
+      top: 150px;
+      right: 90px;
+      background: rgba(15, 20, 25, 0.9);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 12px 24px;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFB800;
+      font-variant-numeric: tabular-nums;
+    }
+    .headline-box {
+      position: absolute;
+      top: 255px;
+      left: 90px;
+      width: 900px;
+      text-align: center;
+    }
+    .headline {
+      font-size: 58px;
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+    }
+    .accent { color: #FFB800; }
+    .rules-row {
+      position: absolute;
+      top: 365px;
+      left: 80px;
+      width: 920px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .rule-pill {
+      background: rgba(255, 59, 48, 0.2);
+      border: 1.5px solid rgba(255, 59, 48, 0.7);
+      color: #FFFFFF;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .stage-center {
+      position: absolute;
+      top: 470px;
+      left: 90px;
+      width: 900px;
+      height: 640px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .eye-ring {
+      position: absolute;
+      width: 620px;
+      height: 620px;
+      opacity: 0.4;
+    }
+    .polaroid {
+      position: relative;
+      width: 780px;
+      background: #0B0E14;
+      border: 3px solid #FFFFFF;
+      border-radius: 10px;
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+    }
+    .polaroid img {
+      width: 100%;
+      height: 490px;
+      object-fit: cover;
+      display: block;
+    }
+    .polaroid-cap {
+      padding: 16px 24px;
+      background: #161922;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #FFB800;
+      display: flex;
+      justify-content: space-between;
+    }
+    .shock-banner {
+      position: absolute;
+      top: 1170px;
+      left: 110px;
+      width: 860px;
+      text-align: center;
+      background: rgba(15, 20, 25, 0.94);
+      border: 2px solid #FFB800;
+      border-radius: 16px;
+      padding: 20px 28px;
+      box-shadow: 0 12px 36px rgba(255, 184, 0, 0.25);
+    }
+    .shock-banner-ml {
+      font-family: 'Manjari', sans-serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: #FFB800;
+    }
+    .footer-bar {
+      position: absolute;
+      top: 1660px;
+      left: 90px;
+      width: 900px;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 28px;
+      color: rgba(255, 255, 255, 0.35);
+      letter-spacing: 0.08em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-hook" data-width="1080" data-height="1920">
+    <img id="hook-backdrop" class="backdrop-img" src="assets/images/tv_studio.jpg" alt="" />
+    <div id="hook-camera" class="grid-bg"></div>
+    <div class="vignette"></div>
+
+    <div id="hook-rec" class="rec-badge">
+      <div class="rec-dot"></div>
+      <span>CAM-01 // LIVE</span>
+    </div>
+
+    <div id="hook-day-hud" class="day-hud">DAY <span id="day-num">001</span> / 100</div>
+
+    <div id="hook-headline" class="headline-box">
+      <div class="headline">LOCKED FOR <span class="accent">100 DAYS</span></div>
+    </div>
+
+    <div class="rules-row">
+      <div id="pill-1" class="rule-pill">✕ NO PHONE</div>
+      <div id="pill-2" class="rule-pill">✕ NO WATCH</div>
+      <div id="pill-3" class="rule-pill">✕ NO CONTACT</div>
+    </div>
+
+    <div class="stage-center">
+      <svg id="eye-svg" class="eye-ring" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="88" fill="none" stroke="#FFB800" stroke-width="1.5" stroke-dasharray="8 6" />
+        <path d="M15,100 Q100,25 185,100 Q100,175 15,100 Z" fill="none" stroke="#00E5FF" stroke-width="2" />
+        <circle cx="100" cy="100" r="28" fill="none" stroke="#FF3B30" stroke-width="2.5" />
+        <circle cx="100" cy="100" r="8" fill="#FF3B30" />
+      </svg>
+
+      <div id="hook-card-1" class="polaroid">
+        <img src="assets/images/cctv_camera.jpg" alt="Surveillance Cameras" />
+        <div class="polaroid-cap">
+          <span>24×7 SURVEILLANCE</span>
+          <span style="color:#FFFFFF;">CAM 01–60</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="hook-shock" class="shock-banner">
+      <div class="shock-banner-ml">ബിഗ് ബോസിന്റെ ഞെട്ടിക്കുന്ന കഥ!</div>
+    </div>
+
+    <div class="footer-bar" data-layout-ignore="true">
+      <span>ARCHIVE // EP.01</span>
+      <span>@KERALAINFRAME</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const dayEl = document.getElementById("day-num");
+      const counter = { val: 1 };
+
+      tl.fromTo("#hook-backdrop", { scale: 1.05, x: 0 }, { scale: 1.18, x: -30, duration: 16.3, ease: "none" }, 0);
+      tl.fromTo("#hook-camera", { scale: 1.0, x: 0, y: 0 }, { scale: 1.12, x: -24, y: -18, duration: 16.3, ease: "none" }, 0);
+
+      tl.fromTo("#hook-headline", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power4.out" }, 0.05);
+      tl.fromTo("#pill-1", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.7)" }, 0.25);
+      tl.fromTo("#pill-2", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.7)" }, 0.85);
+      tl.fromTo("#pill-3", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.7)" }, 1.45);
+
+      tl.fromTo("#hook-card-1",
+        { scale: 0.85, rotation: -3, opacity: 0, y: 40 },
+        { scale: 1.0, rotation: -1.5, opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" },
+        0.15
+      );
+      tl.to("#hook-card-1", { scale: 1.05, duration: 10.0, ease: "power1.inOut" }, 2.5);
+
+      tl.to("#eye-svg", { rotation: 35, scale: 1.1, opacity: 0.55, duration: 14.0, ease: "none" }, 0);
+
+      tl.to(counter, {
+        val: 100,
+        duration: 9.0,
+        ease: "power2.out",
+        onUpdate: function () {
+          dayEl.textContent = String(Math.round(counter.val)).padStart(3, "0");
+        }
+      }, 2.6);
+
+      tl.fromTo("#hook-shock",
+        { scale: 0.82, opacity: 0, y: 30 },
+        { scale: 1.0, opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.8)" },
+        12.77
+      );
+
+      tl.to("#root > *", { opacity: 0, duration: 0.22, ease: "power4.in" }, 16.05);
+
+      window.__timelines["scene-hook"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

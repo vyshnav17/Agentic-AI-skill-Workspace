@@ -1,0 +1,116 @@
+<template>
+  <style>
+    @font-face { font-family: 'NotoMal'; src: url('assets/fonts/NotoSansMalayalam-ExtraBold.ttf') format('truetype'); font-weight: 800; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      background: transparent;
+      overflow: visible;
+    }
+    .cap-group {
+      position: absolute;
+      top: 1475px;
+      left: 112px;
+      width: 856px;
+      text-align: center;
+      background: rgba(244, 241, 234, 0.92);
+      border: 3px solid #111111;
+      border-radius: 14px;
+      padding: 12px 20px;
+      box-shadow: 6px 6px 0 #111111;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .cap-ml {
+      font-family: 'NotoMal', 'Manjari', sans-serif;
+      font-weight: 800;
+      font-size: 38px;
+      line-height: 1.28;
+      color: #D92B2B;
+    }
+    .cap-ml .dk { color: #111111; }
+    .cap-en {
+      margin-top: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #064E3B;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions-malayalam" data-width="1080" data-height="1920"></div>
+
+  <script>
+    (function () {
+      const cues = [
+        // Scene 01 (0.00 - 10.65)
+        { s: 0.00, e: 2.85, ml: 'എടേയ്... <span class="dk">50 കോടി</span> ബഡ്ജറ്റുള്ള ഖലീഫ', en: 'KHALIFA · 50 CR BUDGET' },
+        { s: 2.95, e: 6.65, ml: '45 കോടി ഗ്രോസ് അടിച്ചിട്ടും <span class="dk">തിയേറ്ററിൽ പണി പാളി!</span>', en: '45.31 CR GROSS · YET TROUBLE?' },
+        { s: 6.90, e: 10.20, ml: 'കേട്ടാ... പേര് ഗ്രോസ്, <span class="dk">പണയടപാട് വേറെയാ!</span>', en: 'GROSS ≠ PRODUCER MONEY' },
+
+        // Scene 02 (10.65 - 26.87)
+        { s: 10.85, e: 15.20, ml: 'ഓണം ഫസ്റ്റ് ഡേ <span class="dk">12–14.5 കോടി</span> വേൾഡ് വൈഡ്!', en: 'ONAM DAY 1 OPENING' },
+        { s: 15.35, e: 17.50, ml: 'കണ്ട പിള്ളേരൊക്കെ കരുതി <span class="dk">പടം തൂക്കിന്ന്!</span>', en: 'INSTANT BLOCKBUSTER HYPE' },
+        { s: 17.65, e: 20.35, ml: 'ക്ലോസിങ്ങിൽ <span class="dk">45 കോടി 31 ലക്ഷം!</span>', en: '45.31 CR WORLDWIDE GROSS' },
+        { s: 20.45, e: 22.85, ml: 'ആകെ <span class="dk">5 കോടിയല്ലേ</span> കുറവുള്ളൂന്നാ വിചാരം...', en: 'ONLY 5 CR SHORT?' },
+        { s: 22.95, e: 26.70, ml: '5 കോടിയല്ലടേയ്... <span class="dk">ഏതാണ്ട് 30 കോടിയാ ഗ്യാപ്പ്!</span>', en: 'NEARLY 30 CR THEATRICAL GAP' },
+
+        // Scene 03 (26.87 - 40.31)
+        { s: 26.85, e: 29.85, ml: 'പോസ്റ്റർ അടപാട് പോലെയല്ല <span class="dk">തിയേറ്റർ കണക്ക്!</span>', en: 'REAL THEATRE LEDGER' },
+        { s: 29.98, e: 33.05, ml: 'ആദ്യം <span class="dk">25.41 Cr ഇന്ത്യ ഗ്രോസീന്ന്</span> ടാക്സ് വെട്ടും', en: 'INDIA GROSS DEDUCTION' },
+        { s: 33.15, e: 37.20, ml: '<span class="dk">18% GST</span> + കേരള ലോക്കൽ ബോഡി ടാക്സ്!', en: '18% GST + LOCAL BODY TAX' },
+        { s: 37.30, e: 40.15, ml: 'കളക്ഷൻ നേരെ <span class="dk">21.53 Cr നെറ്റായി</span> താഴും!', en: 'DROPS TO 21.53 CR NETT' },
+
+        // Scene 04 (40.31 - 53.98)
+        { s: 40.28, e: 42.85, ml: 'ഇനി ഇതിന്റെ പകുതി <span class="dk">തിയേറ്ററുകാര് പൊക്കും!</span>', en: 'EXHIBITOR SHARE CUT' },
+        { s: 42.95, e: 45.75, ml: 'മൾട്ടിപ്ലക്സ് ഫസ്റ്റ് വീക്ക് <span class="dk">50% ഷെയർ...</span>', en: 'MULTIPLEX WEEK 1 : 50%' },
+        { s: 45.85, e: 49.05, ml: '2-ാം വീക്ക് <span class="dk">40%</span>, 3-ാം വീക്ക് <span class="dk">35%</span> ആയി ഇടിയും!', en: 'WEEK 2: 40% · WEEK 3: 35%' },
+        { s: 49.15, e: 53.60, ml: 'സിംഗിൾ സ്ക്രീൻ 60–70%... <span class="dk">വീണാ ഷെയറും പോയി!</span>', en: 'SINGLE SCREEN DROP RISK' },
+
+        // Scene 05 (53.98 - 62.88)
+        { s: 54.15, e: 58.85, ml: 'ഓവർസീസ് <span class="dk">20 കോടിയും</span> പകുതിയിലേറെ തട്ടും!', en: 'OVERSEAS 19.90 CR CUT' },
+        { s: 58.92, e: 62.05, ml: 'കൂടെ <span class="dk">Print &amp; Advertising</span> ചെലവ് വേറെയും!', en: 'P&A MARKETING BILLS' },
+
+        // Scene 06 (62.88 - 73.13)
+        { s: 62.85, e: 66.60, ml: '<span class="dk">45.31 Cr ഗ്രോസ്</span> വന്നാലും...', en: 'TOTAL WORLDWIDE GROSS' },
+        { s: 66.70, e: 71.65, ml: 'പ്രൊഡ്യൂസർ ഷെയർ <span class="dk">~18–22 കോടിയേ</span> കാണൂ!', en: 'EST. PRODUCER SHARE 18–22 CR' },
+        { s: 71.75, e: 72.95, ml: '<span class="dk">നമ്മളിതിലില്ല</span> കേട്ടാ!', en: 'REALITY CHECK' },
+
+        // Scene 07 (73.13 - 81.62)
+        { s: 73.08, e: 76.45, ml: 'തിയേറ്ററിൽ <span class="dk">പകുതി പോലും</span> കയറാത്തതോണ്ടാ...', en: 'UNDER 50% RECOVERED' },
+        { s: 76.52, e: 81.25, ml: '<span class="dk">Prime Video, ManoramaMAX</span> OTT റേറ്റ് തുണ!', en: 'OTT & SATELLITE RESCUE' },
+
+        // Scene 08 (81.62 - 92.50)
+        { s: 81.75, e: 86.65, ml: 'വലിയ പോസ്റ്റർ കണ്ട് <span class="dk">വിരണ്ടു പോവണ്ട!</span>', en: 'ALWAYS CHECK NETT SHARE' },
+        { s: 86.80, e: 90.60, ml: 'പാർട്ട് 2-നായി സേവ് ആക്കിക്കോ · <span class="dk">@keralainframe</span>', en: 'SAVE FOR PART 2 · FOLLOW' },
+        { s: 90.68, e: 92.40, ml: 'നമ്മളൊരു വര കൂടെ <span class="dk">വരേണ്ടി വരും!</span>', en: 'BELLARI RAJA SIGN-OFF' }
+      ];
+
+      const root = document.getElementById("root");
+      const tl = gsap.timeline({ paused: true });
+
+      cues.forEach(function (c, i) {
+        const el = document.createElement("div");
+        el.id = "cap-" + i;
+        el.className = "cap-group";
+        el.innerHTML = '<div class="cap-ml">' + c.ml + '</div><div class="cap-en">' + c.en + '</div>';
+        root.appendChild(el);
+
+        tl.set(el, { visibility: "visible", opacity: 0 }, c.s);
+        tl.to(el, { opacity: 1, y: 0, duration: 0.10, ease: "power2.out" }, c.s);
+        tl.to(el, { opacity: 0, duration: 0.10, ease: "power2.in" }, Math.max(c.s + 0.14, c.e - 0.10));
+        tl.set(el, { opacity: 0, visibility: "hidden" }, c.e);
+      });
+
+      window.__timelines["captions-malayalam"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

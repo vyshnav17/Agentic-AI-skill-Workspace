@@ -1,0 +1,325 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      background: #F4F1EA;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+      color: #111111;
+    }
+    #cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 48%;
+    }
+    .paper-grid {
+      position: absolute;
+      inset: -120px;
+      background-image:
+        linear-gradient(rgba(17, 17, 17, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark {
+      position: absolute;
+      top: 390px;
+      left: -60px;
+      font-size: 215px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: rgba(6, 78, 59, 0.055);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .watermark-2 {
+      position: absolute;
+      top: 980px;
+      left: 30px;
+      font-size: 185px;
+      font-weight: 900;
+      color: rgba(217, 43, 43, 0.05);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .top-pill {
+      position: absolute;
+      top: 224px;
+      left: 120px;
+      background: #064E3B;
+      color: #F2A51C;
+      font-family: 'JetBrainsMono', monospace;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: 0.05em;
+      padding: 10px 22px;
+      border: 4px solid #111111;
+      border-radius: 12px;
+      box-shadow: 6px 6px 0 #111111;
+    }
+    .headline-wrap {
+      position: absolute;
+      top: 304px;
+      left: 120px;
+      width: 840px;
+      text-align: left;
+    }
+    .headline-big {
+      font-size: 72px;
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: #111111;
+    }
+    .headline-big .red { color: #D92B2B; }
+    .headline-big .gold-bg {
+      display: inline-block;
+      background: #F2A51C;
+      color: #111111;
+      padding: 2px 18px;
+      border: 4px solid #111111;
+      box-shadow: 6px 6px 0 #111111;
+    }
+    .dossier-card {
+      position: absolute;
+      top: 505px;
+      left: 120px;
+      width: 432px;
+      background: #041E16;
+      border: 5px solid #111111;
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 12px 12px 0 #111111;
+      transform-origin: center center;
+    }
+    .dossier-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 530px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 3px solid #111111;
+    }
+    .dossier-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+      filter: contrast(1.15) brightness(0.72);
+      display: block;
+    }
+    .q-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(4, 30, 22, 0.32);
+    }
+    .q-mark {
+      font-size: 210px;
+      font-weight: 900;
+      color: #F2A51C;
+      text-shadow: 8px 8px 0 #111111;
+    }
+    .dossier-tag {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrainsMono', monospace;
+      font-weight: 800;
+      font-size: 28px;
+      color: #FFFFFF;
+    }
+    .dossier-tag span.amt {
+      background: #D92B2B;
+      color: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 8px;
+    }
+    .north-chip {
+      position: absolute;
+      top: 1148px;
+      left: 120px;
+      width: 432px;
+      background: #FFFFFF;
+      border: 4px solid #111111;
+      border-radius: 16px;
+      padding: 16px 22px;
+      box-shadow: 8px 8px 0 #111111;
+      opacity: 0;
+    }
+    .north-chip .lbl {
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: #064E3B;
+    }
+    .north-chip .val {
+      font-size: 42px;
+      font-weight: 900;
+      color: #D92B2B;
+      margin-top: 2px;
+    }
+    .stamp-q {
+      position: absolute;
+      top: 635px;
+      left: 132px;
+      background: #F2A51C;
+      color: #111111;
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      padding: 14px 26px;
+      border: 5px solid #111111;
+      border-radius: 14px;
+      box-shadow: 10px 10px 0 #111111;
+      opacity: 0;
+      z-index: 8;
+    }
+    .bal-rig {
+      position: absolute;
+      left: 520px;
+      top: 565px;
+      width: 480px;
+      height: 820px;
+      z-index: 6;
+      transform-origin: 50% 85%;
+    }
+    .bal-head-wrap {
+      position: absolute;
+      left: 115px;
+      top: 46px;
+      width: 250px;
+      height: 244px;
+      transform-origin: 50% 86%;
+      z-index: 4;
+    }
+    .bal-head-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.22));
+    }
+    .bal-body-svg {
+      position: absolute;
+      left: 0;
+      top: 240px;
+      width: 480px;
+      height: 575px;
+      overflow: visible;
+      z-index: 2;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-01-hook" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm1" class="watermark" data-layout-ignore="true">PAN-INDIA?</div>
+      <div id="wm2" class="watermark-2" data-layout-ignore="true">NORTH BELT</div>
+
+      <div class="top-pill">BALARAMAN · TRADE AUDIT</div>
+
+      <div class="headline-wrap">
+        <div class="headline-big">
+          <span class="gold-bg">PAN-INDIAN</span><br/>
+          MALAYALAM <span class="red">STAR?</span>
+        </div>
+      </div>
+
+      <div id="dossier" class="dossier-card">
+        <div class="dossier-img-wrap">
+          <img src="assets/images/unni_portrait_bw.jpg" alt="Mystery Star" />
+          <div class="q-overlay">
+            <div id="q-mark" class="q-mark">?</div>
+          </div>
+        </div>
+        <div class="dossier-tag">
+          <span>NORTH INDIA #1</span>
+          <span class="amt">QUIZ</span>
+        </div>
+      </div>
+
+      <div id="north-chip" class="north-chip">
+        <div class="lbl">HINDI BELT RECORD</div>
+        <div class="val">WHO DID IT?!</div>
+      </div>
+
+      <div id="stamp-q" class="stamp-q">WHICH MOVIE?</div>
+
+      <div id="bal" class="bal-rig">
+        <div id="bal-head" class="bal-head-wrap">
+          <img src="assets/images/balaraman_head.png" alt="Balaraman" />
+        </div>
+        <svg class="bal-body-svg" viewBox="0 0 480 575">
+          <g id="leg-l">
+            <path d="M 205 250 L 188 375 L 178 490" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="160" cy="496" rx="34" ry="14" fill="#111111"/>
+          </g>
+          <g id="leg-r">
+            <path d="M 275 250 L 295 375 L 305 490" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="323" cy="496" rx="34" ry="14" fill="#111111"/>
+          </g>
+          <g id="arm-l">
+            <path d="M 156 116 L 96 146 L 66 76" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="63" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="arm-r">
+            <path d="M 324 116 L 386 146 L 414 76" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="417" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="torso">
+            <rect x="216" y="4" width="48" height="44" rx="14" fill="#E8B89A" stroke="#111111" stroke-width="6"/>
+            <path d="M 155 55 Q 170 35 205 32 Q 240 48 275 32 Q 310 35 325 55 L 348 118 L 310 132 L 304 260 Q 240 272 176 260 L 170 132 L 132 118 Z"
+                  fill="#042F2E" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M 206 38 Q 240 82 274 38" stroke="#F2A51C" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const rig = window.BalaramanRig.mount(document.querySelector("#bal"), tl, 11.45, { initialPose: "neutral" });
+
+      tl.to("#wm1", { x: -160, duration: 11.45, ease: "none" }, 0);
+      tl.to("#wm2", { x: 140, duration: 11.45, ease: "none" }, 0);
+      tl.fromTo("#cam", { scale: 1.04 }, { scale: 1.0, duration: 0.75, ease: "power3.out" }, 0);
+      tl.fromTo("#dossier", { rotation: -3 }, { rotation: -1.5, duration: 1.2, ease: "power2.out" }, 0);
+
+      // 0.00 - 2.00s: "എന്താണ് Pan-Indian Star?" — Open explanatory palm + deliberate lean
+      rig.act(0.08, "question_open", { dur: 0.46 });
+      tl.to("#q-mark", { scale: 1.12, duration: 0.35, ease: "back.out(1.6)" }, 0.90);
+
+      // 2.21 - 5.00s: "മലയാളത്തിൽ നിന്ന് ആരാണ് ആ Pan-Indian Star?" — Smooth wide Rick's Clips shrug
+      tl.to("#cam", { scale: 1.05, x: 20, y: -16, duration: 0.65, ease: "power3.out" }, 2.21);
+      rig.act(2.22, "shrug_wide", { dur: 0.48, ease: "back.out(1.2)" });
+      tl.to("#dossier", { scale: 1.04, rotation: 1, duration: 0.45, ease: "power2.out" }, 2.40);
+
+      // 5.42 - 9.85s: "ഏറ്റവും കൂടുതൽ കളക്ഷൻ North India-യിൽ നിന്ന്..." — Point to chip + chin think
+      tl.to("#cam", { scale: 1.02, x: -16, y: 12, duration: 0.55, ease: "power3.out" }, 5.42);
+      tl.fromTo("#north-chip", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.6)" }, 5.48);
+      rig.act(5.45, "point_left", { dur: 0.42 });
+      rig.act(7.95, "think_chin", { dur: 0.46 });
+
+      // 10.18 - 11.45s: "സിനിമ ഏതാണെന്ന് അറിയാമോ?" — Sharp stamp point + fist lock
+      tl.to("#cam", { scale: 1.06, x: 0, y: 0, duration: 0.35, ease: "power3.out" }, 10.18);
+      tl.fromTo("#stamp-q", { opacity: 0, scale: 1.5, rotation: -14 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.24, ease: "power4.out" }, 10.20);
+      rig.act(10.15, "point_left_up", { dur: 0.32, override: { rHand: "fist", rArmAng: 44, rBend: -44 } });
+
+      window.__timelines["scene-01-hook"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

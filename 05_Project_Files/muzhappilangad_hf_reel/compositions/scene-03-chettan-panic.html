@@ -1,0 +1,143 @@
+﻿<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root { width: 1080px; height: 1920px; background: #F4F1EA; position: relative; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #111111; }
+    #cam { position: absolute; inset: 0; width: 1080px; height: 1920px; transform-origin: 50% 48%; }
+    .paper-grid {
+      position: absolute; inset: -120px;
+      background-image: linear-gradient(rgba(17,17,17,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(17,17,17,0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark { position: absolute; top: 340px; left: -30px; font-size: 210px; font-weight: 900; color: rgba(217,43,43,0.055); white-space: nowrap; pointer-events: none; }
+    .top-pill {
+      position: absolute; top: 190px; left: 96px;
+      background: #D92B2B; color: #FFFFFF; font-family: 'JetBrainsMono', monospace; font-weight: 800; font-size: 26px;
+      padding: 10px 22px; border: 4px solid #111111; border-radius: 12px; box-shadow: 6px 6px 0 #111111;
+    }
+    .speech-bubble {
+      position: absolute; top: 280px; left: 96px; width: 650px;
+      background: #FFFFFF; border: 5px solid #111111; border-radius: 22px; padding: 24px 28px;
+      box-shadow: 10px 10px 0 #111111; opacity: 0;
+    }
+    .speech-bubble .ml { font-family: 'Manjari', sans-serif; font-size: 40px; font-weight: 700; color: #111111; line-height: 1.3; }
+    .speech-bubble .en { margin-top: 8px; font-family: 'JetBrainsMono', monospace; font-size: 22px; font-weight: 800; color: #D92B2B; }
+
+    .jcb-card {
+      position: absolute; top: 530px; left: 96px; width: 420px;
+      background: #F2A51C; border: 5px solid #111111; border-radius: 18px; padding: 20px;
+      box-shadow: 10px 10px 0 #111111; opacity: 0;
+    }
+    .jcb-card .big { font-size: 56px; font-weight: 900; color: #111111; line-height: 1; }
+    .jcb-card .sub { margin-top: 6px; font-family: 'JetBrainsMono', monospace; font-size: 22px; font-weight: 800; color: #064E3B; }
+
+    /* Local Chettan Stick Character (left) + Background Crowd + Raja (right) */
+    .chettan-rig { position: absolute; left: 90px; top: 750px; width: 420px; height: 680px; z-index: 6; }
+    .raja-rig { position: absolute; left: 560px; top: 650px; width: 450px; height: 780px; z-index: 6; transform-origin: 50% 85%; }
+    .raja-head-wrap { position: absolute; left: 105px; top: 0px; width: 240px; height: 295px; transform-origin: 50% 86%; z-index: 4; }
+    .raja-head-wrap img { width: 100%; height: 100%; object-fit: contain; }
+    .raja-body-svg { position: absolute; left: 0; top: 235px; width: 480px; height: 575px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-03-chettan-panic" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm1" class="watermark" data-layout-ignore="true">CALL JCB?!</div>
+      <div class="top-pill">LOCAL WARNING · KANNUR</div>
+
+      <div id="bubble" class="speech-bubble">
+        <div class="ml">"എടാ പൊന്നുമോനെ, വണ്ടി ഇപ്പൊ മണലിൽ പുതഞ്ഞ് സീൻ ആവും!"</div>
+        <div class="en">CHETTAN: "CALL THE JCB!!"</div>
+      </div>
+
+      <div id="jcb-card" class="jcb-card">
+        <div class="big">JCB ALERT!</div>
+        <div class="sub">NORMAL BEACH EXPECTATION</div>
+      </div>
+
+      <!-- Custom Local Chettan Stick Character + Bystander -->
+      <svg id="chettan" class="chettan-rig" viewBox="0 0 420 680">
+        <!-- Background beachgoer stick figure -->
+        <g opacity="0.45" transform="translate(260, 80) scale(0.75)">
+          <circle cx="90" cy="60" r="42" fill="#d89c74" stroke="#111" stroke-width="8"/>
+          <rect x="55" y="105" width="70" height="120" rx="16" fill="#064E3B" stroke="#111" stroke-width="8"/>
+          <path d="M 72 225 L 64 360 M 108 225 L 116 360" stroke="#111" stroke-width="12" stroke-linecap="round"/>
+        </g>
+        <!-- Chettan legs -->
+        <g id="c-leg-l"><path d="M 155 440 L 140 550 L 130 640" stroke="#111" stroke-width="14" stroke-linecap="round" fill="none"/><ellipse cx="115" cy="645" rx="30" ry="12" fill="#111"/></g>
+        <g id="c-leg-r"><path d="M 225 440 L 240 550 L 250 640" stroke="#111" stroke-width="14" stroke-linecap="round" fill="none"/><ellipse cx="265" cy="645" rx="30" ry="12" fill="#111"/></g>
+        <!-- Chettan arms (hands on head!) -->
+        <g id="c-arm-l"><path d="M 120 270 Q 45 200 105 110" stroke="#111" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="105" cy="108" r="20" fill="#d89c74" stroke="#111" stroke-width="5"/></g>
+        <g id="c-arm-r"><path d="M 260 270 Q 335 200 275 110" stroke="#111" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="275" cy="108" r="20" fill="#d89c74" stroke="#111" stroke-width="5"/></g>
+        <!-- Shirt + Mundu -->
+        <rect x="115" y="235" width="150" height="120" rx="22" fill="#fef3c7" stroke="#111" stroke-width="7"/>
+        <rect x="118" y="345" width="144" height="115" rx="14" fill="#ffffff" stroke="#111" stroke-width="7"/>
+        <rect x="122" y="438" width="136" height="12" fill="#F2A51C"/>
+        <!-- Bean Head + Mustache -->
+        <g id="c-head">
+          <ellipse cx="190" cy="145" rx="88" ry="82" fill="#d89c74" stroke="#111" stroke-width="8"/>
+          <path d="M 110 100 Q 190 50 270 100 Z" fill="#111"/>
+          <circle cx="155" cy="135" r="16" fill="#fff" stroke="#111" stroke-width="5"/><circle cx="157" cy="135" r="6" fill="#111"/>
+          <circle cx="225" cy="135" r="16" fill="#fff" stroke="#111" stroke-width="5"/><circle cx="223" cy="135" r="6" fill="#111"/>
+          <path d="M 135 112 L 172 120 M 245 112 L 208 120" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 190 155 Q 155 148 142 170 Q 170 162 190 164 Q 210 162 238 170 Q 225 148 190 155 Z" fill="#111"/>
+          <ellipse cx="190" cy="192" rx="20" ry="16" fill="#7f1d1d" stroke="#111" stroke-width="5"/>
+        </g>
+      </svg>
+
+      <!-- Raja Narrator -->
+      <div id="raja" class="raja-rig">
+        <div id="raja-head" class="raja-head-wrap">
+          <img src="assets/images/honey_bhasi_head.png" alt="Honey Bhasi" />
+        </div>
+        <svg class="raja-body-svg" viewBox="0 0 480 575">
+          <g id="leg-l"><path d="M 205 250 L 185 375 L 175 490" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/><ellipse cx="158" cy="496" rx="34" ry="14" fill="#111111"/></g>
+          <g id="leg-r"><path d="M 275 250 L 298 375 L 308 490" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/><ellipse cx="326" cy="496" rx="34" ry="14" fill="#111111"/></g>
+          <g id="arm-l"><path d="M 156 116 L 96 146 L 66 76" stroke="#111111" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="63" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/></g>
+          <g id="arm-r"><path d="M 324 116 L 386 146 L 414 76" stroke="#111111" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="417" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/></g>
+          <g id="torso">
+            <path d="M 155 55 Q 170 35 205 32 Q 240 48 275 32 Q 310 35 325 55 L 348 118 L 310 132 L 304 260 Q 240 272 176 260 L 170 132 L 132 118 Z" fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M 206 38 Q 240 82 274 38" stroke="#064E3B" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const AL = "152 124", AR = "328 124";
+      tl.to("#wm1", { x: -160, duration: 10.84, ease: "none" }, 0);
+      tl.fromTo("#cam", { scale: 1.05 }, { scale: 1.0, duration: 0.6, ease: "power3.out" }, 0);
+
+      tl.fromTo("#bubble", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.7)" }, 0.35);
+      tl.fromTo("#jcb-card", { opacity: 0, scale: 1.4, rotation: -12 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.25, ease: "power4.out" }, 6.10);
+
+      // Camera shake on JCB alert
+      tl.to("#cam", { x: -18, y: 12, duration: 0.05 }, 6.12);
+      tl.to("#cam", { x: 16, y: -10, duration: 0.05 }, 6.17);
+      tl.to("#cam", { x: 0, y: 0, scale: 1.04, duration: 0.16, ease: "power2.out" }, 6.22);
+
+      // Chettan frantic panic hops + head shakes
+      for (let t = 1.0; t < 9.5; t += 1.4) {
+        tl.to("#chettan", { y: -18, duration: 0.14, ease: "power2.out" }, t);
+        tl.to("#chettan", { y: 0, duration: 0.16, ease: "power2.in" }, t + 0.14);
+        tl.to("#c-head", { rotation: -8, svgOrigin: "190 145", duration: 0.14 }, t);
+        tl.to("#c-head", { rotation: 8, svgOrigin: "190 145", duration: 0.16 }, t + 0.14);
+      }
+
+      // Raja calm chop & head tilt
+      tl.to("#arm-l", { rotation: -26, svgOrigin: AL, duration: 0.20 }, 1.2);
+      tl.to("#arm-r", { rotation: 18, svgOrigin: AR, duration: 0.20 }, 1.2);
+      tl.to("#raja-head", { rotation: 9, duration: 0.25 }, 2.5);
+      tl.to("#raja-head", { rotation: -8, duration: 0.25 }, 6.2);
+
+      window.__timelines["scene-03-chettan-panic"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

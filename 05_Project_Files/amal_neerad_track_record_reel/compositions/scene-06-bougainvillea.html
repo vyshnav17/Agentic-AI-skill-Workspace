@@ -1,0 +1,110 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px; height: 1920px; background: #F4F1EA; position: relative; overflow: hidden;
+      font-family: 'Montserrat', sans-serif; color: #111111;
+    }
+    #cam { position: absolute; inset: 0; width: 1080px; height: 1920px; transform-origin: 50% 48%; }
+    .paper-grid {
+      position: absolute; inset: -120px;
+      background-image: linear-gradient(rgba(17, 17, 17, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark { position: absolute; top: 380px; left: -40px; font-size: 200px; font-weight: 900; color: rgba(217, 43, 43, 0.055); white-space: nowrap; pointer-events: none; }
+    .top-pill {
+      position: absolute; top: 188px; left: 112px; background: #064E3B; color: #F2A51C;
+      font-family: 'JetBrainsMono', monospace; font-weight: 800; font-size: 26px; letter-spacing: 0.05em;
+      padding: 10px 22px; border: 4px solid #111111; border-radius: 12px; box-shadow: 6px 6px 0 #111111;
+    }
+    .title-block { position: absolute; top: 274px; left: 112px; width: 856px; }
+    .title-block h1 { font-size: 62px; font-weight: 900; line-height: 1.04; text-transform: uppercase; }
+    .title-block .yr { display: inline-block; background: #F2A51C; padding: 2px 14px; border: 4px solid #111111; box-shadow: 5px 5px 0 #111111; margin-right: 10px; }
+    .poster-card {
+      position: absolute; top: 440px; left: 112px; width: 450px;
+      background: #041E16; border: 5px solid #111111; border-radius: 18px; padding: 14px; box-shadow: 12px 12px 0 #111111;
+    }
+    .poster-card img { width: 100%; height: 590px; object-fit: cover; border-radius: 10px; border: 3px solid #111111; display: block; }
+    .stat-card {
+      position: absolute; top: 1120px; left: 112px; width: 480px;
+      background: #FFFFFF; border: 4px solid #111111; border-radius: 16px; padding: 18px 22px; box-shadow: 8px 8px 0 #111111; opacity: 0;
+    }
+    .stat-card .lbl { font-family: 'JetBrainsMono', monospace; font-size: 22px; font-weight: 800; color: #064E3B; }
+    .stat-card .val { font-size: 46px; font-weight: 900; color: #111111; margin-top: 4px; }
+    .stat-card .sub { font-family: 'JetBrainsMono', monospace; font-size: 20px; font-weight: 700; color: #444444; margin-top: 4px; }
+    .verdict-stamp {
+      position: absolute; top: 660px; left: 160px; background: #F2A51C; color: #111111;
+      font-size: 58px; font-weight: 900; padding: 14px 44px; border: 5px solid #111111; border-radius: 14px;
+      box-shadow: 10px 10px 0 #111111; opacity: 0; z-index: 9;
+    }
+    .vak-rig { position: absolute; left: 520px; top: 545px; width: 520px; height: 840px; z-index: 6; }
+    .vak-head { position: absolute; left: 0; top: 0; width: 250px; height: 308px; transform-origin: 50% 85%; z-index: 4; pointer-events: none; }
+    .vak-head img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.22)); }
+    .vak-svg { position: absolute; inset: 0; width: 520px; height: 840px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-06-bougainvillea" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm1" class="watermark" data-layout-ignore="true">2024 · 5/6</div>
+
+      <div class="top-pill">FILM 05 / 06 · PSYCHOLOGICAL THRILLER</div>
+
+      <div class="title-block">
+        <h1><span class="yr">2024</span> BOUGAINVILLEA</h1>
+      </div>
+
+      <div id="poster" class="poster-card">
+        <img src="assets/images/poster_bougainvillea.jpg" alt="Bougainvillea Poster" />
+      </div>
+
+      <div id="stat-card" class="stat-card">
+        <div class="lbl">WORLDWIDE GROSS</div>
+        <div class="val">~₹36–36.7 CR</div>
+        <div class="sub">KUNCHACKO · JYOTHIRMAYI · FAHADH</div>
+      </div>
+
+      <div id="verdict" class="verdict-stamp">HIT</div>
+
+      <div class="vak-rig"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const rig = window.createVakkachanRig("scene-06-bougainvillea", tl, { x: 45, armL: -25, elbowL: -40, armR: 25, elbowR: 40 });
+
+      tl.to("#wm1", { x: -160, duration: 10.12, ease: "none" }, 0);
+      tl.fromTo("#cam", { scale: 1.04, x: 18, y: 0 }, { scale: 1.0, x: 0, y: 0, duration: 0.70, ease: "power3.out" }, 0);
+
+      // Walk in + 1-2-3 fluid counting gestures for Chackochan, Jyothirmayi, Fahadh
+      rig.walk(0.15, 1.25, 45, 0, 2);
+      rig.pose(2.68, 0.38, { lean: -8, armL: -95, elbowL: -25, armR: 30, elbowR: 85, headTilt: -8 }, "power2.inOut");
+      rig.pose(3.45, 0.38, { lean: -3, armL: -60, elbowL: -70, armR: 85, elbowR: 40, headTilt: 5 }, "power2.inOut");
+      rig.pose(4.25, 0.42, { lean: 4, armL: -115, elbowL: -25, armR: 95, elbowR: 35, headTilt: -5 }, "power2.inOut");
+
+      // 5.32s local (62.38s global): "36 കോടിക്ക് മുകളിൽ കളക്ഷൻ. സംഗതി ക്ലീൻ!"
+      tl.fromTo("#stat-card", { opacity: 0, y: 50, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.7)" }, 5.32);
+      tl.to("#cam", { scale: 1.05, x: -12, y: 10, duration: 0.45, ease: "power3.out" }, 5.32);
+      rig.hop(5.32, 30, 0.44);
+      rig.pose(5.55, 0.50, { lean: -5, armL: -78, elbowL: -35, armR: 112, elbowR: 35, headTilt: 6 }, "power2.inOut");
+      rig.talk(7.30, 1.15, 7);
+
+      // 9.35s local (66.41s global): "Verdict: HIT!"
+      tl.fromTo("#verdict", { opacity: 0, scale: 1.7, rotation: -15 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.24, ease: "power4.out" }, 9.35);
+      tl.to("#cam", { x: -14, y: 10, duration: 0.05 }, 9.37);
+      tl.to("#cam", { x: 12, y: -8, duration: 0.05 }, 9.42);
+      tl.to("#cam", { x: 0, y: 0, scale: 1.03, duration: 0.16, ease: "power2.out" }, 9.47);
+      rig.pose(9.25, 0.12, { squash: 0.87 }, "power2.in");
+      rig.pose(9.38, 0.28, { squash: 1.08, armR: 150, elbowR: 15, armL: -88, elbowL: -25, headTilt: -9 }, "back.out(1.6)");
+      rig.pose(9.72, 0.32, { squash: 1.0, headTilt: 0 }, "power2.out");
+
+      window.__timelines["scene-06-bougainvillea"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

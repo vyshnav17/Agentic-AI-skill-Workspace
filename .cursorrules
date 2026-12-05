@@ -1,0 +1,13 @@
+# Cursor Rules — @keralainframe Agentic AI Skill Workspace
+
+Always read `AGENTS.md` and `brand/about_me/` before starting any task in this workspace.
+
+Key rules:
+1. Brand identity: `@keralainframe` (Kerala, India — Malayalam-first Kochi-slang short-form video creator).
+2. Design tokens: `brand/tokens.json`, `brand/BRAND_DESIGN_SYSTEM.md`, `brand/style.md`.
+3. Safe zones for 9:16 (1080x1920): Bottom 15% (Y > 1630px) is a strict dead zone with zero critical text or UI.
+4. Malayalam fonts: Always use local Kalkandam fonts at `03_Graphics_Assets/Fonts/kalkandam/fonts/unicode/`.
+5. Skills: All 47 agentic skills live in `.agents/skills/<skill-name>/SKILL.md`. Read the matching `SKILL.md` before executing any video, research, script, or audio workflow.
+6. Video templates: See `prompts/videos/` for 18 ready-to-use per-video template prompts and `prompts/forms/` for structured brief forms.
+7. Script-First Rule: For 3D-code reels, deliver the Malayalam narration script first and wait for the creator's voiceover before generating 3D scene code.
+8. Never invent numbers, box-office deals, or unverified claims. Never commit or print `tools/.env`.

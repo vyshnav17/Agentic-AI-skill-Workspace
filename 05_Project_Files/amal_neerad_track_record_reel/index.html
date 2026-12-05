@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ml">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/js/vakkachan-rig.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #F4F1EA;
+      }
+      #root {
+        width: 1080px;
+        height: 1920px;
+        position: relative;
+        background: #F4F1EA;
+      }
+      .scene-wrap, .scene-host {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="103.65"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- Graphics Scenes (Track 0, exact VO-synced intervals, seam-stamped on .scene-wrap) -->
+      <div id="wrap-01" class="scene-wrap" style="z-index: 1;">
+        <div id="host-01" class="clip scene-host"
+          data-composition-src="compositions/scene-01-hook.html"
+          data-composition-id="scene-01-hook"
+          data-start="0" data-duration="11.35"
+          data-track-index="0" data-track-kind="graphics"></div>
+      </div>
+
+      <div id="wrap-02" class="scene-wrap" style="z-index: 2;">
+        <div id="host-02" class="clip scene-host"
+          data-composition-src="compositions/scene-02-iyob.html"
+          data-composition-id="scene-02-iyob"
+          data-start="11.35" data-duration="9.87"
+          data-track-index="0" data-track-kind="graphics"></div>
+      </div>
+
+      <div id="wrap-03" class="scene-wrap" style="z-index: 3;">
+        <div id="host-03" class="clip scene-host"
+          data-composition-src="compositions/scene-03-cia.html"
+          data-composition-id="scene-03-cia"
+          data-start="21.22" data-duration="13.75"
+          data-track-index="0" data-track-kind="graphics"></div>
+      </div>
+
+      <div id="wrap-04" class="scene-wrap" style="z-index: 4;">
+        <div id="host-04" class="clip scene-host"
+          data-composition-src="compositions/scene-04-varathan.html"
+          data-composition-id="scene-04-varathan"
+          data-start="34.97" data-duration="10.48"
+          data-track-index="0" data-track-kind="graphics"></div>
+      </div>
+
+      <div id="wrap-05" class="scene-wrap" style="z-index: 5;">
+        <div id="host-05" class="clip scene-host"
+          data-composition-src="compositions/scene-05-bheeshma.html"
+          data-composition-id="scene-05-bheeshma"
+          data-start="45.45" data-duration="11.61"
+          data-track-index="0" data-track-kind="graphics"></div>
+      </div>
+
+      <div id="wrap-06" class="scene-wrap" style="z-index: 6;">
+        <div id="host-06" class="clip scene-host"
+          data-composition-src="compositions/scene-06-bougainvillea.html"
+          data-composition-id="scene-06-bougainvillea"
+          data-start="57.06" data-duration="10.12"
+          data-track-index="0" data-track-kind="graphics"></div>
+      </div>
+
+      <div id="wrap-07" class="scene-wrap" style="z-index: 7;">
+        <div id="host-07" class="clip scene-host"
+          data-composition-src="compositions/scene-07-bachelor.html"
+          data-composition-id="scene-07-bachelor"
+          data-start="67.18" data-duration="16.48"
+          data-track-index="0" data-track-kind="graphics"></div>
+      </div>
+
+      <div id="wrap-08" class="scene-wrap" style="z-index: 8;">
+        <div id="host-08" class="clip scene-host"
+          data-composition-src="compositions/scene-08-scorecard.html"
+          data-composition-id="scene-08-scorecard"
+          data-start="83.66" data-duration="19.99"
+          data-track-index="0" data-track-kind="graphics"></div>
+      </div>
+
+      <!-- Kinetic Malayalam Captions Overlay (Track 1) -->
+      <div id="host-captions" class="clip scene-host" style="z-index: 20;"
+        data-composition-src="compositions/captions-malayalam.html"
+        data-composition-id="captions-malayalam"
+        data-start="0" data-duration="103.65"
+        data-track-index="1" data-track-kind="captions"
+        data-layout-allow-overlap="true"></div>
+
+      <!-- Persistent @keralainframe Watermark (Track 6) -->
+      <div id="host-watermark" class="clip scene-host" style="z-index: 25;"
+        data-composition-src="compositions/watermark-overlay.html"
+        data-composition-id="watermark-overlay"
+        data-start="0" data-duration="103.65"
+        data-track-index="6" data-track-kind="graphics"
+        data-layout-allow-overlap="true"></div>
+
+      <!-- Voiceover Master (Track 2 — Boosted Crystal Clear) -->
+      <audio id="vo-master" class="clip" src="assets/audio/voiceover.wav"
+        data-start="0" data-duration="103.63" data-track-index="2" volume="1.0"></audio>
+
+      <!-- Sidechain-Ducked Swagger BGM (Track 5) -->
+      <audio id="bgm-swagger" class="clip" src="assets/audio/bgm_swagger.wav"
+        data-start="0" data-duration="100.95" data-track-index="5" volume="0.80"></audio>
+
+      <!-- Synced Foley & Transitions SFX (exact VO-aligned timestamps) -->
+      <audio id="sfx-shutter-0" class="clip" src="assets/audio/sfx/shutter.wav" data-start="0.05" data-duration="0.4" data-track-index="3" volume="0.38"></audio>
+      <audio id="sfx-pop-hook" class="clip" src="assets/audio/sfx/pop.wav" data-start="1.97" data-duration="0.12" data-track-index="4" volume="0.38"></audio>
+      <audio id="sfx-stamp-hook" class="clip" src="assets/audio/sfx/stamp_hit.wav" data-start="6.70" data-duration="0.22" data-track-index="4" volume="0.40"></audio>
+      <audio id="sfx-card-hook" class="clip" src="assets/audio/sfx/card_drop.wav" data-start="8.90" data-duration="0.35" data-track-index="4" volume="0.40"></audio>
+
+      <audio id="sfx-whoosh-1" class="clip" src="assets/audio/sfx/whoosh_1.wav" data-start="11.35" data-duration="0.4" data-track-index="3" volume="0.35"></audio>
+      <audio id="sfx-card-iyob" class="clip" src="assets/audio/sfx/card_drop.wav" data-start="15.99" data-duration="0.35" data-track-index="4" volume="0.38"></audio>
+      <audio id="sfx-stamp-iyob" class="clip" src="assets/audio/sfx/stamp_hit.wav" data-start="20.05" data-duration="0.22" data-track-index="4" volume="0.44"></audio>
+
+      <audio id="sfx-whoosh-2" class="clip" src="assets/audio/sfx/whoosh_2.wav" data-start="21.22" data-duration="0.4" data-track-index="3" volume="0.35"></audio>
+      <audio id="sfx-pop-bb2" class="clip" src="assets/audio/sfx/pop.wav" data-start="26.82" data-duration="0.12" data-track-index="4" volume="0.38"></audio>
+      <audio id="sfx-card-cia" class="clip" src="assets/audio/sfx/card_drop.wav" data-start="30.20" data-duration="0.35" data-track-index="4" volume="0.38"></audio>
+      <audio id="sfx-stamp-cia" class="clip" src="assets/audio/sfx/stamp_hit.wav" data-start="33.82" data-duration="0.22" data-track-index="4" volume="0.44"></audio>
+
+      <audio id="sfx-whoosh-3" class="clip" src="assets/audio/sfx/whoosh_1.wav" data-start="34.97" data-duration="0.4" data-track-index="3" volume="0.35"></audio>
+      <audio id="sfx-card-varathan" class="clip" src="assets/audio/sfx/card_drop.wav" data-start="38.83" data-duration="0.35" data-track-index="4" volume="0.38"></audio>
+      <audio id="sfx-stamp-varathan" class="clip" src="assets/audio/sfx/stamp_hit.wav" data-start="44.42" data-duration="0.22" data-track-index="4" volume="0.44"></audio>
+
+      <audio id="sfx-whoosh-4" class="clip" src="assets/audio/sfx/whoosh_2.wav" data-start="45.45" data-duration="0.4" data-track-index="3" volume="0.35"></audio>
+      <audio id="sfx-bass-bheeshma" class="clip" src="assets/audio/sfx/bass_drop.wav" data-start="50.27" data-duration="1.8" data-track-index="4" volume="0.36"></audio>
+      <audio id="sfx-stamp-bheeshma" class="clip" src="assets/audio/sfx/stamp_hit.wav" data-start="55.95" data-duration="0.22" data-track-index="3" volume="0.46"></audio>
+
+      <audio id="sfx-whoosh-5" class="clip" src="assets/audio/sfx/whoosh_1.wav" data-start="57.06" data-duration="0.4" data-track-index="3" volume="0.35"></audio>
+      <audio id="sfx-card-boug" class="clip" src="assets/audio/sfx/card_drop.wav" data-start="62.38" data-duration="0.35" data-track-index="4" volume="0.38"></audio>
+      <audio id="sfx-stamp-boug" class="clip" src="assets/audio/sfx/stamp_hit.wav" data-start="66.41" data-duration="0.22" data-track-index="4" volume="0.42"></audio>
+
+      <audio id="sfx-bass-pivot" class="clip" src="assets/audio/sfx/bass_drop.wav" data-start="67.18" data-duration="1.6" data-track-index="3" volume="0.36"></audio>
+      <audio id="sfx-card-bachelor" class="clip" src="assets/audio/sfx/card_drop.wav" data-start="72.66" data-duration="0.35" data-track-index="4" volume="0.38"></audio>
+      <audio id="sfx-crack-flop" class="clip" src="assets/audio/sfx/glass_crack.wav" data-start="77.17" data-duration="0.45" data-track-index="4" volume="0.44"></audio>
+      <audio id="sfx-kick-flop" class="clip" src="assets/audio/sfx/kick_thud.wav" data-start="82.73" data-duration="0.25" data-track-index="3" volume="0.46"></audio>
+
+      <audio id="sfx-whoosh-6" class="clip" src="assets/audio/sfx/whoosh_2.wav" data-start="83.66" data-duration="0.4" data-track-index="3" volume="0.35"></audio>
+      <audio id="sfx-pop-score" class="clip" src="assets/audio/sfx/pop.wav" data-start="87.88" data-duration="0.12" data-track-index="4" volume="0.40"></audio>
+      <audio id="sfx-stamp-score" class="clip" src="assets/audio/sfx/stamp_hit.wav" data-start="92.41" data-duration="0.22" data-track-index="4" volume="0.42"></audio>
+      <audio id="sfx-card-cta" class="clip" src="assets/audio/sfx/card_drop.wav" data-start="95.38" data-duration="0.35" data-track-index="4" volume="0.38"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+
+      // <seams:auto> — generated by seam-stamp.mjs from ledger.json; do not hand-edit.
+      // Regenerate: node <motion-doctrine>/scripts/seam-stamp.mjs --ledger ledger.json --write index.html
+      gsap.set("#wrap-01", { autoAlpha: 1, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set(["#wrap-02","#wrap-03","#wrap-04","#wrap-05","#wrap-06","#wrap-08"], { autoAlpha: 0, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set("#wrap-07", { autoAlpha: 0, scale: 1.25, filter: "blur(14px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      
+      // SEAM — hook→iyob : cut-the-curve LEFT (cut @11.35)
+      tl.to("#wrap-01", { xPercent: -12, autoAlpha: 0, duration: 0.3, ease: "power3.in" }, 11.05);
+      tl.set("#wrap-01", { autoAlpha: 0 }, 11.35);
+      tl.fromTo("#wrap-02", { xPercent: 12, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.38, ease: "power4.out", immediateRender: false }, 11.35);
+      
+      // SEAM — iyob→cia : cut-the-curve LEFT (cut @21.22)
+      tl.to("#wrap-02", { xPercent: -12, autoAlpha: 0, duration: 0.3, ease: "power3.in" }, 20.92);
+      tl.set("#wrap-02", { autoAlpha: 0 }, 21.22);
+      tl.fromTo("#wrap-03", { xPercent: 12, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.38, ease: "power4.out", immediateRender: false }, 21.22);
+      
+      // SEAM — cia→varathan : cut-the-curve LEFT (cut @34.97)
+      tl.to("#wrap-03", { xPercent: -12, autoAlpha: 0, duration: 0.3, ease: "power3.in" }, 34.67);
+      tl.set("#wrap-03", { autoAlpha: 0 }, 34.97);
+      tl.fromTo("#wrap-04", { xPercent: 12, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.38, ease: "power4.out", immediateRender: false }, 34.97);
+      
+      // SEAM — varathan→bheeshma : cut-the-curve LEFT (cut @45.45)
+      tl.to("#wrap-04", { xPercent: -12, autoAlpha: 0, duration: 0.3, ease: "power3.in" }, 45.15);
+      tl.set("#wrap-04", { autoAlpha: 0 }, 45.45);
+      tl.fromTo("#wrap-05", { xPercent: 12, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.38, ease: "power4.out", immediateRender: false }, 45.45);
+      
+      // SEAM — bheeshma→bougainvillea : cut-the-curve LEFT (cut @57.06)
+      tl.to("#wrap-05", { xPercent: -12, autoAlpha: 0, duration: 0.3, ease: "power3.in" }, 56.76);
+      tl.set("#wrap-05", { autoAlpha: 0 }, 57.06);
+      tl.fromTo("#wrap-06", { xPercent: 12, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.38, ease: "power4.out", immediateRender: false }, 57.06);
+      
+      // SEAM — bougainvillea→bachelor : inverse zoom-through (cut @67.18)
+      tl.to("#wrap-06", { scale: 0.8, filter: "blur(14px)", duration: 0.21, ease: "power3.in" }, 66.97);
+      tl.to("#wrap-06", { autoAlpha: 0, duration: 0.21, ease: "none" }, 66.97);
+      tl.set("#wrap-06", { autoAlpha: 0 }, 67.18);
+      tl.fromTo("#wrap-07", { autoAlpha: 0.15, scale: 1.25, filter: "blur(14px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.48, ease: "expo.out", immediateRender: false }, 67.18);
+      
+      // SEAM — bachelor→scorecard : cut-the-curve LEFT (cut @83.66)
+      tl.to("#wrap-07", { xPercent: -12, autoAlpha: 0, duration: 0.3, ease: "power3.in" }, 83.36);
+      tl.set("#wrap-07", { autoAlpha: 0 }, 83.66);
+      tl.fromTo("#wrap-08", { xPercent: 12, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.38, ease: "power4.out", immediateRender: false }, 83.66);
+      
+      // </seams:auto>
+
+      tl.to({}, { duration: 103.65 }, 0);
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,185 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      background: linear-gradient(160deg, #E1D5FD 0%, #F4EEFD 50%, #FDE7DF 100%);
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .ui-card {
+      position: absolute;
+      top: 165px;
+      left: 64px;
+      width: 952px;
+      height: 885px;
+      background: #FFFFFF;
+      border: 5px solid #16161d;
+      border-radius: 34px;
+      padding: 32px;
+      box-shadow: 0 18px 0 rgba(22, 22, 29, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .header { display: flex; justify-content: space-between; align-items: center; }
+    .date-pill {
+      background: #6C5CE7;
+      color: #FFFFFF;
+      border: 3px solid #16161d;
+      font-size: 24px;
+      font-weight: 900;
+      padding: 10px 22px;
+      border-radius: 999px;
+    }
+    .sub-pill {
+      background: #DCFCE7;
+      color: #15803D;
+      border: 3px solid #16161d;
+      font-size: 20px;
+      font-weight: 900;
+      padding: 10px 18px;
+      border-radius: 999px;
+    }
+    .spotlight {
+      position: relative;
+      height: 490px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 4px solid #16161d;
+      background: #0F172A;
+    }
+    .spot-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+    }
+    .spot-slide img.bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      filter: blur(16px) brightness(0.5);
+      transform: scale(1.15);
+    }
+    .spot-slide img.fg {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      object-fit: contain;
+      z-index: 2;
+      display: block;
+    }
+    .spot-bar {
+      position: relative;
+      z-index: 3;
+      height: 90px;
+      background: #16161d;
+      color: #FFFFFF;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .spot-title { font-size: 32px; font-weight: 900; }
+    .spot-tag {
+      background: #4ADE80;
+      color: #0B1911;
+      font-size: 18px;
+      font-weight: 900;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+    /* Always-visible thumbnail strip of ALL 3 Malayalam posters */
+    .thumb-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      height: 200px;
+    }
+    .thumb {
+      border-radius: 18px;
+      border: 4px solid #CBD5E1;
+      overflow: hidden;
+      background: #16161d;
+      display: flex;
+      flex-direction: column;
+    }
+    .thumb img {
+      width: 100%;
+      height: 148px;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb .t-lbl {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 900;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-dec04-ml" data-width="1080" data-height="1920">
+    <div class="ui-card" id="dec04ml-card">
+      <div class="header">
+        <div class="date-pill">DEC 04 • MALAYALAM</div>
+        <div class="sub-pill">ALL 3 ON DEC 04</div>
+      </div>
+
+      <div class="spotlight">
+        <div class="spot-slide" id="ms-0">
+          <img class="bg" src="assets/posters/05_neekkam.jpg" alt="" />
+          <img class="fg" src="assets/posters/05_neekkam.jpg" alt="Neekkam" />
+          <div class="spot-bar"><span class="spot-title">NEEKKAM</span><span class="spot-tag">DILEEP</span></div>
+        </div>
+        <div class="spot-slide" id="ms-1">
+          <img class="bg" src="assets/posters/11_merry_boys.jpg" alt="" />
+          <img class="fg" src="assets/posters/11_merry_boys.jpg" alt="Merry Boys" />
+          <div class="spot-bar"><span class="spot-title">MERRY BOYS</span><span class="spot-tag">YOUTH ENTERTAINER</span></div>
+        </div>
+        <div class="spot-slide" id="ms-2">
+          <img class="bg" src="assets/posters/08_chanku_kattole.jpg" alt="" />
+          <img class="fg" src="assets/posters/08_chanku_kattole.jpg" alt="Chanku Kattole" />
+          <div class="spot-bar"><span class="spot-title">CHANKU KATTOLE</span><span class="spot-tag">MANY MANY HAPPY RETURNS</span></div>
+        </div>
+      </div>
+
+      <div class="thumb-strip">
+        <div class="thumb" id="mt-0"><img src="assets/posters/05_neekkam.jpg" alt="Neekkam" /><div class="t-lbl">NEEKKAM</div></div>
+        <div class="thumb" id="mt-1"><img src="assets/posters/11_merry_boys.jpg" alt="Merry Boys" /><div class="t-lbl">MERRY BOYS</div></div>
+        <div class="thumb" id="mt-2"><img src="assets/posters/08_chanku_kattole.jpg" alt="Chanku Kattole" /><div class="t-lbl">CHANKU KATTOLE</div></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.from('#dec04ml-card', { scale: 0.92, y: 30, opacity: 0, duration: 0.3, ease: 'back.out(1.4)' }, 0.05);
+      // Slot 0: 0.00 - 1.55 (Neekkam)
+      tl.fromTo('#ms-0', { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.22, ease: 'power2.out' }, 0.08)
+        .to('#mt-0', { borderColor: '#6C5CE7', scale: 1.04, duration: 0.2 }, 0.08)
+        .to('#ms-0', { opacity: 0, duration: 0.16 }, 1.45)
+        .to('#mt-0', { borderColor: '#CBD5E1', scale: 1, duration: 0.16 }, 1.45);
+      // Slot 1: 1.55 - 3.10 (Merry Boys)
+      tl.fromTo('#ms-1', { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.22, ease: 'back.out(1.2)' }, 1.55)
+        .to('#mt-1', { borderColor: '#6C5CE7', scale: 1.04, duration: 0.2 }, 1.55)
+        .to('#ms-1', { opacity: 0, duration: 0.16 }, 2.95)
+        .to('#mt-1', { borderColor: '#CBD5E1', scale: 1, duration: 0.16 }, 2.95);
+      // Slot 2: 3.10 - 7.21 (Chanku Kattole)
+      tl.fromTo('#ms-2', { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.22, ease: 'back.out(1.2)' }, 3.05)
+        .to('#mt-2', { borderColor: '#6C5CE7', scale: 1.04, duration: 0.2 }, 3.05)
+        .to('#dec04ml-card', { scale: 0.96, opacity: 0, y: -24, duration: 0.25, ease: 'power2.in' }, 6.9);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene-dec04-ml'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,62 @@
+{
+  "fps": 60,
+  "seams": [
+    {
+      "id": "hook→ajp",
+      "cut": 12.80,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-01", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-02", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "ajp→day1",
+      "cut": 20.35,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-02", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-03", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "day1→gst",
+      "cut": 35.62,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-03", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-04", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "gst→share",
+      "cut": 48.95,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-04", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-05", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "share→overseas",
+      "cut": 59.75,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-05", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-06", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "overseas→reality",
+      "cut": 68.32,
+      "technique": "inverse zoom-through",
+      "blur": 14,
+      "exit": { "selector": "#wrap-06", "axis": "z", "dir": -1, "dur": 0.21 },
+      "entry": { "selector": "#wrap-07", "axis": "z", "dir": -1, "dur": 0.48, "scanRoot": "#wrap-07" }
+    },
+    {
+      "id": "reality→ott",
+      "cut": 84.35,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-07", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-08", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "ott→cta",
+      "cut": 92.15,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-08", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-09", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    }
+  ]
+}

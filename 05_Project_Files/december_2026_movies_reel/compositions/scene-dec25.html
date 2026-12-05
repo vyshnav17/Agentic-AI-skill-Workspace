@@ -1,0 +1,142 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      background: linear-gradient(160deg, #BDEBDE 0%, #D2E6FF 48%, #FDDBC2 100%);
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .ui-card {
+      position: absolute;
+      top: 165px;
+      left: 64px;
+      width: 952px;
+      height: 885px;
+      background: #FFFFFF;
+      border: 5px solid #16161d;
+      border-radius: 34px;
+      padding: 32px;
+      box-shadow: 0 18px 0 rgba(22, 22, 29, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .header { display: flex; justify-content: space-between; align-items: center; }
+    .date-pill {
+      background: #22C55E;
+      color: #0B1911;
+      border: 3px solid #16161d;
+      font-size: 24px;
+      font-weight: 900;
+      padding: 10px 22px;
+      border-radius: 999px;
+    }
+    .sub-pill {
+      background: #EEF2FF;
+      color: #4F46E5;
+      border: 3px solid #16161d;
+      font-size: 20px;
+      font-weight: 900;
+      padding: 10px 18px;
+      border-radius: 999px;
+    }
+    .xmas-item {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 4px solid #16161d;
+      height: 350px;
+      display: flex;
+      flex-direction: column;
+    }
+    .x-img {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+    }
+    .x-img img.bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(14px) brightness(0.5);
+      transform: scale(1.15);
+    }
+    .x-img img.fg {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      z-index: 2;
+    }
+    .xmas-bar {
+      padding: 16px 24px;
+      background: #16161d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .xmas-bar .title { font-size: 28px; font-weight: 900; }
+    .xmas-bar .badge {
+      background: #4ADE80;
+      color: #0B1911;
+      font-size: 17px;
+      font-weight: 900;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+    .xmas-item.hp .badge { background: #6C5CE7; color: #FFFFFF; }
+  </style>
+
+  <div id="root" data-composition-id="scene-dec25" data-width="1080" data-height="1920">
+    <div class="ui-card" id="dec25-card">
+      <div class="header">
+        <div class="date-pill">DEC 25 • CHRISTMAS DAY</div>
+        <div class="sub-pill">THEATRE + OTT</div>
+      </div>
+
+      <div class="xmas-item" id="xm-jumanji">
+        <div class="x-img">
+          <img class="bg" src="assets/posters/24_jumanji_open_world.jpg" alt="" />
+          <img class="fg" src="assets/posters/24_jumanji_open_world.jpg" alt="Jumanji Open World" />
+        </div>
+        <div class="xmas-bar">
+          <span class="title">JUMANJI: OPEN WORLD</span>
+          <span class="badge">FINAL INSTALLMENT</span>
+        </div>
+      </div>
+
+      <div class="xmas-item hp" id="xm-hp">
+        <div class="x-img">
+          <img class="bg" src="assets/posters/25_harry_potter_hbo.jpg" alt="" />
+          <img class="fg" src="assets/posters/25_harry_potter_hbo.jpg" alt="Harry Potter HBO" />
+        </div>
+        <div class="xmas-bar">
+          <span class="title">HARRY POTTER (HBO SERIES)</span>
+          <span class="badge">8 EPISODES • OTT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.from('#dec25-card', { scale: 0.92, y: 30, opacity: 0, duration: 0.35, ease: 'back.out(1.4)' }, 0.05)
+        .to('#xm-jumanji', { scale: 1.03, borderColor: '#4ADE80', duration: 0.3, ease: 'back.out(1.4)' }, 0.4)
+        .to('#xm-jumanji', { scale: 1.0, borderColor: '#16161d', duration: 0.25 }, 4.2)
+        .to('#xm-hp', { scale: 1.03, borderColor: '#6C5CE7', duration: 0.3, ease: 'back.out(1.4)' }, 4.35)
+        .to('#xm-hp', { scale: 1.0, borderColor: '#16161d', duration: 0.25 }, 11.8)
+        .to('#dec25-card', { scale: 0.96, opacity: 0, y: -24, duration: 0.25, ease: 'power2.in' }, 15.25);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene-dec25'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,320 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      background: #F4F1EA;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+      color: #111111;
+    }
+    #cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 48%;
+    }
+    .paper-grid {
+      position: absolute;
+      inset: -120px;
+      background-image:
+        linear-gradient(rgba(17, 17, 17, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark {
+      position: absolute;
+      top: 420px;
+      left: -40px;
+      font-size: 205px;
+      font-weight: 900;
+      color: rgba(6, 78, 59, 0.055);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .top-pill {
+      position: absolute;
+      top: 224px;
+      left: 120px;
+      background: #064E3B;
+      color: #F2A51C;
+      font-family: 'JetBrainsMono', monospace;
+      font-weight: 800;
+      font-size: 28px;
+      padding: 10px 22px;
+      border: 4px solid #111111;
+      border-radius: 12px;
+      box-shadow: 6px 6px 0 #111111;
+    }
+
+    /* Stage 1: Hindi Belt Comparison Table */
+    .stage-comp { position: absolute; inset: 0; }
+    .comp-card {
+      position: absolute;
+      top: 304px;
+      left: 120px;
+      width: 840px;
+      background: #FFFFFF;
+      border: 5px solid #111111;
+      border-radius: 22px;
+      padding: 26px 28px;
+      box-shadow: 12px 12px 0 #111111;
+    }
+    .comp-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 4px solid #111111;
+    }
+    .comp-hdr .t { font-size: 32px; font-weight: 900; color: #111111; }
+    .comp-hdr .s { font-family: 'JetBrainsMono', monospace; font-size: 28px; font-weight: 800; color: #D92B2B; }
+    .bar-row { margin-bottom: 16px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .bar-meta .ww { color: #52525B; font-size: 28px; }
+    .bar-track {
+      width: 100%;
+      height: 36px;
+      background: #E7E5E4;
+      border: 3px solid #111111;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: #064E3B;
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    .bar-fill.low { background: #64748B; }
+    .bar-fill.gold { background: #D92B2B; }
+
+    /* Stage 2: Marco Surge Card */
+    .stage-surge { position: absolute; inset: 0; opacity: 0; }
+    .surge-poster {
+      position: absolute;
+      top: 304px;
+      left: 120px;
+      width: 375px;
+      background: #111111;
+      border: 5px solid #111111;
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 12px 12px 0 #111111;
+    }
+    .surge-poster img { width: 100%; height: 525px; object-fit: cover; border-radius: 10px; display: block; }
+    .stat-col {
+      position: absolute;
+      top: 304px;
+      left: 520px;
+      width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .stat-box {
+      background: #FFFFFF;
+      border: 5px solid #111111;
+      border-radius: 18px;
+      padding: 16px 20px;
+      box-shadow: 8px 8px 0 #111111;
+      opacity: 0;
+    }
+    .stat-box.dark { background: #042F2E; color: #FFFFFF; }
+    .stat-box.red { background: #D92B2B; color: #FFFFFF; }
+    .stat-box .k { font-family: 'JetBrainsMono', monospace; font-size: 28px; font-weight: 800; color: #064E3B; }
+    .stat-box.dark .k { color: #F2A51C; }
+    .stat-box.red .k { color: #FEF08A; }
+    .stat-box .v { font-size: 44px; font-weight: 900; line-height: 1.08; margin-top: 2px; }
+    .stat-box .n { font-family: 'JetBrainsMono', monospace; font-size: 28px; font-weight: 700; margin-top: 2px; opacity: 0.94; }
+
+    .record-stamp {
+      position: absolute;
+      top: 895px;
+      left: 112px;
+      background: #F2A51C;
+      color: #111111;
+      font-size: 38px;
+      font-weight: 900;
+      padding: 14px 24px;
+      border: 5px solid #111111;
+      border-radius: 14px;
+      box-shadow: 10px 10px 0 #111111;
+      opacity: 0;
+      z-index: 9;
+    }
+
+    .bal-rig {
+      position: absolute;
+      left: 330px;
+      top: 840px;
+      width: 430px;
+      height: 700px;
+      z-index: 7;
+      transform-origin: 50% 85%;
+    }
+    .bal-head-wrap {
+      position: absolute;
+      left: 100px;
+      top: 40px;
+      width: 230px;
+      height: 224px;
+      transform-origin: 50% 86%;
+      z-index: 4;
+    }
+    .bal-head-wrap img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0,0,0,0.22)); }
+    .bal-body-svg { position: absolute; left: 0; top: 220px; width: 430px; height: 480px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-03-northindia" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm" class="watermark" data-layout-ignore="true">HINDI BELT</div>
+
+      <div class="top-pill">NORTH INDIA · HINDI NETT AUDIT</div>
+
+      <div id="stage-comp" class="stage-comp">
+        <div class="comp-card">
+          <div class="comp-hdr">
+            <span class="t">HINDI-DUBBED NETT</span>
+            <span class="s">SACNILK / TRADE</span>
+          </div>
+          <div class="bar-row" id="r-emp">
+            <div class="bar-meta"><span>L2: EMPURAAN</span><span>~₹2.59 Cr</span></div>
+            <div class="bar-track"><div class="bar-fill low" id="bf-1" style="width: 22%;"></div></div>
+          </div>
+          <div class="bar-row" id="r-manj">
+            <div class="bar-meta"><span>MANJUMMEL BOYS</span><span>NEGLIGIBLE</span></div>
+            <div class="bar-track"><div class="bar-fill low" id="bf-2" style="width: 5%;"></div></div>
+          </div>
+          <div class="bar-row" id="r-aadu">
+            <div class="bar-meta"><span>AADUJEEVITHAM</span><span>~₹0.52 Cr</span></div>
+            <div class="bar-track"><div class="bar-fill low" id="bf-3" style="width: 8%;"></div></div>
+          </div>
+          <div class="bar-row" id="r-2018">
+            <div class="bar-meta"><span>2018</span><span>&lt; ₹0.30 Cr</span></div>
+            <div class="bar-track"><div class="bar-fill low" id="bf-4" style="width: 6%;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="stage-surge" class="stage-surge">
+        <div id="surge-poster" class="surge-poster">
+          <img src="assets/images/poster_marco.jpg" alt="Marco" />
+        </div>
+        <div class="stat-col">
+          <div id="sb-1" class="stat-box">
+            <div class="k">SCREEN SURGE</div>
+            <div class="v">89 → 1,000+</div>
+            <div class="n">PAN-NORTH RUN</div>
+          </div>
+          <div id="sb-2" class="stat-box dark">
+            <div class="k">HINDI BELT NETT</div>
+            <div class="v">₹12+ CR</div>
+            <div class="n">₹15+ CR HINDI GROSS</div>
+          </div>
+          <div id="sb-3" class="stat-box red">
+            <div class="k">WORLDWIDE GROSS</div>
+            <div class="v">₹100+ CR</div>
+            <div class="n">1ST 'A'-RATED ₹100 CR</div>
+          </div>
+        </div>
+        <div id="record-stamp" class="record-stamp">#1 HINDI BELT RECORD</div>
+      </div>
+
+      <div id="bal" class="bal-rig">
+        <div id="bal-head" class="bal-head-wrap">
+          <img src="assets/images/balaraman_head.png" alt="Balaraman" />
+        </div>
+        <svg class="bal-body-svg" viewBox="0 0 480 575">
+          <g id="leg-l">
+            <path d="M 205 250 L 188 375 L 178 490" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="160" cy="496" rx="34" ry="14" fill="#111111"/>
+          </g>
+          <g id="leg-r">
+            <path d="M 275 250 L 295 375 L 305 490" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="323" cy="496" rx="34" ry="14" fill="#111111"/>
+          </g>
+          <g id="arm-l">
+            <path d="M 156 116 L 96 146 L 66 76" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="63" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="arm-r">
+            <path d="M 324 116 L 386 146 L 414 76" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="417" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="torso">
+            <rect x="216" y="4" width="48" height="44" rx="14" fill="#E8B89A" stroke="#111111" stroke-width="6"/>
+            <path d="M 155 55 Q 170 35 205 32 Q 240 48 275 32 Q 310 35 325 55 L 348 118 L 310 132 L 304 260 Q 240 272 176 260 L 170 132 L 132 118 Z"
+                  fill="#042F2E" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M 206 38 Q 240 82 274 38" stroke="#F2A51C" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const rig = window.BalaramanRig.mount(document.querySelector("#bal"), tl, 16.60, { initialPose: "neutral" });
+
+      tl.to("#wm", { x: -180, duration: 16.59, ease: "none" }, 0);
+      tl.fromTo("#cam", { scale: 1.03 }, { scale: 1.0, duration: 0.70, ease: "power3.out" }, 0);
+
+      // 0.00 - 7.70s: Comparison bars with fluid pointing & skeptical shrug
+      tl.to("#bf-1", { scaleX: 1, duration: 0.55, ease: "power3.out" }, 0.35);
+      tl.to("#bf-2", { scaleX: 1, duration: 0.45, ease: "power3.out" }, 1.25);
+      rig.act(0.35, "point_left_up", { dur: 0.42 });
+      rig.act(2.85, "shrug_wide", { dur: 0.48 });
+      tl.to("#bf-3", { scaleX: 1, duration: 0.50, ease: "power3.out" }, 4.65);
+      tl.to("#bf-4", { scaleX: 1, duration: 0.50, ease: "power3.out" }, 5.55);
+      rig.act(4.65, "chop_verdict", { dur: 0.40 });
+
+      // 7.75s local (26.20s global): Walk cleanly over beside Marco Surge Stage
+      tl.to("#stage-comp", { y: -70, opacity: 0, duration: 0.30, ease: "power3.in" }, 7.75);
+      tl.set("#stage-surge", { opacity: 1 }, 7.98);
+      tl.fromTo("#surge-poster", { x: -50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.38, ease: "power3.out" }, 8.00);
+      rig.walkTo(7.95, 250, -30, 0.58, 3, "point_left_up");
+
+      // 8.08s: 89 Screens -> 1000+
+      tl.fromTo("#sb-1", { x: 50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.32, ease: "back.out(1.5)" }, 8.10);
+
+      // 9.80s: Hindi Belt 12+ Cr Nett
+      tl.fromTo("#sb-2", { x: 50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.32, ease: "back.out(1.5)" }, 9.85);
+      tl.to("#cam", { scale: 1.04, x: -16, duration: 0.50, ease: "power3.out" }, 9.90);
+      rig.act(9.85, "point_left", { dur: 0.38, override: { headTilt: 5, rHand: "open", rArmAng: 54 } });
+
+      // 12.10s: Worldwide 100+ Cr A-Rated
+      tl.fromTo("#sb-3", { x: 50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.34, ease: "back.out(1.5)" }, 12.15);
+      rig.act(12.15, "double_present", { dur: 0.42 });
+
+      // 14.30s: Stamp lands cleanly for >2s hold, punches on "മാർക്കോ!" (15.96s)
+      tl.fromTo("#record-stamp", { opacity: 0, scale: 1.4, rotation: -10 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.24, ease: "power4.out" }, 14.30);
+      rig.act(14.30, "chop_verdict", { dur: 0.36, override: { lArmAng: -108, lHand: "point", rHand: "fist", rArmAng: 44 } });
+      tl.to("#surge-poster", { scale: 1.03, duration: 0.24, ease: "power2.out" }, 15.92);
+      tl.to("#cam", { x: -14, y: 10, duration: 0.05 }, 15.96);
+      tl.to("#cam", { x: 12, y: -8, duration: 0.05 }, 16.01);
+      tl.to("#cam", { x: 0, y: 0, scale: 1.02, duration: 0.16 }, 16.06);
+      rig.act(15.90, "marco_impact", { dur: 0.26, ease: "back.out(1.5)" });
+
+      window.__timelines["scene-03-northindia"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

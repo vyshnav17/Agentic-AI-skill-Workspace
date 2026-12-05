@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ml">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+      @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+      @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0B0E14;
+        font-family: 'Montserrat', sans-serif;
+        color: #FFFFFF;
+      }
+      .canvas {
+        width: 1080px;
+        height: 1920px;
+        position: relative;
+        overflow: hidden;
+        background: #0B0E14;
+      }
+
+      /* Satellite map framed cleanly in the center */
+      .map-wrap {
+        position: absolute;
+        width: 1536px;
+        height: 1536px;
+        left: -250px;
+        top: 220px;
+        transform: scale(1.18);
+        transform-origin: 960px 850px;
+      }
+      .map-wrap img {
+        width: 1536px;
+        height: 1536px;
+        display: block;
+      }
+      .map-svg {
+        position: absolute;
+        inset: 0;
+        width: 1536px;
+        height: 1536px;
+        overflow: visible;
+      }
+
+      .vignette {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(11,14,20,0.92) 0%,
+          rgba(11,14,20,0.72) 26%,
+          rgba(11,14,20,0.12) 48%,
+          rgba(11,14,20,0.28) 68%,
+          rgba(11,14,20,0.94) 88%,
+          #0B0E14 100%
+        );
+      }
+
+      /* Top Telemetry Bar */
+      .top-bar {
+        position: absolute;
+        top: 120px;
+        left: 80px;
+        width: 920px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: 'JetBrainsMono', monospace;
+        font-size: 22px;
+        font-weight: 700;
+        color: #B0B7C3;
+        letter-spacing: 0.08em;
+      }
+      .live-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 184, 0, 0.16);
+        border: 1.5px solid #FFB800;
+        border-radius: 999px;
+        padding: 8px 20px;
+        color: #FFB800;
+      }
+
+      /* Grid-Safe Hero Block (Y: 290 - 630) */
+      .title-block {
+        position: absolute;
+        top: 280px;
+        left: 60px;
+        width: 960px;
+        text-align: center;
+      }
+      .kicker {
+        display: inline-block;
+        font-family: 'JetBrainsMono', monospace;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: #00E5FF;
+        background: rgba(0, 229, 255, 0.14);
+        border: 1.5px solid rgba(0, 229, 255, 0.45);
+        border-radius: 999px;
+        padding: 8px 24px;
+        margin-bottom: 20px;
+      }
+      .hero-title {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 900;
+        font-size: 82px;
+        line-height: 1.02;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        text-shadow: 0 8px 32px rgba(0,0,0,0.9);
+      }
+      .hero-title .hl {
+        color: #FFB800;
+        text-shadow: 0 0 36px rgba(255,184,0,0.45);
+      }
+      .ml-sub {
+        margin-top: 18px;
+        font-family: 'Manjari', sans-serif;
+        font-weight: 700;
+        font-size: 36px;
+        color: #FFFFFF;
+        text-shadow: 0 4px 16px rgba(0,0,0,0.95);
+      }
+
+      /* Bottom Grid-Safe Stat Strip (Y: 1310 - 1520) */
+      .stats-row {
+        position: absolute;
+        top: 1310px;
+        left: 70px;
+        width: 940px;
+        display: flex;
+        gap: 20px;
+      }
+      .stat-box {
+        flex: 1;
+        background: rgba(15, 20, 25, 0.90);
+        border: 1.5px solid rgba(255, 255, 255, 0.18);
+        border-radius: 16px;
+        padding: 18px 14px;
+        text-align: center;
+        box-shadow: 0 16px 36px rgba(0,0,0,0.7);
+      }
+      .stat-box.accent { border-color: #FFB800; }
+      .stat-num {
+        font-family: 'JetBrainsMono', monospace;
+        font-weight: 700;
+        font-size: 38px;
+        color: #FFB800;
+      }
+      .stat-num.cyan { color: #00E5FF; }
+      .stat-lbl {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 800;
+        font-size: 16px;
+        color: #B0B7C3;
+        letter-spacing: 0.1em;
+        margin-top: 4px;
+      }
+
+      .brand-footer {
+        position: absolute;
+        top: 1475px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 900;
+        font-size: 28px;
+        letter-spacing: 0.08em;
+        color: #FFFFFF;
+      }
+      .brand-footer span { color: #FFB800; }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <div class="map-wrap">
+        <img src="assets/maps/sat_mahe_corridor.jpg" alt="Mahe Satellite" />
+        <svg class="map-svg" viewBox="0 0 1536 1536">
+          <defs>
+            <filter id="glow-amber" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="8" result="b" />
+              <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+            <filter id="glow-cyan" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="7" result="b" />
+              <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+            <linearGradient id="car-body-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8E0000" />
+              <stop offset="35%" stop-color="#FF2E2E" />
+              <stop offset="65%" stop-color="#FF5247" />
+              <stop offset="100%" stop-color="#990000" />
+            </linearGradient>
+            <linearGradient id="car-roof-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FF6B61" />
+              <stop offset="100%" stop-color="#C90000" />
+            </linearGradient>
+            <radialGradient id="headlight-beam" cx="50%" cy="100%" r="100%">
+              <stop offset="0%" stop-color="rgba(255, 244, 178, 0.7)" />
+              <stop offset="100%" stop-color="rgba(255, 244, 178, 0)" />
+            </radialGradient>
+          </defs>
+
+          <!-- Mahe Enclave -->
+          <path d="M 760,842 L 805,785 L 860,725 L 915,692 L 985,705 L 1050,760 L 1118,796 L 1180,810 L 1225,865 L 1205,945 L 1130,1010 L 1030,1045 L 935,1030 L 855,975 L 805,905 Z"
+                fill="rgba(255, 184, 0, 0.28)" stroke="#FFB800" stroke-width="5" />
+
+          <!-- Mayyazhi River -->
+          <path d="M 1490,1180 Q 1380,1010 1280,895 T 1118,796 Q 1030,785 960,720 Q 890,665 820,745 L 755,838"
+                fill="none" stroke="#00E5FF" stroke-width="10" stroke-linecap="round" filter="url(#glow-cyan)" />
+
+          <!-- NH 66 Route -->
+          <path d="M 1215,1375 L 1165,1235 L 1135,1080 L 1118,796 L 1095,675 L 985,570 L 810,480 L 650,360"
+                fill="none" stroke="#FFB800" stroke-width="11" stroke-linecap="round" filter="url(#glow-amber)" />
+
+          <!-- 3D Red Car crossing Mahe Bridge -->
+          <g transform="translate(1118, 820) rotate(-3)">
+            <polygon points="-10,-28 -26,-90 -2,-90" fill="url(#headlight-beam)" />
+            <polygon points="10,-28 2,-90 26,-90" fill="url(#headlight-beam)" />
+            <rect x="-15" y="-27" width="34" height="62" rx="11" fill="rgba(0,0,0,0.55)" />
+            <rect x="-19" y="-12" width="5" height="8" rx="2" fill="#B30000" />
+            <rect x="14" y="-12" width="5" height="8" rx="2" fill="#B30000" />
+            <rect x="-15" y="-30" width="30" height="60" rx="10" fill="url(#car-body-grad)" stroke="#FFB3AE" stroke-width="1.2" />
+            <path d="M -11 -13 Q 0 -17 11 -13 L 9 -3 Q 0 -5 -9 -3 Z" fill="#0B1320" />
+            <path d="M -9 14 Q 0 16 9 14 L 10 22 Q 0 24 -10 22 Z" fill="#0B1320" />
+            <rect x="-10" y="-3" width="20" height="17" rx="5" fill="url(#car-roof-grad)" />
+            <rect x="-12" y="-29" width="6" height="3.5" rx="1.5" fill="#FFF7C2" />
+            <rect x="6" y="-29" width="6" height="3.5" rx="1.5" fill="#FFF7C2" />
+            <rect x="-12" y="26" width="7" height="3" rx="1" fill="#FF1E1E" />
+            <rect x="5" y="26" width="7" height="3" rx="1" fill="#FF1E1E" />
+          </g>
+
+          <!-- Clean Callouts -->
+          <circle cx="1118" cy="796" r="14" fill="#00E5FF" stroke="#FFFFFF" stroke-width="3" filter="url(#glow-cyan)" />
+          <rect x="775" y="758" width="265" height="46" rx="8" fill="rgba(11,14,20,0.92)" stroke="#00E5FF" stroke-width="2" />
+          <text x="907" y="788" text-anchor="middle" fill="#00E5FF" font-family="Montserrat, sans-serif" font-weight="900" font-size="20">MAHE BRIDGE</text>
+
+          <rect x="810" y="908" width="275" height="48" rx="8" fill="rgba(11,14,20,0.94)" stroke="#FFB800" stroke-width="2.5" />
+          <text x="947" y="940" text-anchor="middle" fill="#FFB800" font-family="Montserrat, sans-serif" font-weight="900" font-size="21">PUDUCHERRY (PY)</text>
+        </svg>
+      </div>
+
+      <div class="vignette"></div>
+
+      <div class="top-bar">
+        <span>NH 66 • 11.70°N 75.53°E</span>
+        <span class="live-pill">KL → PY → KL</span>
+      </div>
+
+      <div class="title-block">
+        <div class="kicker">2 MINUTES • 3 BORDERS</div>
+        <div class="hero-title">
+          <span class="hl">MAHE:</span><br />2-MIN ROAD TRIP
+        </div>
+        <div class="ml-sub">കേരളത്തിൽ നിന്ന് പുതുച്ചേരിയിലേക്ക് 2 മിനിറ്റ്!</div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box accent">
+          <div class="stat-num">02:00</div>
+          <div class="stat-lbl">DRIVE TIME</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num cyan">9 SQ.KM</div>
+          <div class="stat-lbl">ENCLAVE AREA</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">600 KM</div>
+          <div class="stat-lbl">TO PUDUCHERRY</div>
+        </div>
+      </div>
+
+      <div class="brand-footer">@kerala<span>inframes</span></div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,161 @@
+﻿<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root { width: 1080px; height: 1920px; background: #F4F1EA; position: relative; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #111111; }
+    #cam { position: absolute; inset: 0; width: 1080px; height: 1920px; transform-origin: 50% 48%; }
+    .paper-grid {
+      position: absolute; inset: -120px;
+      background-image: linear-gradient(rgba(17,17,17,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(17,17,17,0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark { position: absolute; top: 340px; left: -30px; font-size: 185px; font-weight: 900; color: rgba(6,78,59,0.055); white-space: nowrap; pointer-events: none; }
+    .top-pill {
+      position: absolute; top: 190px; left: 96px;
+      background: #064E3B; color: #F2A51C; font-family: 'JetBrainsMono', monospace; font-weight: 800; font-size: 26px;
+      padding: 10px 22px; border: 4px solid #111111; border-radius: 12px; box-shadow: 6px 6px 0 #111111;
+    }
+    .cap-card {
+      position: absolute; top: 280px; left: 96px; width: 888px; height: 390px;
+      background: #041E16; border: 5px solid #111111; border-radius: 18px; padding: 12px;
+      box-shadow: 10px 10px 0 #111111;
+    }
+    #cap-cv { width: 100%; height: 295px; border-radius: 10px; border: 3px solid #111111; display: block; }
+    .rock-card {
+      position: absolute; top: 700px; left: 96px; width: 520px; height: 500px;
+      background: #041E16; border: 5px solid #111111; border-radius: 18px; padding: 12px;
+      box-shadow: 10px 10px 0 #111111;
+    }
+    #rock-cv { width: 100%; height: 405px; border-radius: 10px; border: 3px solid #111111; display: block; }
+    .bar-lbl {
+      margin-top: 10px; display: flex; justify-content: space-between; align-items: center;
+      font-family: 'JetBrainsMono', monospace; font-weight: 800; font-size: 22px; color: #FFFFFF;
+    }
+    .bar-lbl .gold { background: #F2A51C; color: #111111; padding: 3px 12px; border-radius: 6px; }
+
+    .raja-rig { position: absolute; left: 575px; top: 760px; width: 450px; height: 760px; z-index: 6; transform-origin: 50% 85%; }
+    .raja-head-wrap { position: absolute; left: 105px; top: 0px; width: 240px; height: 295px; transform-origin: 50% 86%; z-index: 4; }
+    .raja-head-wrap img { width: 100%; height: 100%; object-fit: contain; }
+    .raja-body-svg { position: absolute; left: 0; top: 235px; width: 480px; height: 575px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-06-capillary-rocks" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm1" class="watermark" data-layout-ignore="true">CAPILLARY</div>
+      <div class="top-pill">WATER GLUE + ROCK BARRIER</div>
+
+      <div class="cap-card">
+        <canvas id="cap-cv" width="854" height="295"></canvas>
+        <div class="bar-lbl">
+          <span>LOW TIDE MOISTURE BRIDGES</span>
+          <span class="gold">CAPILLARY TENSION</span>
+        </div>
+      </div>
+
+      <div class="rock-card">
+        <canvas id="rock-cv" width="490" height="405"></canvas>
+        <div class="bar-lbl">
+          <span>OFFSHORE KARINKAL</span>
+          <span class="gold">WAVE BREAKER</span>
+        </div>
+      </div>
+
+      <div id="raja" class="raja-rig">
+        <div id="raja-head" class="raja-head-wrap">
+          <img src="assets/images/honey_bhasi_head.png" alt="Honey Bhasi" />
+        </div>
+        <svg class="raja-body-svg" viewBox="0 0 480 575">
+          <g id="leg-l"><path d="M 205 250 L 185 375 L 175 490" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/><ellipse cx="158" cy="496" rx="34" ry="14" fill="#111111"/></g>
+          <g id="leg-r"><path d="M 275 250 L 298 375 L 308 490" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/><ellipse cx="326" cy="496" rx="34" ry="14" fill="#111111"/></g>
+          <g id="arm-l"><path d="M 156 116 L 96 146 L 66 76" stroke="#111111" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="63" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/></g>
+          <g id="arm-r"><path d="M 324 116 L 386 146 L 414 76" stroke="#111111" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="417" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/></g>
+          <g id="torso">
+            <path d="M 155 55 Q 170 35 205 32 Q 240 48 275 32 Q 310 35 325 55 L 348 118 L 310 132 L 304 260 Q 240 272 176 260 L 170 132 L 132 118 Z" fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M 206 38 Q 240 82 274 38" stroke="#064E3B" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const cCap = document.getElementById("cap-cv").getContext("2d");
+      const cRock = document.getElementById("rock-cv").getContext("2d");
+      const state = { t: 0 };
+
+      function drawPhysics() {
+        const t = state.t;
+        // 1. Capillary glowing water bridges
+        cCap.fillStyle = "#081c28"; cCap.fillRect(0, 0, 854, 295);
+        const pulse = 0.65 + Math.sin(t * 5) * 0.35;
+        cCap.strokeStyle = `rgba(34, 211, 238, ${pulse})`; cCap.lineWidth = 10;
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 7; c++) {
+            const x = 80 + c * 115, y = 65 + r * 85;
+            if (c < 6) {
+              cCap.beginPath(); cCap.moveTo(x, y); cCap.lineTo(x + 115, y); cCap.stroke();
+            }
+            if (r < 2) {
+              cCap.beginPath(); cCap.moveTo(x, y); cCap.lineTo(x, y + 85); cCap.stroke();
+            }
+          }
+        }
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 7; c++) {
+            const x = 80 + c * 115, y = 65 + r * 85;
+            cCap.fillStyle = (r + c) % 3 === 0 ? "#f8fafc" : "#d9a95b";
+            cCap.strokeStyle = "#111"; cCap.lineWidth = 4;
+            cCap.beginPath(); cCap.arc(x, y, 26 - ((r + c) % 2) * 6, 0, Math.PI * 2); cCap.fill(); cCap.stroke();
+          }
+        }
+
+        // 2. Aerial Offshore Black Rock Barrier
+        cRock.fillStyle = "#0284c7"; cRock.fillRect(0, 0, 490, 405);
+        // Wet shore (left)
+        cRock.fillStyle = "#b89562"; cRock.fillRect(0, 0, 145, 405);
+        cRock.fillStyle = "#e8cf9a"; cRock.fillRect(0, 0, 60, 405);
+
+        // Big incoming waves from right hitting rock barrier at x=300
+        for (let w = 0; w < 3; w++) {
+          const wx = 490 - ((t * 95 + w * 70) % 190);
+          cRock.strokeStyle = "rgba(255,255,255,0.85)"; cRock.lineWidth = 7;
+          cRock.beginPath(); cRock.moveTo(wx, 0); cRock.lineTo(wx, 405); cRock.stroke();
+        }
+        // Calm gentle ripples inside barrier (x=145..290)
+        for (let w = 0; w < 3; w++) {
+          const wx = 290 - ((t * 35 + w * 48) % 145);
+          cRock.strokeStyle = "rgba(255,255,255,0.35)"; cRock.lineWidth = 3;
+          cRock.beginPath(); cRock.moveTo(wx, 0); cRock.lineTo(wx, 405); cRock.stroke();
+        }
+        // Black rocks
+        cRock.fillStyle = "#1e2028"; cRock.strokeStyle = "#111"; cRock.lineWidth = 4;
+        for (let r = 0; r < 6; r++) {
+          const ry = 35 + r * 68;
+          cRock.beginPath(); cRock.ellipse(305 + (r % 2) * 14, ry, 24, 30, 0.2, 0, Math.PI * 2); cRock.fill(); cRock.stroke();
+        }
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const AL = "152 124", AR = "328 124";
+      tl.to(state, { t: 13.60, duration: 13.60, ease: "none", onUpdate: drawPhysics }, 0);
+      tl.to("#wm1", { x: -160, duration: 13.60, ease: "none" }, 0);
+      tl.fromTo("#cam", { scale: 1.04 }, { scale: 1.0, duration: 0.7, ease: "power2.out" }, 0);
+
+      tl.to("#arm-l", { rotation: -32, svgOrigin: AL, duration: 0.22 }, 0.8);
+      tl.to("#raja-head", { rotation: -8, duration: 0.2 }, 1.0);
+      tl.to("#cam", { scale: 1.05, x: 14, y: -10, duration: 0.45 }, 6.7);
+      tl.to("#raja", { y: -22, duration: 0.14 }, 6.7);
+      tl.to("#raja", { y: 0, duration: 0.16 }, 6.84);
+      tl.to("#arm-r", { rotation: -26, svgOrigin: AR, duration: 0.22 }, 6.7);
+      tl.to("#raja-head", { rotation: 8, duration: 0.2 }, 7.0);
+
+      drawPhysics();
+      window.__timelines["scene-06-capillary-rocks"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

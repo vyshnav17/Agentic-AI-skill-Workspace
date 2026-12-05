@@ -1,0 +1,48 @@
+{
+  "fps": 60,
+  "seams": [
+    {
+      "id": "hook→turnover",
+      "cut": 10.00,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-01", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-02", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "turnover→raw",
+      "cut": 25.00,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-02", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-03", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "raw→master",
+      "cut": 44.00,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-03", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-04", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "master→monsoon",
+      "cut": 60.00,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-04", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-05", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "monsoon→profit",
+      "cut": 74.00,
+      "technique": "inverse zoom-through",
+      "blur": 14,
+      "exit": { "selector": "#wrap-05", "axis": "z", "dir": -1, "dur": 0.21 },
+      "entry": { "selector": "#wrap-06", "axis": "z", "dir": -1, "dur": 0.48, "scanRoot": "#wrap-06" }
+    },
+    {
+      "id": "profit→cta",
+      "cut": 84.00,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-06", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-07", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    }
+  ]
+}

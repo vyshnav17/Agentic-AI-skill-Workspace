@@ -1,0 +1,249 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'JetBrains Mono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 700; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      overflow: hidden;
+      background: #0B0E14;
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    #map-stage {
+      position: absolute;
+      width: 1536px;
+      height: 2304px;
+      left: -228px;
+      top: -192px;
+      transform-origin: 768px 1152px;
+      will-change: transform;
+    }
+    #map-stage img {
+      width: 1536px;
+      height: 2304px;
+      display: block;
+    }
+    #map-svg {
+      position: absolute;
+      inset: 0;
+      width: 1536px;
+      height: 2304px;
+      overflow: visible;
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(11,14,20,0.06) 28%, rgba(11,14,20,0.85) 94%);
+      pointer-events: none;
+    }
+
+    .header-banner {
+      position: absolute;
+      top: 128px;
+      left: 60px;
+      right: 60px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 48px;
+      line-height: 1.14;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow: 0 4px 22px rgba(0,0,0,0.95);
+    }
+    .header-banner .hl { color: #FFB800; }
+
+    .why-card {
+      position: absolute;
+      width: 470px;
+      background: rgba(15, 20, 25, 0.90);
+      border-radius: 14px;
+      padding: 18px 24px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 38px rgba(0,0,0,0.75);
+      opacity: 0;
+    }
+    .why-card.south { left: 56px; top: 960px; border: 2px solid #30D158; }
+    .why-card.north { right: 56px; top: 470px; border: 2px solid #00E5FF; }
+
+    .wc-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      color: #B0B7C3;
+      margin-bottom: 4px;
+    }
+    .wc-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 26px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .south .wc-title { color: #30D158; }
+    .north .wc-title { color: #00E5FF; }
+    .wc-ml {
+      font-family: 'Manjari', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-top: 6px;
+      line-height: 1.3;
+    }
+
+    .thesis-banner {
+      position: absolute;
+      left: 90px;
+      right: 90px;
+      top: 1210px;
+      background: rgba(11, 14, 20, 0.94);
+      border: 2.5px solid #FFB800;
+      border-radius: 16px;
+      padding: 22px 30px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+      opacity: 0;
+    }
+    .tb-num {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 40px;
+      letter-spacing: 0.08em;
+      color: #FFB800;
+      text-transform: uppercase;
+    }
+    .tb-ml {
+      font-family: 'Manjari', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-top: 6px;
+    }
+
+    /* End Card Overlay */
+    #end-card {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 14, 20, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #end-card img {
+      width: 240px;
+      height: 240px;
+      border-radius: 44px;
+      box-shadow: 0 20px 60px rgba(255, 184, 0, 0.25);
+    }
+    .ec-handle {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 46px;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+    }
+    .ec-handle span { color: #FFB800; }
+    .ec-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      letter-spacing: 0.14em;
+      color: #B0B7C3;
+      text-transform: uppercase;
+      text-align: center;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-payoff" data-width="1080" data-height="1920">
+    <div id="map-stage">
+      <img src="assets/maps/sat_kerala_macro.jpg" alt="Full Kerala Synthesis" />
+      <svg id="map-svg" viewBox="0 0 1536 2304">
+        <path id="zone-south" fill="rgba(48, 209, 88, 0.25)" stroke="#30D158" stroke-width="4" opacity="0" />
+        <path id="zone-north" fill="rgba(255, 184, 0, 0.25)" stroke="#FFB800" stroke-width="4" opacity="0" />
+
+        <!-- Arab Sea Trade Arcs into Kannur & Kozhikode -->
+        <path id="arc-kannur" d="M -119.47,644.16 Q 226.42,737.25 561.38,767.01"
+              fill="none" stroke="#00E5FF" stroke-width="6" stroke-dasharray="14 10" opacity="0" />
+        <path id="arc-kozhikode" d="M -119.47,941.73 Q 317.44,978.86 710.66,993.71"
+              fill="none" stroke="#00E5FF" stroke-width="6" stroke-dasharray="14 10" opacity="0" />
+      </svg>
+    </div>
+
+    <div class="vignette"></div>
+
+    <!-- Arrives composed under inverse zoom-through seam -->
+    <div class="header-banner">
+      WHY THE <span class="hl">DIFFERENCE?</span>
+    </div>
+
+    <div id="why-south" class="why-card south">
+      <div class="wc-tag">SOUTH • TRAVANCORE</div>
+      <div class="wc-title">KUTTANAD &amp; PALACES</div>
+      <div class="wc-ml">കൊട്ടാര അടുക്കളകൾ • കുട്ടനാടൻ നെല്ല്</div>
+    </div>
+
+    <div id="why-north" class="why-card north">
+      <div class="wc-tag">NORTH • MALABAR</div>
+      <div class="wc-title">ARAB SPICE TRADE</div>
+      <div class="wc-ml">അറബ് കച്ചവടം • സുഗന്ധവ്യഞ്ജനങ്ങൾ</div>
+    </div>
+
+    <div id="thesis" class="thesis-banner">
+      <div class="tb-num">200 YEARS OF GEOGRAPHY</div>
+      <div class="tb-ml">200 വർഷത്തെ ഭൂമിശാസ്ത്രം ഒരു വാഴയിലയിൽ</div>
+    </div>
+
+    <div id="end-card">
+      <img src="assets/logos/insta_dp.png" alt="@keralainframes" />
+      <div class="ec-handle">@<span>keralainframes</span></div>
+      <div class="ec-sub">THE HIDDEN MAP OF KERALA</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const travancoreD = "M 880.7,1450 L 1183.7,1450 L 1185.7,1452.9 L 1173.4,1513.5 L 1166.9,1574.1 L 1179.9,1638.9 L 1160.2,1688.8 L 1138.0,1744.7 L 1132.4,1796.7 L 1161.2,1847.2 L 1191.0,1898.3 L 1221.4,1951.1 L 1252.9,2006.1 L 1277.6,2064.5 L 1236.2,2095.6 L 1188.0,2067.7 L 1143.9,2024.3 L 1094.0,1964.3 L 1047.0,1903.4 L 1006.5,1841.3 L 966.2,1767.4 L 929.5,1693.1 L 903.0,1614.1 L 890.0,1529.0 Z";
+      const malabarD = "M 395.9,472.7 L 401.3,441.5 L 431.7,448.6 L 456.6,472.0 L 494.6,506.0 L 537.1,540.0 L 570.6,593.7 L 605.8,653.4 L 645.2,693.0 L 686.9,721.2 L 732.0,766.3 L 774.9,806.2 L 823.7,833.4 L 855.7,876.1 L 873.5,914.7 L 891.8,959.6 L 943.7,981.6 L 981.1,1021.3 L 1018.8,1054.1 L 1044.1,1096.6 L 1054.5,1149.1 L 1046.5,1176 L 772.5,1176 L 751.6,1129.0 L 722.6,1047.0 L 685.6,966.8 L 635.9,886.9 L 585.8,811.7 L 533.1,729.9 L 478.2,647.5 L 430.9,559.1 Z";
+
+      document.getElementById("zone-south").setAttribute("d", travancoreD);
+      document.getElementById("zone-north").setAttribute("d", malabarD);
+
+      const tl = gsap.timeline({ paused: true });
+
+      // Continuous macro pull-back
+      tl.fromTo("#map-stage",
+        { scale: 0.94, y: -100 },
+        { scale: 0.80, y: 20, duration: 29.10, ease: "power1.out" },
+        0
+      );
+
+      // 81.00s global -> 2.60s local: South Kuttanad & Palaces
+      tl.to("#zone-south", { opacity: 1, duration: 0.45 }, 2.60);
+      tl.fromTo("#why-south", { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 2.60);
+
+      // 88.30s global -> 9.90s local: North Arab Spice Trade
+      tl.to("#zone-north", { opacity: 1, duration: 0.45 }, 9.90);
+      tl.to(["#arc-kannur", "#arc-kozhikode"], { opacity: 1, duration: 0.5 }, 9.95);
+      tl.fromTo("#why-north", { opacity: 0, x: 36 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 9.95);
+
+      // 95.00s global -> 16.60s local: 200 Years of Geography thesis
+      tl.fromTo("#thesis", { opacity: 0, scale: 0.88, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, 16.60);
+
+      // 104.90s global -> 26.50s local: @keralainframes End Card lockup
+      tl.to("#end-card", { opacity: 1, duration: 0.55, ease: "power2.out" }, 26.50);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-payoff"] = tl;
+    })();
+  </script>
+</template>

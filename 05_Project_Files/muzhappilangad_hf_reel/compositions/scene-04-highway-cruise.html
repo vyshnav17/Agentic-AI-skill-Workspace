@@ -1,0 +1,189 @@
+﻿<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root { width: 1080px; height: 1920px; background: #F4F1EA; position: relative; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #111111; }
+    #cam { position: absolute; inset: 0; width: 1080px; height: 1920px; transform-origin: 50% 48%; }
+    .paper-grid {
+      position: absolute; inset: -120px;
+      background-image: linear-gradient(rgba(17,17,17,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(17,17,17,0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark { position: absolute; top: 340px; left: -30px; font-size: 190px; font-weight: 900; color: rgba(6,78,59,0.055); white-space: nowrap; pointer-events: none; }
+    .top-pill {
+      position: absolute; top: 190px; left: 96px;
+      background: #064E3B; color: #F2A51C; font-family: 'JetBrainsMono', monospace; font-weight: 800; font-size: 26px;
+      padding: 10px 22px; border: 4px solid #111111; border-radius: 12px; box-shadow: 6px 6px 0 #111111;
+    }
+    .compare-card {
+      position: absolute; top: 280px; left: 96px; width: 888px;
+      background: #FFFFFF; border: 5px solid #111111; border-radius: 18px; padding: 18px 24px;
+      box-shadow: 10px 10px 0 #111111; display: flex; justify-content: space-between; align-items: center;
+    }
+    .compare-card .bad { color: #D92B2B; font-size: 32px; font-weight: 900; }
+    .compare-card .good { color: #064E3B; font-size: 32px; font-weight: 900; }
+
+    .highway-card {
+      position: absolute; top: 410px; left: 96px; width: 888px; height: 690px;
+      background: #041E16; border: 5px solid #111111; border-radius: 20px; padding: 14px;
+      box-shadow: 12px 12px 0 #111111;
+    }
+    #hw-cv { width: 100%; height: 580px; border-radius: 12px; border: 3px solid #111111; display: block; }
+    .card-bar {
+      margin-top: 10px; display: flex; justify-content: space-between; align-items: center;
+      font-family: 'JetBrainsMono', monospace; font-weight: 800; font-size: 24px; color: #FFFFFF;
+    }
+    .card-bar .gold { background: #F2A51C; color: #111111; padding: 4px 14px; border-radius: 8px; }
+
+    .raja-rig { position: absolute; left: 560px; top: 760px; width: 450px; height: 760px; z-index: 6; transform-origin: 50% 85%; }
+    .raja-head-wrap { position: absolute; left: 105px; top: 0px; width: 240px; height: 295px; transform-origin: 50% 86%; z-index: 4; }
+    .raja-head-wrap img { width: 100%; height: 100%; object-fit: contain; }
+    .raja-body-svg { position: absolute; left: 0; top: 235px; width: 480px; height: 575px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-04-highway-cruise" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm1" class="watermark" data-layout-ignore="true">ZERO SINK</div>
+      <div class="top-pill">HIGHWAY TRACKING · WET SHORE</div>
+
+      <div class="compare-card">
+        <div class="bad">NORMAL SAND: SINKS</div>
+        <div class="good">WET MATRIX: 4-LANE GRIP</div>
+      </div>
+
+      <div class="highway-card">
+        <canvas id="hw-cv" width="854" height="580"></canvas>
+        <div class="card-bar">
+          <span>CONVOY CRUISING BESIDE WAVES</span>
+          <span class="gold">0 MM TIRE SINK</span>
+        </div>
+      </div>
+
+      <div id="raja" class="raja-rig">
+        <div id="raja-head" class="raja-head-wrap">
+          <img src="assets/images/honey_bhasi_head.png" alt="Honey Bhasi" />
+        </div>
+        <svg class="raja-body-svg" viewBox="0 0 480 575">
+          <g id="leg-l"><path d="M 205 250 L 185 375 L 175 490" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/><ellipse cx="158" cy="496" rx="34" ry="14" fill="#111111"/></g>
+          <g id="leg-r"><path d="M 275 250 L 298 375 L 308 490" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/><ellipse cx="326" cy="496" rx="34" ry="14" fill="#111111"/></g>
+          <g id="arm-l"><path d="M 156 116 L 96 146 L 66 76" stroke="#111111" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="63" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/></g>
+          <g id="arm-r"><path d="M 324 116 L 386 146 L 414 76" stroke="#111111" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="417" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/></g>
+          <g id="torso">
+            <path d="M 155 55 Q 170 35 205 32 Q 240 48 275 32 Q 310 35 325 55 L 348 118 L 310 132 L 304 260 Q 240 272 176 260 L 170 132 L 132 118 Z" fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M 206 38 Q 240 82 274 38" stroke="#064E3B" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const cv = document.getElementById("hw-cv");
+      const ctx = cv.getContext("2d");
+      const state = { t: 0 };
+
+      function drawCruiseCar(x, y, sc, col, t) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(sc, sc);
+        // Mirror reflection on wet sand
+        ctx.fillStyle = "rgba(0,0,0,0.22)";
+        ctx.beginPath(); ctx.ellipse(0, 26, 75, 14, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = col; ctx.strokeStyle = "#111"; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(-64, -20, 128, 36, 10); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(-38, -46, 72, 28, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#bae6fd";
+        ctx.beginPath(); ctx.roundRect(-30, -40, 56, 18, 4); ctx.fill(); ctx.stroke();
+        for (const wx of [-36, 36]) {
+          ctx.fillStyle = "#18181b"; ctx.beginPath(); ctx.arc(wx, 18, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#e4e4e7"; ctx.beginPath(); ctx.arc(wx, 18, 7, 0, Math.PI * 2); ctx.fill();
+          // Spinning spoke
+          ctx.strokeStyle = "#111"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(wx, 18); ctx.lineTo(wx + Math.cos(t * 18) * 7, 18 + Math.sin(t * 18) * 7); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function renderHW() {
+        const t = state.t;
+        const W = 854, H = 580;
+        const sky = ctx.createLinearGradient(0, 0, 0, 220);
+        sky.addColorStop(0, "#1d4ed8"); sky.addColorStop(1, "#bae6fd");
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, W, 220);
+
+        const sea = ctx.createLinearGradient(0, 210, 0, 340);
+        sea.addColorStop(0, "#0284c7"); sea.addColorStop(1, "#22d3ee");
+        ctx.fillStyle = sea; ctx.fillRect(0, 210, W, 130);
+
+        // Moving horizon waves
+        ctx.strokeStyle = "rgba(255,255,255,0.85)"; ctx.lineWidth = 4;
+        for (let i = 0; i < 4; i++) {
+          ctx.beginPath();
+          for (let x = 0; x <= W; x += 25) {
+            const yy = 240 + i * 24 + Math.sin(x * 0.025 - t * 5 + i) * 5;
+            if (x === 0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+          }
+          ctx.stroke();
+        }
+
+        // Wet mirror-like sand highway
+        const wet = ctx.createLinearGradient(0, 330, 0, H);
+        wet.addColorStop(0, "#9a7b4f"); wet.addColorStop(0.6, "#b89562"); wet.addColorStop(1, "#d9b982");
+        ctx.fillStyle = wet; ctx.fillRect(0, 330, W, H - 330);
+
+        // Speed lines on wet sand
+        ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 3;
+        for (let i = 0; i < 8; i++) {
+          const sx = W - ((t * 480 + i * 130) % (W + 160));
+          const sy = 365 + (i % 4) * 48;
+          ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + 75, sy); ctx.stroke();
+        }
+
+        // 3 cars in smooth convoy
+        const c1x = 180 + Math.sin(t * 1.3) * 35;
+        const c2x = 430 + Math.cos(t * 1.1) * 40;
+        const c3x = 680 + Math.sin(t * 1.5) * 30;
+        drawCruiseCar(c1x, 388, 0.95, "#F2A51C", t);
+        drawCruiseCar(c3x, 405, 1.05, "#064E3B", t);
+        drawCruiseCar(c2x, 452, 1.45, "#D92B2B", t);
+
+        // Spray droplets
+        ctx.fillStyle = "rgba(255,255,255,0.8)";
+        for (let s = 0; s < 10; s++) {
+          const px = c2x - 75 - ((t * 220 + s * 16) % 90);
+          const py = 472 - (s % 4) * 7;
+          ctx.beginPath(); ctx.arc(px, py, 3.5, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const AL = "152 124", AR = "328 124", LL = "205 252", LR = "275 252";
+
+      tl.to(state, { t: 13.02, duration: 13.02, ease: "none", onUpdate: renderHW }, 0);
+      tl.to("#wm1", { x: -180, duration: 13.02, ease: "none" }, 0);
+      tl.fromTo("#cam", { scale: 1.04 }, { scale: 1.0, duration: 0.7, ease: "power3.out" }, 0);
+
+      // 5.4s: Accelerator kick! Camera punch + Raja hop
+      tl.to("#cam", { scale: 1.06, x: -16, y: 12, duration: 0.35, ease: "power3.out" }, 5.40);
+      tl.to("#raja", { y: -26, duration: 0.14 }, 5.40);
+      tl.to("#raja", { y: 0, duration: 0.16 }, 5.54);
+      tl.to("#arm-l", { rotation: -30, svgOrigin: AL, duration: 0.2 }, 5.40);
+      tl.to("#arm-r", { rotation: -28, svgOrigin: AR, duration: 0.2 }, 5.40);
+      tl.to("#leg-l", { rotation: 12, svgOrigin: LL, duration: 0.16 }, 5.40);
+      tl.to("#leg-r", { rotation: -12, svgOrigin: LR, duration: 0.16 }, 5.40);
+      tl.to("#leg-l", { rotation: 0, svgOrigin: LL, duration: 0.2 }, 5.75);
+      tl.to("#leg-r", { rotation: 0, svgOrigin: LR, duration: 0.2 }, 5.75);
+      tl.to("#raja-head", { rotation: -9, duration: 0.2 }, 2.0);
+      tl.to("#raja-head", { rotation: 9, duration: 0.2 }, 6.0);
+      tl.to("#raja-head", { rotation: -7, duration: 0.2 }, 9.5);
+
+      renderHW();
+      window.__timelines["scene-04-highway-cruise"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

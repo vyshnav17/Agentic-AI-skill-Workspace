@@ -1,0 +1,147 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      background: #041210;
+      overflow: hidden;
+    }
+    #basemap-vid {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+    }
+    #tags-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    /* Minimal explain.the.planet-style place tag pill */
+    .etp-tag {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+    }
+    .etp-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(12, 16, 15, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 6px 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+      white-space: nowrap;
+    }
+    .etp-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #F2A51C;
+      box-shadow: 0 0 8px #F2A51C;
+    }
+    .etp-label {
+      font-family: 'JetBrainsMono', monospace;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.1em;
+      color: #FFFFFF;
+      text-transform: uppercase;
+    }
+    .etp-stem {
+      width: 1.5px;
+      height: 30px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+    .etp-anchor {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-01-geomap" data-width="1080" data-height="1920">
+    <video
+      id="basemap-vid"
+      class="clip"
+      src="assets/video/basemap_3d.mp4"
+      data-start="0"
+      data-duration="82.50"
+      muted
+      playsinline
+    ></video>
+    <div id="tags-layer"></div>
+  </div>
+
+  <script src="assets/map/frame_coords.js"></script>
+  <script>
+    (function () {
+      const COORDS = window.FRAME_COORDS || [];
+      const tagsLayer = document.getElementById('tags-layer');
+
+      const placeDefs = [
+        { key: 'chalakudy', coordId: 'chalakudy', label: 'CHALAKUDY · SH 21 START', s: 8.6, e: 16.2 },
+        { key: 'athirappilly', coordId: 'athirappilly', label: 'ATHIRAPPILLY · 32 KM', s: 17.0, e: 24.0 },
+        { key: 'vazhachal', coordId: 'vazhachal', label: 'VAZHACHAL CHECKPOST', s: 24.0, e: 32.0 },
+        { key: 'malak-intro', coordId: 'malakkappara', label: 'MALAKKAPPARA · KL | TN BORDER', s: 0.5, e: 6.4 },
+        { key: 'malak-main', coordId: 'malakkappara', label: 'MALAKKAPPARA · KL | TN BORDER', s: 46.5, e: 57.5 },
+        { key: 'sholayar', coordId: 'sholayar', label: 'UPPER SHOLAYAR DAM', s: 56.5, e: 61.5 },
+        { key: 'valparai', coordId: 'valparai', label: 'VALPARAI · 1,050M', s: 60.0, e: 66.0 },
+        { key: 'hairpins', coordId: 'hairpins', label: '40 HAIRPIN BENDS · GHAT ROAD', s: 63.0, e: 73.5 }
+      ];
+
+      const tagEls = {};
+      const tagAlpha = {};
+      placeDefs.forEach(p => {
+        const el = document.createElement('div');
+        el.className = 'etp-tag';
+        el.innerHTML = `<div class="etp-pill"><div class="etp-dot"></div><div class="etp-label" data-layout-ignore="true">${p.label}</div></div><div class="etp-stem"></div><div class="etp-anchor"></div>`;
+        tagsLayer.appendChild(el);
+        tagEls[p.key] = el;
+        tagAlpha[p.key] = 0;
+      });
+
+      const clock = { t: 0 };
+      function syncTags() {
+        const f = Math.max(0, Math.min(COORDS.length - 1, Math.round(clock.t * 30)));
+        const fc = COORDS[f];
+        if (!fc) return;
+        placeDefs.forEach(p => {
+          const el = tagEls[p.key];
+          const a = tagAlpha[p.key];
+          const xy = fc[p.coordId];
+          if (!xy || a <= 0.01) {
+            el.style.opacity = 0;
+            return;
+          }
+          el.style.left = xy[0] + 'px';
+          el.style.top = xy[1] + 'px';
+          el.style.opacity = a.toFixed(3);
+        });
+      }
+
+      const tl = gsap.timeline({ paused: true, onUpdate: syncTags });
+      tl.to(clock, { t: 82.5, duration: 82.5, ease: 'none' }, 0);
+
+      placeDefs.forEach(p => {
+        tl.to(tagAlpha, { [p.key]: 1, duration: 0.3, ease: 'power2.out' }, p.s);
+        tl.to(tagAlpha, { [p.key]: 0, duration: 0.3, ease: 'power2.in' }, p.e);
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene-01-geomap'] = tl;
+    })();
+  </script>
+</template>

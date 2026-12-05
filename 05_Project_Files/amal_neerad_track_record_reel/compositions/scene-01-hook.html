@@ -1,0 +1,129 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px; height: 1920px; background: #F4F1EA; position: relative; overflow: hidden;
+      font-family: 'Montserrat', sans-serif; color: #111111;
+    }
+    #cam { position: absolute; inset: 0; width: 1080px; height: 1920px; transform-origin: 50% 48%; }
+    .paper-grid {
+      position: absolute; inset: -120px;
+      background-image: linear-gradient(rgba(17, 17, 17, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark { position: absolute; top: 380px; left: -60px; font-size: 210px; font-weight: 900; letter-spacing: 0.04em; color: rgba(6, 78, 59, 0.055); white-space: nowrap; pointer-events: none; }
+    .watermark-2 { position: absolute; top: 980px; left: 60px; font-size: 180px; font-weight: 900; color: rgba(217, 43, 43, 0.05); white-space: nowrap; pointer-events: none; }
+    .top-pill {
+      position: absolute; top: 188px; left: 112px; background: #064E3B; color: #F2A51C;
+      font-family: 'JetBrainsMono', monospace; font-weight: 800; font-size: 26px; letter-spacing: 0.05em;
+      padding: 10px 22px; border: 4px solid #111111; border-radius: 12px; box-shadow: 6px 6px 0 #111111;
+    }
+    .headline-wrap { position: absolute; top: 274px; left: 112px; width: 856px; text-align: left; }
+    .headline-big { font-size: 76px; font-weight: 900; line-height: 1.02; letter-spacing: -0.02em; text-transform: uppercase; color: #111111; }
+    .headline-big .red { color: #D92B2B; }
+    .headline-big .gold-bg { display: inline-block; background: #F2A51C; color: #111111; padding: 2px 18px; border: 4px solid #111111; box-shadow: 6px 6px 0 #111111; }
+    .portrait-card {
+      position: absolute; top: 492px; left: 112px; width: 440px;
+      background: #041E16; border: 5px solid #111111; border-radius: 18px; padding: 14px; box-shadow: 12px 12px 0 #111111;
+    }
+    .portrait-card img { width: 100%; height: 540px; object-fit: cover; border-radius: 10px; border: 3px solid #111111; display: block; }
+    .portrait-tag { margin-top: 12px; display: flex; justify-content: space-between; align-items: center; font-family: 'JetBrainsMono', monospace; font-weight: 800; font-size: 24px; color: #FFFFFF; }
+    .portrait-tag span.amt { background: #F2A51C; color: #111111; padding: 4px 12px; border-radius: 8px; }
+    .receipt-chip {
+      position: absolute; top: 1170px; left: 112px; background: #FFFFFF;
+      border: 4px solid #111111; border-radius: 16px; padding: 18px 24px; box-shadow: 8px 8px 0 #111111; opacity: 0;
+    }
+    .receipt-chip .lbl { font-family: 'JetBrainsMono', monospace; font-size: 24px; font-weight: 800; color: #064E3B; }
+    .receipt-chip .val { font-size: 46px; font-weight: 900; color: #111111; }
+    .stamp-ban {
+      position: absolute; top: 660px; left: 120px; background: #D92B2B; color: #FFFFFF;
+      font-size: 46px; font-weight: 900; letter-spacing: 0.04em; padding: 14px 28px;
+      border: 5px solid #111111; border-radius: 14px; box-shadow: 10px 10px 0 #111111; opacity: 0; z-index: 8;
+    }
+    .vak-rig { position: absolute; left: 505px; top: 545px; width: 520px; height: 840px; z-index: 6; }
+    .vak-head { position: absolute; left: 0; top: 0; width: 250px; height: 308px; transform-origin: 50% 85%; z-index: 4; pointer-events: none; }
+    .vak-head img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.22)); }
+    .vak-svg { position: absolute; inset: 0; width: 520px; height: 840px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-01-hook" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm1" class="watermark" data-layout-ignore="true">AMAL NEERAD</div>
+      <div id="wm2" class="watermark-2" data-layout-ignore="true">BOX OFFICE</div>
+
+      <div class="top-pill">VAKKACHAN · FILM ARCHIVE AUDIT</div>
+
+      <div class="headline-wrap">
+        <div class="headline-big">
+          <span class="gold-bg">ONLY HYPE</span> &amp;<br/>
+          <span class="red">SLOW-MO?!</span>
+        </div>
+      </div>
+
+      <div id="portrait" class="portrait-card">
+        <img src="assets/images/amal_portrait_red.jpg" alt="Amal Neerad" />
+        <div class="portrait-tag">
+          <span>AMAL NEERAD</span>
+          <span class="amt">6 FILMS</span>
+        </div>
+      </div>
+
+      <div id="receipt-chip" class="receipt-chip">
+        <div class="lbl">THEATRICAL AUDIT</div>
+        <div class="val">REAL RECEIPTS</div>
+      </div>
+
+      <div id="stamp-ban" class="stamp-ban">PURE NUMBERS</div>
+
+      <div class="vak-rig"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const rig = window.createVakkachanRig("scene-01-hook", tl, { x: 130, armL: -28, elbowL: -42, armR: 28, elbowR: 42 });
+
+      tl.to("#wm1", { x: -160, duration: 11.35, ease: "none" }, 0);
+      tl.to("#wm2", { x: 130, duration: 11.35, ease: "none" }, 0);
+      tl.fromTo("#cam", { scale: 1.05, x: 0, y: 0 }, { scale: 1.0, x: 0, y: 0, duration: 0.70, ease: "power3.out" }, 0);
+      tl.fromTo("#portrait", { rotation: -3.5 }, { rotation: -1.5, duration: 1.30, ease: "power2.out" }, 0);
+
+      // 0.00 - 1.85s: Brisk Rick-style walk-in + halt & lean forward ("ഒരു മിനിറ്റ്! കേട്ടോടാ!")
+      rig.walk(0.00, 0.95, 130, 0, 2);
+      rig.hop(0.95, 28, 0.42);
+      rig.pose(0.95, 0.35, { lean: -8, armL: -115, elbowL: -25, armR: 85, elbowR: 55, headTilt: -9 }, "back.out(1.5)");
+
+      // 1.97 - 6.45s: Skeptical lean & conversational hand talk ("അമൽ നീരദ് പടങ്ങൾ വെറും സ്ലോ മോഷൻ...")
+      tl.to("#cam", { scale: 1.06, x: 20, y: -16, duration: 0.50, ease: "power2.out" }, 1.97);
+      rig.pose(1.97, 0.55, { lean: 6, armL: -45, elbowL: -95, armR: 45, elbowR: 95, shrug: 6, headTilt: 7 }, "power2.inOut");
+      tl.to("#portrait", { scale: 1.05, rotation: 1, duration: 0.36, ease: "back.out(1.4)" }, 2.15);
+      tl.to("#portrait", { scale: 1.0, rotation: -2, duration: 0.42, ease: "power2.inOut" }, 2.85);
+      rig.talk(3.20, 1.10, 8);
+      rig.pose(4.40, 0.65, { lean: -6, armL: -95, elbowL: -35, armR: 30, elbowR: 60, shrug: 0, headTilt: -6 }, "power2.inOut");
+      rig.talk(5.20, 0.90, 7);
+
+      // 6.68 - 8.85s: Chop down + PURE NUMBERS stamp slam ("നമുക്ക് ചുമ്മാ തള്ളണ്ട")
+      rig.pose(6.48, 0.22, { lean: -10, armR: 135, elbowR: 35, armL: -40, elbowL: -50, squash: 1.08, headTilt: -8 }, "power2.in");
+      rig.pose(6.70, 0.26, { lean: 8, armR: 38, elbowR: 25, squash: 0.89, headTilt: 6 }, "power3.out");
+      rig.pose(6.98, 0.38, { lean: 2, squash: 1.0, headTilt: 0 }, "power2.out");
+      tl.fromTo("#stamp-ban", { opacity: 0, scale: 1.6, rotation: -16 }, { opacity: 1, scale: 1, rotation: -7, duration: 0.24, ease: "power4.out" }, 6.70);
+      tl.to("#cam", { x: -16, y: 10, duration: 0.05 }, 6.72);
+      tl.to("#cam", { x: 14, y: -8, duration: 0.05 }, 6.77);
+      tl.to("#cam", { x: 0, y: 0, scale: 1.03, duration: 0.14, ease: "power2.out" }, 6.82);
+
+      // 8.85 - 11.35s: Point down at REAL RECEIPTS + celebratory hop ("നേരെ Theatrical കണക്കെടുത്ത് നോക്കാം!")
+      tl.fromTo("#receipt-chip", { opacity: 0, y: 55, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.7)" }, 8.90);
+      rig.pose(8.85, 0.42, { lean: -10, armL: -68, elbowL: -18, armR: 112, elbowR: 32, legL: -16, legR: 14, headTilt: -7 }, "power2.inOut");
+      rig.hop(9.65, 30, 0.44);
+      rig.pose(10.20, 0.55, { lean: -4, armL: -90, elbowL: -25, armR: 36, elbowR: 55, headTilt: 4 }, "power2.inOut");
+
+      window.__timelines["scene-01-hook"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

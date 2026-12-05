@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ml">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+      @font-face { font-family: 'AnekMal'; src: url('assets/fonts/AnekMalayalam.ttf') format('truetype'); font-weight: 100 800; }
+      @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #041E16; }
+      #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; font-family: 'Montserrat', 'AnekMal', sans-serif; }
+      .variant { position: absolute; inset: 0; width: 1080px; height: 1920px; opacity: 0; }
+
+      .bg-a {
+        background:
+          radial-gradient(circle at 50% 52%, rgba(242, 165, 28, 0.30) 0%, rgba(4, 30, 22, 0.96) 58%),
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          #041E16;
+        background-size: 100% 100%, 60px 60px, 60px 60px, 100% 100%;
+      }
+      .bg-b {
+        background:
+          radial-gradient(circle at 50% 52%, rgba(217, 43, 43, 0.36) 0%, rgba(18, 8, 10, 0.97) 58%),
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          #12080A;
+        background-size: 100% 100%, 60px 60px, 60px 60px, 100% 100%;
+      }
+      .bg-c {
+        background-color: #F4F1EA;
+        background-image:
+          linear-gradient(rgba(17, 17, 17, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(17, 17, 17, 0.05) 1px, transparent 1px);
+        background-size: 56px 56px;
+      }
+
+      /* Headline inside 3:4 profile grid crop (Y: 240..1680) */
+      .hl { position: absolute; left: 50px; right: 50px; text-align: center; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; text-shadow: 0 8px 30px rgba(0,0,0,0.65); }
+      .l1 { top: 274px; font-size: 74px; color: #FFFFFF; font-family: 'AnekMal', sans-serif; font-weight: 800; }
+      .box {
+        position: absolute; left: 50%; transform: translateX(-50%); top: 386px;
+        background: #F2A51C; color: #111111; border-radius: 24px; padding: 14px 40px 18px;
+        font-size: 84px; font-weight: 900; white-space: nowrap;
+        box-shadow: 0 0 60px rgba(242, 165, 28, 0.55), 0 18px 44px rgba(0,0,0,0.5);
+      }
+      .l3 { top: 556px; font-size: 76px; color: #FFFFFF; font-family: 'AnekMal', sans-serif; font-weight: 800; }
+      .bg-b .box { background: #D92B2B; color: #FFFFFF; box-shadow: 0 0 60px rgba(217, 43, 43, 0.55), 0 18px 44px rgba(0,0,0,0.5); }
+      .bg-c .l1 { color: #111111; text-shadow: none; }
+      .bg-c .box { background: #F2A51C; color: #111111; border: 6px solid #111111; box-shadow: 10px 10px 0 #111111; }
+      .bg-c .l3 { color: #D92B2B; text-shadow: none; }
+
+      .hero-raja { position: absolute; left: 190px; top: 685px; width: 700px; height: 920px; z-index: 4; }
+      .hero-raja img.head {
+        position: absolute; left: 110px; top: 0; width: 480px; height: 590px; object-fit: contain;
+        filter: drop-shadow(0 20px 40px rgba(0,0,0,0.65)); z-index: 5;
+      }
+      .hero-raja svg.body { position: absolute; left: 30px; top: 470px; width: 640px; height: 460px; z-index: 3; }
+
+      .tile {
+        position: absolute; width: 268px; height: 300px; border-radius: 26px;
+        background: #0F172A; border: 4px solid #F2A51C;
+        box-shadow: 0 24px 55px rgba(0,0,0,0.65); overflow: hidden; z-index: 6;
+      }
+      .tile.left { left: 44px; top: 960px; transform: rotate(-7deg); }
+      .tile.right { right: 44px; top: 890px; transform: rotate(7deg); }
+      .tile-stat { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px; text-align: center; background: #042F2E; color: #FFFFFF; }
+      .tile-stat .tk { font-family: 'JetBrainsMono', monospace; font-size: 26px; font-weight: 800; color: #F2A51C; }
+      .tile-stat .tv { font-size: 44px; font-weight: 900; margin-top: 10px; line-height: 1.08; }
+      .tile-stat.red { background: #1E0B0E; border-color: #D92B2B; }
+      .tile-stat.red .tk { color: #FCA5A5; }
+      .bg-c .tile { border: 5px solid #111111; box-shadow: 8px 8px 0 #111111; }
+
+      .pill {
+        position: absolute; left: 50%; transform: translateX(-50%); top: 1525px;
+        padding: 16px 38px; border-radius: 20px; background: #0B0F14;
+        border: 3px solid rgba(242, 165, 28, 0.85); box-shadow: 0 18px 40px rgba(0,0,0,0.6);
+        font-family: 'JetBrainsMono', monospace; font-size: 38px; font-weight: 800; color: #FFFFFF; white-space: nowrap; z-index: 8;
+      }
+      .pill .acc { color: #F2A51C; }
+      .bg-c .pill { background: #042F2E; border: 4px solid #111111; box-shadow: 8px 8px 0 #111111; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="covers" data-start="0" data-duration="3" data-width="1080" data-height="1920">
+      <!-- VARIANT A (Recommended): Emerald-Gold Turnover Shock -->
+      <div id="var-a" class="variant bg-a">
+        <div class="hl l1">തട്ടുകട ബിസിനസ്സ്</div>
+        <div class="box">₹7.5L / MONTH</div>
+        <div class="hl l3">MNC-യെക്കാൾ ഇരട്ടി?!</div>
+        <div class="tile left tile-stat">
+          <div class="tk">DAILY SALES</div>
+          <div class="tv">₹10K–₹25K<br/>CASH</div>
+        </div>
+        <div class="tile right tile-stat">
+          <div class="tk">NET PROFIT</div>
+          <div class="tv">₹1L–₹2L<br/>/ MO</div>
+        </div>
+        <div class="hero-raja">
+          <img class="head" src="assets/images/raja_head.png" alt="Bellari Raja" />
+          <svg class="body" viewBox="0 0 640 460">
+            <path d="M 160 30 Q 190 5 250 0 Q 320 26 390 0 Q 450 5 480 30 L 530 140 L 455 165 L 445 450 L 195 450 L 185 165 L 110 140 Z" fill="#064E3B" stroke="#111111" stroke-width="10" stroke-linejoin="round"/>
+            <path d="M 252 10 Q 320 85 388 10" stroke="#F2A51C" stroke-width="14" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="pill"><span class="acc">@keralainframe</span> · UNIT ECONOMICS</div>
+      </div>
+
+      <!-- VARIANT B: Crimson Kitchen Burn Reality -->
+      <div id="var-b" class="variant bg-b">
+        <div class="hl l1">മാസം ₹7.5 ലക്ഷം</div>
+        <div class="box">-₹5.8L EXPENSES</div>
+        <div class="hl l3">കയ്യിൽ എന്ത് ബാക്കി?!</div>
+        <div class="tile left tile-stat red">
+          <div class="tk">FOOD COST</div>
+          <div class="tv">₹3.0L<br/>BURN</div>
+        </div>
+        <div class="tile right tile-stat red">
+          <div class="tk">MASTER PAY</div>
+          <div class="tv">₹50K<br/>CASH</div>
+        </div>
+        <div class="hero-raja">
+          <img class="head" src="assets/images/raja_head.png" alt="Bellari Raja" />
+          <svg class="body" viewBox="0 0 640 460">
+            <path d="M 160 30 Q 190 5 250 0 Q 320 26 390 0 Q 450 5 480 30 L 530 140 L 455 165 L 445 450 L 195 450 L 185 165 L 110 140 Z" fill="#064E3B" stroke="#111111" stroke-width="10" stroke-linejoin="round"/>
+            <path d="M 252 10 Q 320 85 388 10" stroke="#F2A51C" stroke-width="14" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="pill"><span class="acc">@keralainframe</span> · REALITY CHECK</div>
+      </div>
+
+      <!-- VARIANT C: Paper Editorial Bellary Raja -->
+      <div id="var-c" class="variant bg-c">
+        <div class="hl l1">₹7.5L TURNOVER</div>
+        <div class="box">PROFIT = ₹1L–2L</div>
+        <div class="hl l3">തട്ടുകട കണക്ക്!</div>
+        <div class="tile left tile-stat">
+          <div class="tk">BIGGEST RISK</div>
+          <div class="tv">🌧️<br/>MONSOON</div>
+        </div>
+        <div class="tile right tile-stat">
+          <div class="tk">DAILY GRIND</div>
+          <div class="tv">12 HRS<br/>/ DAY</div>
+        </div>
+        <div class="hero-raja">
+          <img class="head" src="assets/images/raja_head.png" alt="Bellari Raja" />
+          <svg class="body" viewBox="0 0 640 460">
+            <path d="M 160 30 Q 190 5 250 0 Q 320 26 390 0 Q 450 5 480 30 L 530 140 L 455 165 L 445 450 L 195 450 L 185 165 L 110 140 Z" fill="#064E3B" stroke="#111111" stroke-width="10" stroke-linejoin="round"/>
+            <path d="M 252 10 Q 320 85 388 10" stroke="#F2A51C" stroke-width="14" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="pill"><span class="acc">@keralainframe</span> · SAVE THIS</div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#var-a", { opacity: 1 }, 0);
+      tl.set("#var-a", { opacity: 0 }, 1);
+      tl.set("#var-b", { opacity: 1 }, 1);
+      tl.set("#var-b", { opacity: 0 }, 2);
+      tl.set("#var-c", { opacity: 1 }, 2);
+      tl.to({}, { duration: 3 }, 0);
+      window.__timelines["covers"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

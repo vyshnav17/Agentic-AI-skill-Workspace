@@ -1,0 +1,62 @@
+{
+  "fps": 60,
+  "seams": [
+    {
+      "id": "hook→reveal",
+      "cut": 11.45,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-01", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-02", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "reveal→northindia",
+      "cut": 18.45,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-02", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-03", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "northindia→early",
+      "cut": 35.05,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-03", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-04", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "early→comeback",
+      "cut": 43.65,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-04", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-05", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "comeback→reality",
+      "cut": 56.80,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-05", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-06", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "reality→um50",
+      "cut": 65.10,
+      "technique": "inverse zoom-through",
+      "blur": 14,
+      "exit": { "selector": "#wrap-06", "axis": "z", "dir": -1, "dur": 0.21 },
+      "entry": { "selector": "#wrap-07", "axis": "z", "dir": -1, "dur": 0.48, "scanRoot": "#wrap-07" }
+    },
+    {
+      "id": "um50→risk",
+      "cut": 79.80,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-07", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-08", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "risk→cta",
+      "cut": 88.55,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-08", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-09", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    }
+  ]
+}

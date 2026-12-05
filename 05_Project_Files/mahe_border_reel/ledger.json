@@ -1,0 +1,35 @@
+{
+  "fps": 60,
+  "seams": [
+    {
+      "id": "hook->corridor",
+      "cut": 7.0,
+      "technique": "zoom-through",
+      "blur": 18,
+      "exit": { "selector": "#host-hook", "axis": "z", "dir": 1, "dur": 0.2 },
+      "entry": { "selector": "#host-corridor", "axis": "z", "dir": 1, "dur": 0.5, "scanRoot": "#host-corridor" }
+    },
+    {
+      "id": "corridor->history",
+      "cut": 24.9,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#host-corridor", "axis": "x", "dir": -1, "dur": 0.3 },
+      "entry": { "selector": "#host-history", "axis": "x", "dir": -1, "dur": 0.35, "travel": 10 }
+    },
+    {
+      "id": "history->states",
+      "cut": 43.9,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#host-history", "axis": "x", "dir": -1, "dur": 0.3 },
+      "entry": { "selector": "#host-states", "axis": "x", "dir": -1, "dur": 0.35, "travel": 10 }
+    },
+    {
+      "id": "states->contrast",
+      "cut": 61.0,
+      "technique": "inverse zoom-through",
+      "blur": 18,
+      "exit": { "selector": "#host-states", "axis": "z", "dir": -1, "dur": 0.2 },
+      "entry": { "selector": "#host-contrast", "axis": "z", "dir": -1, "dur": 0.5, "scanRoot": "#host-contrast" }
+    }
+  ]
+}

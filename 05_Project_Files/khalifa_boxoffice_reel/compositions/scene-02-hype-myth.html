@@ -1,0 +1,315 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      background: #F4F1EA;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+      color: #111111;
+    }
+    #cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 48%;
+    }
+    .paper-grid {
+      position: absolute;
+      inset: -120px;
+      background-image:
+        linear-gradient(rgba(17, 17, 17, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark {
+      position: absolute;
+      top: 460px;
+      left: -40px;
+      font-size: 210px;
+      font-weight: 900;
+      color: rgba(6, 78, 59, 0.055);
+      white-space: nowrap;
+    }
+    .stage-hype, .stage-gap { position: absolute; inset: 0; }
+    .day1-badge {
+      position: absolute;
+      top: 196px;
+      left: 112px;
+      background: #064E3B;
+      color: #FFFFFF;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 28px;
+      font-weight: 800;
+      padding: 12px 24px;
+      border: 4px solid #111111;
+      border-radius: 12px;
+      box-shadow: 6px 6px 0 #111111;
+    }
+    .day1-badge span { color: #F2A51C; }
+    .bus-card {
+      position: absolute;
+      top: 285px;
+      left: 112px;
+      width: 520px;
+      background: #111111;
+      border: 5px solid #111111;
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 12px 12px 0 #064E3B;
+    }
+    .bus-card img { width: 100%; height: 620px; object-fit: cover; border-radius: 10px; display: block; }
+    .ticker-card {
+      position: absolute;
+      top: 945px;
+      left: 112px;
+      width: 580px;
+      background: #FFFFFF;
+      border: 5px solid #111111;
+      border-radius: 18px;
+      padding: 20px 24px;
+      box-shadow: 10px 10px 0 #111111;
+    }
+    .ticker-card .sub { font-family: 'JetBrainsMono', monospace; font-size: 28px; font-weight: 800; color: #064E3B; }
+    .ticker-card .big { font-size: 56px; font-weight: 900; color: #111111; margin: 4px 0; }
+    .ticker-card .split { font-family: 'JetBrainsMono', monospace; font-size: 28px; font-weight: 700; color: #D97706; }
+    .hit-stamp {
+      position: absolute;
+      top: 320px;
+      right: 90px;
+      background: #16A34A;
+      color: #FFFFFF;
+      font-size: 40px;
+      font-weight: 900;
+      padding: 14px 26px;
+      border: 5px solid #111111;
+      border-radius: 14px;
+      box-shadow: 8px 8px 0 #111111;
+      opacity: 0;
+      transform: rotate(8deg);
+      z-index: 9;
+    }
+    .stage-gap { opacity: 0; }
+    .vs-card {
+      position: absolute;
+      top: 196px;
+      left: 112px;
+      width: 856px;
+      background: #FFFFFF;
+      border: 5px solid #111111;
+      border-radius: 20px;
+      padding: 26px 30px;
+      box-shadow: 12px 12px 0 #111111;
+    }
+    .vs-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .vs-box {
+      width: 47%;
+      background: #042F2E;
+      color: #FFFFFF;
+      padding: 20px 24px;
+      border: 4px solid #111111;
+      border-radius: 14px;
+    }
+    .vs-box.amber { background: #F2A51C; color: #111111; }
+    .vs-box .k { font-family: 'JetBrainsMono', monospace; font-size: 28px; font-weight: 800; opacity: 0.9; }
+    .vs-box .v { font-size: 52px; font-weight: 900; margin-top: 4px; }
+    .naive-pill {
+      position: absolute;
+      top: 455px;
+      left: 160px;
+      background: #DCFCE7;
+      color: #166534;
+      border: 5px solid #111111;
+      border-radius: 16px;
+      padding: 18px 32px;
+      font-size: 44px;
+      font-weight: 900;
+      box-shadow: 8px 8px 0 #111111;
+      z-index: 8;
+    }
+    .real-gap-card {
+      position: absolute;
+      top: 470px;
+      left: 112px;
+      width: 856px;
+      background: #D92B2B;
+      color: #FFFFFF;
+      border: 6px solid #111111;
+      border-radius: 22px;
+      padding: 32px 34px;
+      box-shadow: 14px 14px 0 #111111;
+      text-align: center;
+      opacity: 0;
+      z-index: 10;
+    }
+    .real-gap-card .t1 { font-family: 'JetBrainsMono', monospace; font-size: 28px; font-weight: 800; letter-spacing: 0.08em; color: #FEF08A; }
+    .real-gap-card .t2 { font-size: 92px; font-weight: 900; line-height: 1.02; margin-top: 6px; }
+    .crack-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; opacity: 0; z-index: 11; }
+    .raja-rig {
+      position: absolute;
+      left: 520px;
+      top: 640px;
+      width: 480px;
+      height: 800px;
+      z-index: 7;
+      transform-origin: 50% 85%;
+    }
+    .raja-head-wrap {
+      position: absolute;
+      left: 115px;
+      top: 0;
+      width: 250px;
+      height: 308px;
+      transform-origin: 50% 86%;
+      z-index: 4;
+    }
+    .raja-head-wrap img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0,0,0,0.22)); }
+    .raja-body-svg { position: absolute; left: 0; top: 245px; width: 480px; height: 575px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-02-hype-myth" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm" class="watermark" data-layout-ignore="true">ONAM DAY 1</div>
+
+      <div id="stage-hype" class="stage-hype">
+        <div class="day1-badge">AUG 20, 2026 · <span>ONAM OPENING</span></div>
+        <div id="bus-card" class="bus-card">
+          <img src="assets/images/khalifa_poster_bus.jpg" alt="Khalifa Bus Poster" />
+        </div>
+        <div id="ticker-card" class="ticker-card">
+          <div class="sub">DAY 1 WORLDWIDE GROSS</div>
+          <div class="big">₹12.2 – 14.5 CR</div>
+          <div class="split">KERALA ₹4.85 CR · OS ~₹6–7 CR</div>
+        </div>
+        <div id="hit-stamp" class="hit-stamp">BLOCKBUSTER?!</div>
+      </div>
+
+      <div id="stage-gap" class="stage-gap">
+        <div class="vs-card">
+          <div class="vs-row">
+            <div class="vs-box"><div class="k">REPORTED BUDGET</div><div class="v">~₹50 CR</div></div>
+            <div class="vs-box amber"><div class="k">CLOSING WW GROSS</div><div class="v">₹45.31 CR</div></div>
+          </div>
+        </div>
+        <div id="naive-pill" class="naive-pill">ONLY ₹5 CR GAP? 😌</div>
+        <div id="real-gap-card" class="real-gap-card">
+          <div class="t1">NOT ₹5 CRORE... THE REAL GAP IS</div>
+          <div class="t2">~₹30 CRORE!</div>
+        </div>
+      </div>
+
+      <svg id="crack-svg" class="crack-svg" viewBox="0 0 1080 1920">
+        <path d="M 540 600 L 420 430 L 310 310 M 540 600 L 680 410 L 820 260 M 540 600 L 760 640 L 960 720 M 540 600 L 300 680 L 110 780 M 540 600 L 510 860 L 470 1080 M 420 430 L 480 280 M 680 410 L 650 560"
+              stroke="#111111" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M 540 600 L 420 430 L 310 310 M 540 600 L 680 410 L 820 260 M 540 600 L 760 640 L 960 720"
+              stroke="#FFFFFF" stroke-width="2" fill="none" opacity="0.6"/>
+      </svg>
+
+      <div id="raja" class="raja-rig">
+        <div id="raja-head" class="raja-head-wrap">
+          <img src="assets/images/raja_head.png" alt="Bellari Raja" />
+        </div>
+        <svg class="raja-body-svg" viewBox="0 0 480 575">
+          <g id="leg-l">
+            <path d="M 205 250 L 185 375 L 175 490" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <ellipse cx="158" cy="496" rx="34" ry="14" fill="#111111"/>
+          </g>
+          <g id="leg-r">
+            <path d="M 275 250 L 298 375 L 308 490" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <ellipse cx="326" cy="496" rx="34" ry="14" fill="#111111"/>
+          </g>
+          <g id="arm-l">
+            <path d="M 156 116 L 96 146 L 66 76" stroke="#111111" stroke-width="13" stroke-linecap="round" fill="none"/>
+            <circle cx="63" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="arm-r">
+            <path d="M 324 116 L 386 146 L 414 76" stroke="#111111" stroke-width="13" stroke-linecap="round" fill="none"/>
+            <circle cx="417" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="torso">
+            <path d="M 155 55 Q 170 35 205 32 Q 240 48 275 32 Q 310 35 325 55 L 348 118 L 310 132 L 304 260 Q 240 272 176 260 L 170 132 L 132 118 Z"
+                  fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M 206 38 Q 240 82 274 38" stroke="#F2A51C" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const AL = "152 124", AR = "328 124", LL = "205 252", LR = "275 252";
+
+      tl.to("#wm", { x: -180, duration: 16.22, ease: "none" }, 0);
+
+      // 0.25 - 4.70s: Onam Day 1 Hype! Energetic fist pumps + double jump + camera push-in
+      tl.to("#cam", { scale: 1.05, x: 16, duration: 1.8, ease: "power2.out" }, 0.25);
+      tl.fromTo("#ticker-card", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "back.out(1.6)" }, 0.35);
+      tl.to("#arm-l", { rotation: 28, svgOrigin: AL, duration: 0.16, ease: "power2.out" }, 0.70);
+      tl.to("#arm-r", { rotation: -28, svgOrigin: AR, duration: 0.16, ease: "power2.out" }, 0.70);
+      tl.to("#raja", { y: -32, duration: 0.16, ease: "power2.out" }, 1.05);
+      tl.to("#raja", { y: 0, duration: 0.18, ease: "power2.in" }, 1.21);
+      tl.to("#raja", { y: -24, duration: 0.15, ease: "power2.out" }, 2.25);
+      tl.to("#raja", { y: 0, duration: 0.16, ease: "power2.in" }, 2.40);
+      tl.to("#raja-head", { rotation: 8, duration: 0.18 }, 1.15);
+      tl.to("#raja-head", { rotation: -8, duration: 0.18 }, 2.25);
+      tl.to("#arm-l", { rotation: -18, svgOrigin: AL, duration: 0.18 }, 2.40);
+      tl.to("#arm-r", { rotation: 18, svgOrigin: AR, duration: 0.18 }, 2.40);
+
+      // 4.75s: "കണ്ട പിള്ളേരൊക്കെ കരുതി പടം തൂക്കിന്ന്!"
+      tl.fromTo("#hit-stamp", { opacity: 0, scale: 1.55 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.7)" }, 4.75);
+      tl.to("#cam", { scale: 1.09, x: -12, duration: 0.32, ease: "power3.out" }, 4.75);
+      tl.to("#raja-head", { rotation: 9, y: -12, duration: 0.15 }, 4.85);
+      tl.to("#raja-head", { rotation: -6, y: 0, duration: 0.18 }, 5.10);
+
+      // 7.04s: Switch to Budget vs Closing Gross myth
+      tl.to("#cam", { scale: 1.0, x: 0, y: 0, duration: 0.40, ease: "power3.out" }, 7.00);
+      tl.to("#stage-hype", { x: -200, opacity: 0, duration: 0.28, ease: "power3.in" }, 6.76);
+      tl.fromTo("#stage-gap", { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: 0.34, ease: "power4.out" }, 7.04);
+      tl.to("#raja", { x: -225, y: 70, duration: 0.40, ease: "power3.out" }, 7.04);
+      tl.to("#arm-l", { rotation: -24, svgOrigin: AL, duration: 0.20 }, 7.30);
+      tl.to("#arm-r", { rotation: 20, svgOrigin: AR, duration: 0.20 }, 7.30);
+      tl.to("#raja-head", { rotation: -8, duration: 0.18 }, 8.60);
+      tl.to("#raja-head", { rotation: 8, duration: 0.18 }, 9.85);
+      tl.to("#raja", { y: 50, duration: 0.14 }, 10.00);
+      tl.to("#raja", { y: 70, duration: 0.16 }, 10.14);
+
+      // 12.34s: "അഞ്ചു കോടിയല്ലടേയ്!" -> Raja HIGH KICKS the naive ₹5 CR GAP pill away!
+      tl.to("#cam", { scale: 1.06, x: 20, duration: 0.22, ease: "power2.out" }, 12.22);
+      tl.to("#leg-l", { rotation: 78, svgOrigin: LL, duration: 0.16, ease: "power3.out" }, 12.25);
+      tl.to("#arm-l", { rotation: 28, svgOrigin: AL, duration: 0.16 }, 12.25);
+      tl.to("#raja", { rotation: 14, duration: 0.16, ease: "power2.out" }, 12.25);
+      tl.to("#naive-pill", { x: -780, y: -300, rotation: -42, opacity: 0, duration: 0.35, ease: "power3.in" }, 12.38);
+      tl.to("#leg-l", { rotation: 0, svgOrigin: LL, duration: 0.22, ease: "power2.inOut" }, 12.58);
+      tl.to("#raja", { rotation: 0, duration: 0.22, ease: "power2.inOut" }, 12.58);
+
+      // 13.64s: "ഏതാണ്ട് 30 കോടിയോളമാ തിയേറ്റർ ഗ്യാപ്പ്!" -> Slam + Glass Crack + Camera Shake!
+      tl.fromTo("#real-gap-card", { opacity: 0, scale: 1.5, y: -45 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "power4.out" }, 13.64);
+      tl.to("#crack-svg", { opacity: 0.92, duration: 0.05 }, 13.68);
+      tl.to("#crack-svg", { opacity: 0, duration: 0.45, ease: "power2.out" }, 14.35);
+      tl.to("#cam", { x: -18, y: 12, scale: 1.10, duration: 0.05 }, 13.68);
+      tl.to("#cam", { x: 16, y: -10, duration: 0.05 }, 13.73);
+      tl.to("#cam", { x: -10, y: 6, duration: 0.05 }, 13.78);
+      tl.to("#cam", { x: 0, y: 0, scale: 1.04, duration: 0.18, ease: "power2.out" }, 13.83);
+      tl.to("#raja-head", { rotation: -11, duration: 0.16 }, 13.90);
+      tl.to("#raja-head", { rotation: 10, duration: 0.16 }, 14.10);
+      tl.to("#raja-head", { rotation: -7, duration: 0.18 }, 14.30);
+      tl.to("#arm-r", { rotation: -30, svgOrigin: AR, duration: 0.18 }, 13.85);
+      tl.to("#arm-l", { rotation: 30, svgOrigin: AL, duration: 0.18 }, 13.85);
+      tl.to("#raja", { y: 45, duration: 0.15 }, 14.50);
+      tl.to("#raja", { y: 70, duration: 0.18 }, 14.65);
+
+      window.__timelines["scene-02-hype-myth"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ml">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #041E16;
+      }
+      #root {
+        width: 1080px;
+        height: 1920px;
+        position: relative;
+        background: #041E16;
+      }
+      .scene-wrap, .scene-host {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="82.50"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- Track 0: Continuous 3D Satellite Geo-Map + SUV + Drone Camera -->
+      <div id="wrap-geomap" class="scene-wrap" style="z-index: 1;">
+        <div id="host-geomap" class="clip scene-host"
+          data-composition-src="compositions/scene-01-geomap.html"
+          data-composition-id="scene-01-geomap"
+          data-start="0" data-duration="82.50"
+          data-track-index="0" data-track-kind="graphics"></div>
+      </div>
+
+      <!-- Track 1: Telemetry HUD, Checkpost Alert & Outro CTA -->
+      <div id="wrap-hud" class="scene-wrap" style="z-index: 5; pointer-events: none;">
+        <div id="host-hud" class="clip scene-host"
+          data-composition-src="compositions/hud-overlay.html"
+          data-composition-id="hud-overlay"
+          data-start="0" data-duration="82.50"
+          data-track-index="1" data-track-kind="graphics"></div>
+      </div>
+
+      <!-- Track 2: Timed Malayalam Captions (above Y=1630 safe zone) -->
+      <div id="wrap-captions" class="scene-wrap" style="z-index: 10; pointer-events: none;">
+        <div id="host-captions" class="clip scene-host"
+          data-composition-src="compositions/captions-malayalam.html"
+          data-composition-id="captions-malayalam"
+          data-start="0" data-duration="82.50"
+          data-track-index="2" data-track-kind="captions"></div>
+      </div>
+
+      <!-- Audio: Malayalam VO + Atmospheric Bed + Spatial SFX -->
+      <audio id="vo-main" src="assets/audio/voiceover.mp3" data-start="0" data-duration="80.93" data-volume="1.0"></audio>
+      <audio id="bed-atmos" src="assets/audio/bed_atmos.wav" data-start="0" data-duration="82.50" data-volume="0.22"></audio>
+      <audio id="sfx-plunge" src="assets/audio/sfx_plunge.wav" data-start="0.20" data-duration="3.20" data-volume="0.55"></audio>
+      <audio id="sfx-ping-1" src="assets/audio/sfx_ping.wav" data-start="7.40" data-duration="0.45" data-volume="0.45"></audio>
+      <audio id="sfx-ping-2" src="assets/audio/sfx_ping.wav" data-start="16.80" data-duration="0.45" data-volume="0.45"></audio>
+      <audio id="sfx-ping-3" src="assets/audio/sfx_ping.wav" data-start="22.76" data-duration="0.45" data-volume="0.45"></audio>
+      <audio id="sfx-border" src="assets/audio/sfx_border.wav" data-start="50.53" data-duration="1.60" data-volume="0.55"></audio>
+      <audio id="sfx-ping-4" src="assets/audio/sfx_ping.wav" data-start="57.84" data-duration="0.45" data-volume="0.45"></audio>
+      <audio id="sfx-ping-5" src="assets/audio/sfx_ping.wav" data-start="62.05" data-duration="0.45" data-volume="0.45"></audio>
+      <audio id="sfx-ping-6" src="assets/audio/sfx_ping.wav" data-start="73.82" data-duration="0.45" data-volume="0.45"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

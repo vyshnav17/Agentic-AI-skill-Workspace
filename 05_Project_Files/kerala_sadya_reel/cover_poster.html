@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ml">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+      @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+      @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0B0E14;
+        font-family: 'Montserrat', sans-serif;
+        color: #FFFFFF;
+      }
+      .canvas {
+        width: 1080px;
+        height: 1920px;
+        position: relative;
+        overflow: hidden;
+        background: #0B0E14;
+      }
+
+      /* Satellite map framed cleanly in the center */
+      .map-wrap {
+        position: absolute;
+        width: 1536px;
+        height: 2304px;
+        left: -228px;
+        top: -192px;
+        transform: scale(0.84);
+        transform-origin: 768px 1152px;
+      }
+      .map-wrap img {
+        width: 1536px;
+        height: 2304px;
+        display: block;
+      }
+      .map-svg {
+        position: absolute;
+        inset: 0;
+        width: 1536px;
+        height: 2304px;
+        overflow: visible;
+      }
+
+      .vignette {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(11,14,20,0.92) 0%,
+          rgba(11,14,20,0.68) 28%,
+          rgba(11,14,20,0.10) 50%,
+          rgba(11,14,20,0.28) 72%,
+          rgba(11,14,20,0.94) 90%,
+          #0B0E14 100%
+        );
+      }
+
+      /* Top Brand + Telemetry Bar */
+      .top-bar {
+        position: absolute;
+        top: 110px;
+        left: 72px;
+        width: 936px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .brand-pill {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: rgba(15, 20, 25, 0.88);
+        border: 1.5px solid rgba(255, 184, 0, 0.45);
+        border-radius: 999px;
+        padding: 8px 22px 8px 10px;
+      }
+      .brand-pill img {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        object-fit: cover;
+      }
+      .brand-pill span {
+        font-weight: 800;
+        font-size: 22px;
+        letter-spacing: 0.04em;
+      }
+      .brand-pill .hl { color: #FFB800; }
+
+      .live-pill {
+        font-family: 'JetBrainsMono', monospace;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        background: rgba(255, 184, 0, 0.16);
+        border: 1.5px solid #FFB800;
+        border-radius: 999px;
+        padding: 10px 22px;
+        color: #FFB800;
+      }
+
+      /* Grid-Safe Hero Block (Inside 1:1 / 3:4 Instagram Profile Crop) */
+      .hero-block {
+        position: absolute;
+        top: 390px;
+        left: 60px;
+        right: 60px;
+        text-align: center;
+      }
+      .hero-eyebrow {
+        font-family: 'JetBrainsMono', monospace;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        color: #00E5FF;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+        text-shadow: 0 3px 14px rgba(0,0,0,0.95);
+      }
+      .hero-title {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 900;
+        font-size: 74px;
+        line-height: 1.04;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        text-shadow: 0 6px 28px rgba(0,0,0,0.98);
+      }
+      .hero-title .hl {
+        color: #FFB800;
+        text-shadow: 0 0 34px rgba(255,184,0,0.55), 0 6px 28px rgba(0,0,0,0.98);
+      }
+      .hero-ml {
+        margin-top: 14px;
+        font-family: 'Manjari', sans-serif;
+        font-weight: 700;
+        font-size: 40px;
+        color: #FFFFFF;
+        text-shadow: 0 4px 18px rgba(0,0,0,0.98);
+      }
+
+      /* Real Sadya Polaroids on Left & Right Flanks (Grid-Safe) */
+      .poi-card {
+        position: absolute;
+        width: 340px;
+        background: #FFFFFF;
+        border: 4px solid #FFFFFF;
+        border-radius: 8px;
+        box-shadow: 0 22px 48px rgba(0,0,0,0.82);
+        overflow: hidden;
+      }
+      .poi-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        display: block;
+      }
+      .poi-cap {
+        padding: 8px 12px;
+        text-align: center;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 900;
+        font-size: 16px;
+        letter-spacing: 0.06em;
+        color: #0B0E14;
+        text-transform: uppercase;
+      }
+      .poi-left { left: 56px; top: 820px; transform: rotate(-3deg); }
+      .poi-right { right: 56px; top: 1090px; transform: rotate(2.8deg); }
+
+      /* Bottom 3-Kingdom Legend Pill */
+      .bottom-pill {
+        position: absolute;
+        bottom: 220px;
+        left: 90px;
+        width: 900px;
+        background: rgba(15, 20, 25, 0.90);
+        border: 1.5px solid rgba(255, 255, 255, 0.18);
+        border-radius: 16px;
+        padding: 18px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 900;
+        font-size: 24px;
+        letter-spacing: 0.08em;
+        box-shadow: 0 16px 40px rgba(0,0,0,0.8);
+      }
+      .z-m { color: #FFB800; }
+      .z-c { color: #00E5FF; }
+      .z-t { color: #30D158; }
+      .dot { color: rgba(255,255,255,0.35); }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <div class="map-wrap">
+        <img src="assets/maps/sat_kerala_macro.jpg" alt="Kerala Satellite Map" />
+        <svg class="map-svg" viewBox="0 0 1536 2304">
+          <defs>
+            <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="8" result="blur" />
+              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+          <!-- 3 Historical Regions -->
+          <path d="M 395.9,472.7 L 401.3,441.5 L 431.7,448.6 L 456.6,472.0 L 494.6,506.0 L 537.1,540.0 L 570.6,593.7 L 605.8,653.4 L 645.2,693.0 L 686.9,721.2 L 732.0,766.3 L 774.9,806.2 L 823.7,833.4 L 855.7,876.1 L 873.5,914.7 L 891.8,959.6 L 943.7,981.6 L 981.1,1021.3 L 1018.8,1054.1 L 1044.1,1096.6 L 1054.5,1149.1 L 1046.5,1176 L 772.5,1176 L 751.6,1129.0 L 722.6,1047.0 L 685.6,966.8 L 635.9,886.9 L 585.8,811.7 L 533.1,729.9 L 478.2,647.5 L 430.9,559.1 Z"
+                fill="rgba(255, 184, 0, 0.24)" stroke="#FFB800" stroke-width="4" />
+          <path d="M 772.5,1176 L 1046.5,1176 L 1041.0,1194.2 L 1029.8,1244.7 L 1047.5,1294.7 L 1086.1,1341.0 L 1118.4,1376.4 L 1152.9,1404.2 L 1183.7,1450 L 880.7,1450 L 878.8,1440.9 L 859.0,1360.7 L 827.5,1284.7 L 787.2,1208.8 Z"
+                fill="rgba(0, 229, 255, 0.24)" stroke="#00E5FF" stroke-width="4" />
+          <path d="M 880.7,1450 L 1183.7,1450 L 1185.7,1452.9 L 1173.4,1513.5 L 1166.9,1574.1 L 1179.9,1638.9 L 1160.2,1688.8 L 1138.0,1744.7 L 1132.4,1796.7 L 1161.2,1847.2 L 1191.0,1898.3 L 1221.4,1951.1 L 1252.9,2006.1 L 1277.6,2064.5 L 1236.2,2095.6 L 1188.0,2067.7 L 1143.9,2024.3 L 1094.0,1964.3 L 1047.0,1903.4 L 1006.5,1841.3 L 966.2,1767.4 L 929.5,1693.1 L 903.0,1614.1 L 890.0,1529.0 Z"
+                fill="rgba(48, 209, 88, 0.24)" stroke="#30D158" stroke-width="4" />
+
+          <!-- Glowing Kasaragod -> Thiruvananthapuram Spine -->
+          <path d="M 422.88,532.5 L 561.53,765.34 L 605.8,811.98 L 710.8,994.16 L 763.63,1176.32 L 868.82,1265.27 L 888.08,1485.92 L 953.5,1666.61 L 1014.34,1869.0 L 1131.76,2004.96"
+                fill="none" stroke="#FFB800" stroke-width="9" stroke-linecap="round" filter="url(#glow)" />
+          <circle cx="422.88" cy="532.5" r="14" fill="#FFB800" stroke="#0B0E14" stroke-width="4" />
+          <circle cx="1131.76" cy="2004.96" r="14" fill="#30D158" stroke="#0B0E14" stroke-width="4" />
+        </svg>
+      </div>
+
+      <div class="vignette"></div>
+
+      <div class="top-bar">
+        <div class="brand-pill">
+          <img src="assets/logos/insta_dp.png" alt="@keralainframes" />
+          <span>@<span class="hl">keralainframes</span></span>
+        </div>
+        <div class="live-pill">PRE-1956 • 588 KM</div>
+      </div>
+
+      <div class="hero-block">
+        <div class="hero-eyebrow">200 YEARS OF GEOGRAPHY ON A BANANA LEAF</div>
+        <div class="hero-title">THE HIDDEN MAP<br />OF <span class="hl">KERALA SADYA</span></div>
+        <div class="hero-ml">വാഴയിലയിലെ ഭൂപടം</div>
+      </div>
+
+      <div class="poi-card poi-left">
+        <img src="assets/photos/sadya_full.jpg" alt="Kerala Sadya" />
+        <div class="poi-cap">THE BANANA LEAF</div>
+      </div>
+
+      <div class="poi-card poi-right">
+        <img src="assets/photos/boli_payasam.jpg" alt="Boli and Paalpayasam" />
+        <div class="poi-cap">REGIONAL SIGNATURES</div>
+      </div>
+
+      <div class="bottom-pill">
+        <span class="z-m">MALABAR</span>
+        <span class="dot">•</span>
+        <span class="z-c">COCHIN</span>
+        <span class="dot">•</span>
+        <span class="z-t">TRAVANCORE</span>
+      </div>
+    </div>
+  </body>
+</html>

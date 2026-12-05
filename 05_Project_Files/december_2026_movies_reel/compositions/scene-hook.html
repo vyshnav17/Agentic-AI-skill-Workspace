@@ -1,0 +1,208 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      background: linear-gradient(160deg, #BDEBDE 0%, #D2E6FF 48%, #FDDBC2 100%);
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .ui-card {
+      position: absolute;
+      top: 165px;
+      left: 64px;
+      width: 952px;
+      height: 885px;
+      background: #FFFFFF;
+      border: 5px solid #16161d;
+      border-radius: 34px;
+      padding: 32px;
+      box-shadow: 0 18px 0 rgba(22, 22, 29, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .badge-left { display: flex; align-items: center; gap: 14px; }
+    .badge-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #FF4D4F;
+      border: 3px solid #16161d;
+      color: #FFFFFF;
+      font-size: 26px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .badge-title { font-size: 28px; font-weight: 900; color: #16161d; }
+    .badge-pill {
+      background: #16161d;
+      color: #FFB800;
+      font-size: 20px;
+      font-weight: 900;
+      padding: 10px 20px;
+      border-radius: 999px;
+    }
+    .hero-stat {
+      text-align: center;
+      padding: 22px 20px;
+      background: #F4F5FA;
+      border: 3px solid #16161d;
+      border-radius: 24px;
+    }
+    .hero-num {
+      font-size: 82px;
+      font-weight: 900;
+      color: #6C5CE7;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+    .hero-sub {
+      margin-top: 8px;
+      font-size: 24px;
+      font-weight: 800;
+      color: #334155;
+    }
+    .clash-row {
+      display: flex;
+      align-items: stretch;
+      gap: 16px;
+      height: 360px;
+    }
+    .mini-poster {
+      flex: 1;
+      background: #141628;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 4px solid #16161d;
+      display: flex;
+      flex-direction: column;
+    }
+    .poster-stage {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      background: #0F172A;
+    }
+    .poster-stage img.bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(14px) brightness(0.55);
+      transform: scale(1.15);
+    }
+    .poster-stage img.fg {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      z-index: 2;
+    }
+    .mini-label {
+      padding: 12px 14px;
+      color: #FFFFFF;
+      font-size: 21px;
+      font-weight: 900;
+      text-align: center;
+      background: #16161d;
+    }
+    .vs-pill {
+      align-self: center;
+      background: #FF6B35;
+      color: #FFFFFF;
+      border: 3px solid #16161d;
+      font-size: 24px;
+      font-weight: 900;
+      padding: 14px 16px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .cal-pill {
+      background: #16161d;
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 18px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 24px;
+      font-weight: 900;
+    }
+    .cal-pill span.tag {
+      background: #4ADE80;
+      color: #0B1911;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 20px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-hook" data-width="1080" data-height="1920">
+    <div class="ui-card" id="hook-card">
+      <div class="badge-row">
+        <div class="badge-left">
+          <div class="badge-icon">!</div>
+          <div class="badge-title">2026 FINALE ALERT</div>
+        </div>
+        <div class="badge-pill">DEC 03 – 25</div>
+      </div>
+
+      <div class="hero-stat" id="hook-stat">
+        <div class="hero-num">25+ RELEASES</div>
+        <div class="hero-sub">THEATRES &amp; OTT IN ONE MONTH</div>
+      </div>
+
+      <div class="clash-row" id="hook-clash">
+        <div class="mini-poster" id="hk-dune">
+          <div class="poster-stage">
+            <img class="bg" src="assets/posters/15_dune_part_three.jpg" alt="" />
+            <img class="fg" src="assets/posters/15_dune_part_three.jpg" alt="Dune 3" />
+          </div>
+          <div class="mini-label">DUNE: PART THREE</div>
+        </div>
+        <div class="vs-pill" id="hk-vs">VS</div>
+        <div class="mini-poster" id="hk-av">
+          <div class="poster-stage">
+            <img class="bg" src="assets/posters/16_avengers_doomsday.jpg" alt="" />
+            <img class="fg" src="assets/posters/16_avengers_doomsday.jpg" alt="Avengers Doomsday" />
+          </div>
+          <div class="mini-label">AVENGERS DOOMSDAY</div>
+        </div>
+      </div>
+
+      <div class="cal-pill" id="hook-cal">
+        <span>DECEMBER 2026 MEGA CALENDAR</span>
+        <span class="tag">25 POSTERS</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.from('#hook-card', { scale: 0.92, y: 30, opacity: 0, duration: 0.35, ease: 'back.out(1.4)' }, 0.05)
+        .to('#hook-stat', { scale: 1.04, duration: 0.25, ease: 'power2.out' }, 5.65)
+        .to('#hook-stat', { scale: 1.0, duration: 0.25, ease: 'power2.inOut' }, 5.95)
+        .to('#hk-dune', { scale: 1.04, borderColor: '#FFB800', duration: 0.25, ease: 'back.out(1.5)' }, 9.6)
+        .to('#hk-av', { scale: 1.04, borderColor: '#4ADE80', duration: 0.25, ease: 'back.out(1.5)' }, 10.6)
+        .to('#hook-cal', { scale: 1.03, duration: 0.25, ease: 'power2.out' }, 13.2)
+        .to('#hook-cal', { scale: 1.0, duration: 0.25, ease: 'power2.inOut' }, 13.5)
+        .to('#hook-card', { scale: 0.96, opacity: 0, y: -24, duration: 0.25, ease: 'power2.in' }, 17.0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene-hook'] = tl;
+    })();
+  </script>
+</template>

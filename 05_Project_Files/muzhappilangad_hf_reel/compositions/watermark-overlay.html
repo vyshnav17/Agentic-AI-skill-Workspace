@@ -1,0 +1,56 @@
+<template>
+  <style>
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      background: transparent;
+      overflow: visible;
+    }
+    .wm-badge {
+      position: absolute;
+      top: 96px;
+      right: 88px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(244, 241, 234, 0.94);
+      border: 3px solid rgba(17, 17, 17, 0.92);
+      border-radius: 999px;
+      padding: 6px 18px 6px 8px;
+      box-shadow: 4px 4px 0 rgba(17, 17, 17, 0.88);
+      opacity: 0.96;
+    }
+    .wm-badge img {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 2px solid #064E3B;
+      display: block;
+    }
+    .wm-text {
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: #064E3B;
+      letter-spacing: 0.02em;
+    }
+  </style>
+  <div id="root" data-composition-id="watermark-overlay" data-width="1080" data-height="1920">
+    <div id="wm-badge" class="wm-badge" data-layout-allow-safe-zone="true">
+      <img src="assets/images/keralainframe_dp.png" alt="@keralainframe" />
+      <span class="wm-text" data-layout-allow-safe-zone="true">@keralainframe</span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 77.79 }, 0);
+      window.__timelines["watermark-overlay"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

@@ -1,0 +1,108 @@
+<template>
+  <style>
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      background: transparent;
+      overflow: visible;
+    }
+    .cap-group {
+      position: absolute;
+      top: 1420px;
+      left: 80px;
+      width: 920px;
+      text-align: center;
+      font-family: 'Manjari', 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 40px;
+      line-height: 1.32;
+      color: #FFFFFF;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 0, 0, 0.9);
+      background: rgba(11, 14, 20, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 14px 24px;
+      opacity: 0;
+      visibility: hidden;
+      overflow: visible;
+    }
+    .hl { color: #FFB800; }
+  </style>
+
+  <div id="root" data-composition-id="captions-malayalam" data-width="1080" data-height="1920"></div>
+
+  <script>
+    (function () {
+      const cues = [
+        // Beat 1: Hook (0.00 - 16.30)
+        { s: 0.12, e: 2.05, html: 'ഫോണില്ല, <span class="hl">വാച്ചില്ല</span>, പുറംലോകവുമായി ബന്ധമില്ല...' },
+        { s: 2.56, e: 5.50, html: '<span class="hl">നൂറ് ദിവസം</span> ക്യാമറകൾക്ക് മുന്നിൽ പൂട്ടിയിടുന്ന കളി' },
+        { s: 5.50, e: 8.80, html: 'എങ്ങനെയാണ് ഇന്ത്യയിലെ <span class="hl">ഏറ്റവും വലിയ</span>' },
+        { s: 8.80, e: 11.81, html: '<span class="hl">റിയാലിറ്റി ഷോ</span> ആയത്?' },
+        { s: 12.77, e: 14.80, html: 'ബിഗ് ബോസിന്റെ <span class="hl">ഞെട്ടിക്കുന്ന കഥ</span> കേൾക്കാം!' },
+
+        // Beat 2: Origin (16.30 - 39.49)
+        { s: 16.30, e: 19.60, html: 'ഇതിന്റെ തുടക്കം <span class="hl">1949-ൽ</span>' },
+        { s: 19.60, e: 22.76, html: '<span class="hl">ജോർജ് ഓർവെൽ</span> എഴുതിയ 1984 നോവലിൽ നിന്നാണ്.' },
+        { s: 23.60, e: 27.90, html: 'എല്ലാവരെയും നിരീക്ഷിക്കുന്ന <span class="hl">ബിഗ് ബ്രദർ</span> ആശയം' },
+        { s: 27.90, e: 32.34, html: '1997-ൽ നെതർലൻഡ്സിലെ <span class="hl">ജോൺ ഡി മോൾ</span> രൂപം നൽകി.' },
+        { s: 33.02, e: 38.30, html: '1999-ൽ ഒരു <span class="hl">സോഷ്യൽ എക്സ്പെരിമെന്റായി</span> പിറന്നു!' },
+
+        // Beat 3: Psychology (39.49 - 58.83)
+        { s: 39.49, e: 41.30, html: 'എന്താണ് ഈ ഷോയുടെ വിജയരഹസ്യം?' },
+        { s: 42.17, e: 44.15, html: 'ഒറ്റവാക്കിൽ പറഞ്ഞാൽ—<span class="hl">സൈക്കോളജി!</span>' },
+        { s: 44.92, e: 48.60, html: 'അപരിചിതരെ പുറംലോകത്തുനിന്ന് <span class="hl">ഒറ്റപ്പെടുത്തുമ്പോൾ</span>' },
+        { s: 48.60, e: 52.03, html: 'മാനസിക സമ്മർദ്ദം <span class="hl">യഥാർത്ഥ സ്വഭാവം</span> പുറത്തുകൊണ്ടുവരും.' },
+        { s: 52.75, e: 55.60, html: '<span class="hl">നോമിനേഷനുകളും ടാസ്ക്കുകളും</span> തർക്കങ്ങളും ചേരുമ്പോൾ' },
+        { s: 55.60, e: 58.25, html: 'ഗെയിം <span class="hl">തീപ്പൊരിയാകും!</span>' },
+
+        // Beat 4: India & Malayalam (58.83 - 75.92)
+        { s: 58.83, e: 62.44, html: '<span class="hl">2006-ലാണ്</span> ബിഗ് ബോസ് ഇന്ത്യയിലെത്തുന്നത്.' },
+        { s: 63.13, e: 67.29, html: 'നാലാം സീസണിൽ <span class="hl">സൽമാൻ ഖാൻ</span> റെക്കോർഡുകൾ തകർത്തു.' },
+        { s: 68.05, e: 71.20, html: 'തമിഴിലും തെലുങ്കിലും തരംഗമായി,' },
+        { s: 71.20, e: 75.10, html: '<span class="hl">2018-ൽ ലാലേട്ടനൊപ്പം</span> മലയാളത്തിലും എത്തി!' },
+
+        // Beat 5: Money & Controversies (75.92 - 104.11)
+        { s: 75.92, e: 78.00, html: 'ഇനി ഇതിലെ <span class="hl">പണക്കിലുക്കം</span> കേട്ടാൽ ഞെട്ടും!' },
+        { s: 78.50, e: 82.15, html: 'ഒരു സീസണിന് <span class="hl">50–200 കോടി</span> ബജറ്റ്—' },
+        { s: 82.15, e: 84.55, html: 'വീട് പണിയാൻ മാത്രം <span class="hl">20 കോടി</span> വരെ!' },
+        { s: 85.27, e: 88.80, html: 'സൽമാൻ ഖാൻ <span class="hl">200 കോടിക്ക്</span> മുകളിലും,' },
+        { s: 88.80, e: 91.20, html: 'കമൽഹാസൻ <span class="hl">50 കോടിയും</span>,' },
+        { s: 91.20, e: 94.10, html: 'ലാലേട്ടൻ <span class="hl">24 കോടിയും</span> വാങ്ങുന്നു!' },
+        { s: 94.73, e: 99.00, html: 'വിവാദങ്ങളും <span class="hl">ഫാൻസ് ആർമികളും</span>' },
+        { s: 99.00, e: 103.35, html: '<span class="hl">സാബുമോൻ മുതൽ അഖിൽ മാരാർ</span> വരെ ഷോയെ ട്രെൻഡിംഗിൽ നിർത്തുന്നു.' },
+
+        // Beat 6: Outro & CTA (104.11 - 123.02)
+        { s: 104.11, e: 108.00, html: 'മനുഷ്യന്റെ സൈക്കോളജിയും <span class="hl">24 മണിക്കൂർ ലൈവും</span>' },
+        { s: 108.00, e: 111.19, html: 'ബിഗ് ബോസിനെ ഇന്നും <span class="hl">നമ്പർ വൺ</span> ആക്കുന്നു.' },
+        { s: 111.85, e: 114.80, html: 'നിങ്ങളുടെ <span class="hl">ഓൾ-ടൈം ഫേവറേറ്റ്</span> ആരാണ്?' },
+        { s: 114.80, e: 116.55, html: '<span class="hl">താഴെ കമന്റ് ചെയ്യൂ!</span>' },
+        { s: 117.14, e: 122.76, html: '<span class="hl">Kerala In Frames</span> ഫോളോ ചെയ്യാൻ മറക്കല്ലേ!' }
+      ];
+
+      const root = document.getElementById("root");
+      const tl = gsap.timeline({ paused: true });
+
+      cues.forEach(function (c, i) {
+        const el = document.createElement("div");
+        el.id = "cap-" + i;
+        el.className = "cap-group";
+        el.innerHTML = c.html;
+        root.appendChild(el);
+
+        tl.set(el, { visibility: "visible", opacity: 0 }, c.s);
+        tl.to(el, { opacity: 1, duration: 0.12, ease: "power2.out" }, c.s);
+        tl.to(el, { opacity: 0, duration: 0.12, ease: "power2.in" }, Math.max(c.s + 0.15, c.e - 0.12));
+        tl.set(el, { opacity: 0, visibility: "hidden" }, c.e);
+      });
+
+      window.__timelines["captions-malayalam"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

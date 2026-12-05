@@ -1,0 +1,208 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'NotoMal'; src: url('assets/fonts/NotoSansMalayalam-ExtraBold.ttf') format('truetype'); font-weight: 800; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      background: #F4F1EA;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+      color: #111111;
+    }
+    #cam { position: absolute; inset: 0; width: 1080px; height: 1920px; transform-origin: 50% 48%; }
+    .paper-grid {
+      position: absolute;
+      inset: -120px;
+      background-image:
+        linear-gradient(rgba(17, 17, 17, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark {
+      position: absolute;
+      top: 410px;
+      left: -40px;
+      font-size: 185px;
+      font-weight: 900;
+      color: rgba(6, 78, 59, 0.055);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .debate-card {
+      position: absolute;
+      top: 224px;
+      left: 120px;
+      width: 840px;
+      background: #FFFFFF;
+      border: 5px solid #111111;
+      border-radius: 22px;
+      padding: 20px 24px;
+      box-shadow: 12px 12px 0 #111111;
+    }
+    .debate-title {
+      font-size: 38px;
+      font-weight: 900;
+      text-align: center;
+      color: #111111;
+      margin-bottom: 14px;
+    }
+    .debate-title span { color: #D92B2B; }
+    .trio-row {
+      display: flex;
+      gap: 16px;
+    }
+    .trio-item {
+      flex: 1;
+      background: #042F2E;
+      border: 4px solid #111111;
+      border-radius: 14px;
+      padding: 8px;
+      color: #FFFFFF;
+      text-align: center;
+    }
+    .trio-item img { width: 100%; height: 300px; object-fit: cover; border-radius: 8px; display: block; }
+    .trio-item .lbl { font-family: 'JetBrainsMono', monospace; font-size: 28px; font-weight: 800; color: #F2A51C; margin-top: 6px; }
+
+    .cta-card {
+      position: absolute;
+      top: 675px;
+      left: 120px;
+      width: 840px;
+      background: #042F2E;
+      color: #FFFFFF;
+      border: 6px solid #111111;
+      border-radius: 24px;
+      padding: 22px 26px;
+      box-shadow: 12px 12px 0 #F2A51C;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      opacity: 0;
+    }
+    .cta-dp { width: 140px; height: 140px; border-radius: 24px; border: 4px solid #F2A51C; object-fit: cover; flex-shrink: 0; }
+    .cta-text .h { font-family: 'JetBrainsMono', monospace; font-size: 28px; font-weight: 800; color: #F2A51C; }
+    .cta-text .m { font-size: 48px; font-weight: 900; margin: 4px 0; }
+    .cta-text .p { font-size: 28px; font-weight: 800; background: #F2A51C; color: #111111; display: inline-block; padding: 8px 18px; border-radius: 10px; border: 3px solid #111111; margin-top: 4px; }
+
+    .bal-rig {
+      position: absolute;
+      left: 340px;
+      top: 890px;
+      width: 400px;
+      height: 600px;
+      z-index: 8;
+      transform-origin: 50% 85%;
+    }
+    .bal-head-wrap {
+      position: absolute;
+      left: 90px;
+      top: 38px;
+      width: 220px;
+      height: 214px;
+      transform-origin: 50% 86%;
+      z-index: 4;
+    }
+    .bal-head-wrap img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0,0,0,0.22)); }
+    .bal-body-svg { position: absolute; left: 0; top: 210px; width: 400px; height: 390px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-09-cta" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm" class="watermark" data-layout-ignore="true">@KERALAINFRAME</div>
+
+      <div id="debate-card" class="debate-card">
+        <div class="debate-title">UNNI'S TRUE <span>CAREER BEST?</span></div>
+        <div class="trio-row">
+          <div id="ti-1" class="trio-item">
+            <img src="assets/images/poster_malikappuram.jpg" alt="Malikappuram" />
+            <div class="lbl">MALIKAPPURAM</div>
+          </div>
+          <div id="ti-2" class="trio-item">
+            <img src="assets/images/poster_meppadiyan_1.jpg" alt="Meppadiyan" />
+            <div class="lbl">MEPPADIYAN</div>
+          </div>
+          <div id="ti-3" class="trio-item">
+            <img src="assets/images/poster_marco.jpg" alt="Marco" />
+            <div class="lbl">MARCO</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="cta-card" class="cta-card">
+        <img class="cta-dp" src="assets/images/keralainframe_dp.png" alt="@keralainframe" />
+        <div class="cta-text">
+          <div class="h">COMMENT YOUR PICK · NO PR</div>
+          <div class="m">@keralainframe</div>
+          <div class="p">FOLLOW FOR HONEST FILM MATH</div>
+        </div>
+      </div>
+
+      <div id="bal" class="bal-rig">
+        <div id="bal-head" class="bal-head-wrap">
+          <img src="assets/images/balaraman_head.png" alt="Balaraman" />
+        </div>
+        <svg class="bal-body-svg" viewBox="0 0 480 575">
+          <g id="leg-l">
+            <path d="M 205 250 L 188 375 L 178 490" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="160" cy="496" rx="34" ry="14" fill="#111111"/>
+          </g>
+          <g id="leg-r">
+            <path d="M 275 250 L 295 375 L 305 490" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="323" cy="496" rx="34" ry="14" fill="#111111"/>
+          </g>
+          <g id="arm-l">
+            <path d="M 156 116 L 96 146 L 66 76" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="63" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="arm-r">
+            <path d="M 324 116 L 386 146 L 414 76" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="417" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="torso">
+            <rect x="216" y="4" width="48" height="44" rx="14" fill="#E8B89A" stroke="#111111" stroke-width="6"/>
+            <path d="M 155 55 Q 170 35 205 32 Q 240 48 275 32 Q 310 35 325 55 L 348 118 L 310 132 L 304 260 Q 240 272 176 260 L 170 132 L 132 118 Z"
+                  fill="#042F2E" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M 206 38 Q 240 82 274 38" stroke="#F2A51C" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const rig = window.BalaramanRig.mount(document.querySelector("#bal"), tl, 8.25, { initialPose: "question_open" });
+
+      tl.to("#wm", { x: -120, duration: 8.26, ease: "none" }, 0);
+      tl.fromTo("#cam", { scale: 1.03 }, { scale: 1.0, duration: 0.60, ease: "power3.out" }, 0);
+
+      // Trio highlights on VO ("മാളികപ്പുറം, മേപ്പടിയാൻ, അതോ മാർക്കോ?")
+      tl.to("#ti-1", { scale: 1.05, duration: 0.22 }, 1.98);
+      tl.to("#ti-1", { scale: 1.0, duration: 0.22 }, 2.70);
+      rig.act(1.94, "point_left_up", { dur: 0.34 });
+
+      tl.to("#ti-2", { scale: 1.05, duration: 0.22 }, 2.82);
+      tl.to("#ti-2", { scale: 1.0, duration: 0.22 }, 3.55);
+      rig.act(2.78, "count_one", { dur: 0.34, override: { lArmAng: -154, lBend: 18, lean: 0 } });
+
+      tl.to("#ti-3", { scale: 1.05, duration: 0.22 }, 3.68);
+      tl.to("#ti-3", { scale: 1.0, duration: 0.22 }, 4.50);
+      rig.act(3.64, "point_right_up", { dur: 0.34 });
+
+      // 4.75s local (93.29s global): Follow CTA card + calm walk step & open-palm invite
+      tl.fromTo("#cta-card", { y: 45, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.36, ease: "back.out(1.4)" }, 4.75);
+      rig.walkTo(4.75, 0, 20, 0.42, 2, "cta_invite");
+      rig.act(6.20, "neutral", { dur: 0.48, override: { rHand: "open", rArmAng: 78, rBend: -34, headTilt: 3 } });
+
+      window.__timelines["scene-09-cta"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

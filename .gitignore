@@ -1,0 +1,56 @@
+# === SECRETS & CREDENTIALS (NEVER COMMIT) ===
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+
+# === SYNCED DUPLICATE SKILL COPIES (run scripts/sync_skills.ps1 or .sh) ===
+/.claude/
+/.cursor/skills/
+
+# === HEAVY MEDIA, RENDERS, FOOTAGE & RESEARCH ARCHIVES ===
+/01_Footage/
+/02_Audio/
+/04_Exports/
+/Reference Reels/
+/research/
+/remotion-tmp/
+/test_vo.mp3
+/03_Graphics_Assets/Fonts/kalkandam/
+/03_Graphics_Assets/GIS_Cache/
+/03_Graphics_Assets/Theyyam_Verified/
+
+# === PROJECT BUILD CACHES & HEAVY ASSETS (keep all source code!) ===
+node_modules/
+.hyperframes/
+.thumbnails/
+.transcode-cache/
+.waveform-cache/
+frames_cache/
+covers_out/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+05_Project_Files/**/*.mp4
+05_Project_Files/**/*.mov
+05_Project_Files/**/*.mkv
+05_Project_Files/**/*.webm
+05_Project_Files/**/*.wav
+05_Project_Files/**/*.mp3
+05_Project_Files/**/*.m4a
+05_Project_Files/**/*.jpg
+05_Project_Files/**/*.jpeg
+05_Project_Files/**/*.png
+05_Project_Files/**/*.webp
+05_Project_Files/**/*.ttf
+05_Project_Files/**/*.otf
+05_Project_Files/**/*.woff2
+05_Project_Files/**/out/
+05_Project_Files/**/dist/
+05_Project_Files/**/build/

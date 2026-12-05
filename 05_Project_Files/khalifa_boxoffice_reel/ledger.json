@@ -1,0 +1,55 @@
+{
+  "fps": 60,
+  "seams": [
+    {
+      "id": "hook→hype",
+      "cut": 10.65,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-01", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-02", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "hype→taxes",
+      "cut": 26.87,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-02", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-03", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "taxes→share",
+      "cut": 40.31,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-03", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-04", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "share→overseas",
+      "cut": 53.98,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-04", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-05", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "overseas→reality",
+      "cut": 62.88,
+      "technique": "inverse zoom-through",
+      "blur": 14,
+      "exit": { "selector": "#wrap-05", "axis": "z", "dir": -1, "dur": 0.21 },
+      "entry": { "selector": "#wrap-06", "axis": "z", "dir": -1, "dur": 0.48, "scanRoot": "#wrap-06" }
+    },
+    {
+      "id": "reality→ott",
+      "cut": 73.13,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-06", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-07", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "ott→cta",
+      "cut": 81.62,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-07", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-08", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    }
+  ]
+}

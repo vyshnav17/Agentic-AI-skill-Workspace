@@ -1,0 +1,190 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      background: linear-gradient(160deg, #E1D5FD 0%, #F4EEFD 50%, #FDE7DF 100%);
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .ui-card {
+      position: absolute;
+      top: 165px;
+      left: 64px;
+      width: 952px;
+      height: 885px;
+      background: #FFFFFF;
+      border: 5px solid #16161d;
+      border-radius: 34px;
+      padding: 30px;
+      box-shadow: 0 18px 0 rgba(22, 22, 29, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .header { display: flex; justify-content: space-between; align-items: center; }
+    .date-pill {
+      background: #FF6B35;
+      color: #FFFFFF;
+      border: 3px solid #16161d;
+      font-size: 24px;
+      font-weight: 900;
+      padding: 10px 22px;
+      border-radius: 999px;
+    }
+    .sub-pill {
+      background: #16161d;
+      color: #4ADE80;
+      font-size: 20px;
+      font-weight: 900;
+      padding: 10px 18px;
+      border-radius: 999px;
+    }
+    .spotlight {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #0F172A;
+      border: 4px solid #16161d;
+    }
+    .spot-slide { position: absolute; inset: 0; opacity: 0; }
+    .spot-slide img.bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 412px;
+      object-fit: cover;
+      filter: blur(16px) brightness(0.5);
+      transform: scale(1.15);
+    }
+    .spot-slide img.fg {
+      position: relative;
+      width: 100%;
+      height: 412px;
+      object-fit: contain;
+      z-index: 2;
+      display: block;
+    }
+    .spot-bar {
+      position: relative;
+      z-index: 3;
+      height: 88px;
+      background: #16161d;
+      color: #FFFFFF;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .spot-title { font-size: 32px; font-weight: 900; }
+    .spot-tag {
+      background: #FF7A45;
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 900;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+    /* Always-visible strip of all 7 Christmas Eve posters */
+    .xmas-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      height: 210px;
+    }
+    .x-item {
+      border-radius: 14px;
+      border: 3px solid #CBD5E1;
+      overflow: hidden;
+      background: #16161d;
+      display: flex;
+      flex-direction: column;
+    }
+    .x-item img {
+      width: 100%;
+      height: 158px;
+      object-fit: cover;
+      display: block;
+    }
+    .x-item .x-lbl {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 900;
+      text-align: center;
+      padding: 0 2px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-dec24" data-width="1080" data-height="1920">
+    <div class="ui-card" id="dec24-card">
+      <div class="header">
+        <div class="date-pill">DEC 24 • XMAS EVE CLASH</div>
+        <div class="sub-pill">7 BIG RELEASES</div>
+      </div>
+
+      <div class="spotlight">
+        <div class="spot-slide" id="x-0"><img class="bg" src="assets/posters/17_king.jpg" alt="" /><img class="fg" src="assets/posters/17_king.jpg" alt="King" /><div class="spot-bar"><span class="spot-title">KING</span><span class="spot-tag">SRK • SIDDHARTH ANAND</span></div></div>
+        <div class="spot-slide" id="x-1"><img class="bg" src="assets/posters/18_athi_manoharam.jpg" alt="" /><img class="fg" src="assets/posters/18_athi_manoharam.jpg" alt="Athi Manoharam" /><div class="spot-bar"><span class="spot-title">ATHI MANOHARAM</span><span class="spot-tag">THARUN MOORTHY</span></div></div>
+        <div class="spot-slide" id="x-2"><img class="bg" src="assets/posters/19_raawadi.jpg" alt="" /><img class="fg" src="assets/posters/19_raawadi.jpg" alt="Raawadi" /><div class="spot-bar"><span class="spot-title">RAAWADI</span><span class="spot-tag">BASIL JOSEPH • TAMIL</span></div></div>
+        <div class="spot-slide" id="x-3"><img class="bg" src="assets/posters/20_paatt_paripadi.jpg" alt="" /><img class="fg" src="assets/posters/20_paatt_paripadi.jpg" alt="Paatt Paripadi" /><div class="spot-bar"><span class="spot-title">PAATT PARIPADI</span><span class="spot-tag">JOJU GEORGE</span></div></div>
+        <div class="spot-slide" id="x-4"><img class="bg" src="assets/posters/21_moonwalk.jpg" alt="" /><img class="fg" src="assets/posters/21_moonwalk.jpg" alt="Moonwalk" /><div class="spot-bar"><span class="spot-title">MOONWALK</span><span class="spot-tag">PRABHU DEVA • AR RAHMAN</span></div></div>
+        <div class="spot-slide" id="x-5"><img class="bg" src="assets/posters/22_irandu_vaanam.jpg" alt="" /><img class="fg" src="assets/posters/22_irandu_vaanam.jpg" alt="Irandu Vaanam" /><div class="spot-bar"><span class="spot-title">IRANDU VAANAM</span><span class="spot-tag">VISHNU VISHAL • MAMITHA</span></div></div>
+        <div class="spot-slide" id="x-6"><img class="bg" src="assets/posters/23_operation_tral.jpg" alt="" /><img class="fg" src="assets/posters/23_operation_tral.jpg" alt="Operation Tral" /><div class="spot-bar"><span class="spot-title">OPERATION TRAL</span><span class="spot-tag">JAYASURYA</span></div></div>
+      </div>
+
+      <div class="xmas-strip">
+        <div class="x-item" id="xi-0"><img src="assets/posters/17_king.jpg" alt="King" /><div class="x-lbl">KING</div></div>
+        <div class="x-item" id="xi-1"><img src="assets/posters/18_athi_manoharam.jpg" alt="Athi Manoharam" /><div class="x-lbl">ATHI</div></div>
+        <div class="x-item" id="xi-2"><img src="assets/posters/19_raawadi.jpg" alt="Raawadi" /><div class="x-lbl">RAAWADI</div></div>
+        <div class="x-item" id="xi-3"><img src="assets/posters/20_paatt_paripadi.jpg" alt="Paatt Paripadi" /><div class="x-lbl">PAATT</div></div>
+        <div class="x-item" id="xi-4"><img src="assets/posters/21_moonwalk.jpg" alt="Moonwalk" /><div class="x-lbl">MOONWALK</div></div>
+        <div class="x-item" id="xi-5"><img src="assets/posters/22_irandu_vaanam.jpg" alt="Irandu Vaanam" /><div class="x-lbl">IRANDU</div></div>
+        <div class="x-item" id="xi-6"><img src="assets/posters/23_operation_tral.jpg" alt="Operation Tral" /><div class="x-lbl">TRAL</div></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const slots = [
+        { id: '#x-0', xi: '#xi-0', s: 4.4, e: 8.8 },
+        { id: '#x-1', xi: '#xi-1', s: 8.8, e: 14.0 },
+        { id: '#x-2', xi: '#xi-2', s: 14.0, e: 17.3 },
+        { id: '#x-3', xi: '#xi-3', s: 17.3, e: 20.0 },
+        { id: '#x-4', xi: '#xi-4', s: 20.0, e: 22.9 },
+        { id: '#x-5', xi: '#xi-5', s: 22.9, e: 26.0 },
+        { id: '#x-6', xi: '#xi-6', s: 26.0, e: 31.22 }
+      ];
+
+      tl.from('#dec24-card', { scale: 0.92, y: 30, opacity: 0, duration: 0.3, ease: 'back.out(1.4)' }, 0.05);
+      tl.fromTo('#x-0', { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.25, ease: 'power3.out' }, 0.15);
+      tl.to('#xi-0', { borderColor: '#FF6B35', scale: 1.06, duration: 0.2 }, 0.15);
+
+      slots.forEach((sl, idx) => {
+        if (idx > 0) {
+          tl.fromTo(sl.id, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.22, ease: 'back.out(1.2)' }, sl.s);
+          tl.to(sl.xi, { borderColor: '#FF6B35', scale: 1.06, duration: 0.2 }, sl.s);
+        }
+        if (idx < slots.length - 1) {
+          tl.to(sl.id, { opacity: 0, duration: 0.16 }, sl.e - 0.16);
+          tl.to(sl.xi, { borderColor: '#CBD5E1', scale: 1, duration: 0.16 }, sl.e - 0.16);
+        }
+      });
+
+      tl.to('#dec24-card', { scale: 0.96, opacity: 0, y: -24, duration: 0.25, ease: 'power2.in' }, 30.95);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene-dec24'] = tl;
+    })();
+  </script>
+</template>

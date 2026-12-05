@@ -1,0 +1,196 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      background: #F4F1EA;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+      color: #111111;
+    }
+    #cam { position: absolute; inset: 0; width: 1080px; height: 1920px; transform-origin: 50% 48%; }
+    .paper-grid {
+      position: absolute;
+      inset: -120px;
+      background-image:
+        linear-gradient(rgba(17, 17, 17, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark {
+      position: absolute;
+      top: 410px;
+      left: -40px;
+      font-size: 205px;
+      font-weight: 900;
+      color: rgba(217, 43, 43, 0.055);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .top-pill {
+      position: absolute;
+      top: 224px;
+      left: 120px;
+      background: #D92B2B;
+      color: #FFFFFF;
+      font-family: 'JetBrainsMono', monospace;
+      font-weight: 800;
+      font-size: 28px;
+      padding: 10px 22px;
+      border: 4px solid #111111;
+      border-radius: 12px;
+      box-shadow: 6px 6px 0 #111111;
+    }
+    .gsb-card {
+      position: absolute;
+      top: 304px;
+      left: 120px;
+      width: 380px;
+      background: #1E0B0E;
+      border: 5px solid #111111;
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 12px 12px 0 #111111;
+    }
+    .gsb-card img { width: 100%; height: 485px; object-fit: cover; border-radius: 10px; display: block; }
+    .flop-col {
+      position: absolute;
+      top: 304px;
+      left: 524px;
+      width: 436px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .fbox {
+      background: #FFFFFF;
+      border: 5px solid #111111;
+      border-radius: 18px;
+      padding: 16px 20px;
+      box-shadow: 8px 8px 0 #111111;
+      opacity: 0;
+    }
+    .fbox.red { background: #D92B2B; color: #FFFFFF; }
+    .fbox .k { font-family: 'JetBrainsMono', monospace; font-size: 28px; font-weight: 800; color: #D92B2B; }
+    .fbox.red .k { color: #FEF08A; }
+    .fbox .v { font-size: 34px; font-weight: 900; margin-top: 2px; }
+    .fbox .n { font-family: 'JetBrainsMono', monospace; font-size: 28px; font-weight: 700; margin-top: 2px; }
+
+    .bal-rig {
+      position: absolute;
+      left: 340px;
+      top: 858px;
+      width: 420px;
+      height: 650px;
+      z-index: 8;
+      transform-origin: 50% 85%;
+    }
+    .bal-head-wrap {
+      position: absolute;
+      left: 95px;
+      top: 40px;
+      width: 230px;
+      height: 224px;
+      transform-origin: 50% 86%;
+      z-index: 4;
+    }
+    .bal-head-wrap img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0,0,0,0.22)); }
+    .bal-body-svg { position: absolute; left: 0; top: 220px; width: 420px; height: 450px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-06-reality-check" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm" class="watermark" data-layout-ignore="true">REALITY</div>
+
+      <div class="top-pill">2025 REALITY CHECK · BOTH SIDES</div>
+
+      <div id="gsb-card" class="gsb-card">
+        <img src="assets/images/poster_getsetbaby.jpg" alt="Get Set Baby" />
+      </div>
+
+      <div class="flop-col">
+        <div id="fb-1" class="fbox">
+          <div class="k">FEB 2025</div>
+          <div class="v">GET-SET BABY</div>
+          <div class="n">~₹4–4.34 CR WW · FLOP</div>
+        </div>
+        <div id="fb-2" class="fbox">
+          <div class="k">DEC 2025</div>
+          <div class="v">MINDIYUM PARANJUM</div>
+          <div class="n">~₹14–15L WK1 · FLOP</div>
+        </div>
+        <div id="fb-3" class="fbox red">
+          <div class="k">POST-MARCO LESSON</div>
+          <div class="v">UNDER ₹4 CR</div>
+          <div class="n">NOBODY IS INVINCIBLE</div>
+        </div>
+      </div>
+
+      <div id="bal" class="bal-rig">
+        <div id="bal-head" class="bal-head-wrap">
+          <img src="assets/images/balaraman_head.png" alt="Balaraman" />
+        </div>
+        <svg class="bal-body-svg" viewBox="0 0 480 575">
+          <g id="leg-l">
+            <path d="M 205 250 L 188 375 L 178 490" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="160" cy="496" rx="34" ry="14" fill="#111111"/>
+          </g>
+          <g id="leg-r">
+            <path d="M 275 250 L 295 375 L 305 490" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="323" cy="496" rx="34" ry="14" fill="#111111"/>
+          </g>
+          <g id="arm-l">
+            <path d="M 156 116 L 96 146 L 66 76" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="63" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="arm-r">
+            <path d="M 324 116 L 386 146 L 414 76" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="417" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="torso">
+            <rect x="216" y="4" width="48" height="44" rx="14" fill="#E8B89A" stroke="#111111" stroke-width="6"/>
+            <path d="M 155 55 Q 170 35 205 32 Q 240 48 275 32 Q 310 35 325 55 L 348 118 L 310 132 L 304 260 Q 240 272 176 260 L 170 132 L 132 118 Z"
+                  fill="#042F2E" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M 206 38 Q 240 82 274 38" stroke="#F2A51C" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const rig = window.BalaramanRig.mount(document.querySelector("#bal"), tl, 8.30, { initialPose: "neutral" });
+
+      tl.to("#wm", { x: -120, duration: 8.30, ease: "none" }, 0);
+      tl.fromTo("#cam", { scale: 1.03 }, { scale: 1.0, duration: 0.65, ease: "power3.out" }, 0);
+
+      // 0.15s: Dry chuckle + Rick's Clips wide shrug
+      rig.act(0.15, "shrug_wide", { dur: 0.40 });
+      rig.act(1.55, "dismiss_wave", { dur: 0.42 });
+      tl.to("#gsb-card", { scale: 1.03, rotation: -1.5, duration: 0.60, ease: "power2.out" }, 1.60);
+
+      // 3.95s local (60.75s global): Get-Set Baby + Mindiyum Paranjum
+      tl.fromTo("#fb-1", { x: 45, opacity: 0 }, { x: 0, opacity: 1, duration: 0.30, ease: "back.out(1.4)" }, 3.95);
+      tl.fromTo("#fb-2", { x: 45, opacity: 0 }, { x: 0, opacity: 1, duration: 0.30, ease: "back.out(1.4)" }, 5.15);
+      tl.to("#cam", { scale: 1.04, x: -10, duration: 0.45, ease: "power3.out" }, 5.20);
+      rig.act(3.92, "point_right_up", { dur: 0.36 });
+      rig.act(5.12, "slump_setback", { dur: 0.42 });
+
+      // 6.45s local (63.25s global): Under 4 Cr Truth -> upright verdict for clean inverse zoom-through
+      tl.fromTo("#fb-3", { x: 45, opacity: 0 }, { x: 0, opacity: 1, duration: 0.30, ease: "back.out(1.5)" }, 6.35);
+      rig.act(6.40, "chop_verdict", { dur: 0.36, override: { rHand: "open", rArmAng: 44, rBend: -44 } });
+      rig.act(7.45, "neutral", { dur: 0.38 });
+
+      window.__timelines["scene-06-reality-check"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

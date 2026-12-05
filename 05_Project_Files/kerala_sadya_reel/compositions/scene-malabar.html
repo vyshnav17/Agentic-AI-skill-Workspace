@@ -1,0 +1,257 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'JetBrains Mono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 700; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      overflow: hidden;
+      background: #0B0E14;
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    #map-stage {
+      position: absolute;
+      width: 1792px;
+      height: 2048px;
+      left: -356px;
+      top: -64px;
+      transform-origin: 896px 1024px;
+      will-change: transform;
+    }
+    #map-stage img {
+      width: 1792px;
+      height: 2048px;
+      display: block;
+    }
+    #map-svg {
+      position: absolute;
+      inset: 0;
+      width: 1792px;
+      height: 2048px;
+      overflow: visible;
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(11,14,20,0.05) 26%, rgba(11,14,20,0.82) 94%);
+      pointer-events: none;
+    }
+
+    .header-banner {
+      position: absolute;
+      top: 128px;
+      left: 60px;
+      right: 60px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 48px;
+      line-height: 1.14;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow: 0 4px 22px rgba(0,0,0,0.95);
+    }
+    .header-banner .hl { color: #FFB800; }
+
+    .hud-pill {
+      position: absolute;
+      top: 266px;
+      left: 90px;
+      width: 900px;
+      background: rgba(15, 20, 25, 0.88);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.65);
+    }
+    .hud-col { display: flex; flex-direction: column; gap: 2px; }
+    .hud-tag { color: #B0B7C3; font-size: 16px; letter-spacing: 0.08em; }
+    .hud-val { color: #FFB800; font-size: 26px; font-weight: 700; }
+    .hud-white { color: #FFFFFF; font-size: 26px; font-weight: 700; }
+
+    /* Generously spaced dish callout cards */
+    .dish-card {
+      position: absolute;
+      width: 470px;
+      background: rgba(15, 20, 25, 0.90);
+      border: 2px solid #FFB800;
+      border-radius: 14px;
+      padding: 18px 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 38px rgba(0,0,0,0.75);
+      opacity: 0;
+    }
+    .dish-card.c1 { right: 56px; top: 470px; }
+    .dish-card.c2 { left: 56px; top: 770px; border-color: #00E5FF; }
+    .dish-card.c3 { right: 56px; top: 1080px; border-color: #FF3B30; }
+
+    .dc-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      color: #B0B7C3;
+      margin-bottom: 4px;
+    }
+    .dc-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 26px;
+      letter-spacing: 0.05em;
+      color: #FFB800;
+      text-transform: uppercase;
+    }
+    .c2 .dc-title { color: #00E5FF; }
+    .c3 .dc-title { color: #FF3B30; }
+    .dc-ml {
+      font-family: 'Manjari', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-top: 6px;
+      line-height: 1.3;
+    }
+
+    .poi-card {
+      position: absolute;
+      left: 56px;
+      top: 1030px;
+      width: 370px;
+      background: #FFFFFF;
+      border: 4px solid #FFFFFF;
+      border-radius: 8px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.78);
+      overflow: hidden;
+      opacity: 0;
+      transform: rotate(-2.4deg);
+    }
+    .poi-card img { width: 100%; height: 240px; object-fit: cover; display: block; }
+    .poi-cap {
+      padding: 8px 12px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 17px;
+      letter-spacing: 0.06em;
+      color: #0B0E14;
+      text-transform: uppercase;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-malabar" data-width="1080" data-height="1920">
+    <div id="map-stage">
+      <img src="assets/maps/sat_malabar.jpg" alt="Malabar Satellite Map" />
+      <svg id="map-svg" viewBox="0 0 1792 2048">
+        <!-- Route Kasaragod -> Kannur -> Thalassery -> Kozhikode -->
+        <path id="route-malabar" d="M 589.76,553.0 L 867.05,1018.68 L 955.6,1111.97 L 1165.6,1476.32"
+              fill="none" stroke="#FFB800" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+
+        <!-- City Pins -->
+        <g id="m-ksd">
+          <circle cx="589.76" cy="553.0" r="14" fill="#FFB800" stroke="#0B0E14" stroke-width="4" />
+          <rect x="330" y="530" width="235" height="44" rx="8" fill="rgba(11,14,20,0.9)" stroke="#FFB800" stroke-width="2" />
+          <text x="447" y="559" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat" font-weight="800" font-size="22">KASARAGOD</text>
+        </g>
+        <g id="m-knr" opacity="0">
+          <circle cx="867.05" cy="1018.68" r="12" fill="#FFFFFF" stroke="#0B0E14" stroke-width="3" />
+          <rect x="900" y="996" width="180" height="40" rx="8" fill="rgba(11,14,20,0.9)" stroke="#FFFFFF" stroke-width="1.5" />
+          <text x="990" y="1023" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat" font-weight="800" font-size="20">KANNUR</text>
+        </g>
+        <g id="m-tly" opacity="0">
+          <circle cx="955.6" cy="1111.97" r="12" fill="#FF3B30" stroke="#0B0E14" stroke-width="3" />
+          <rect x="650" y="1090" width="275" height="42" rx="8" fill="rgba(11,14,20,0.9)" stroke="#FF3B30" stroke-width="2" />
+          <text x="787" y="1118" text-anchor="middle" fill="#FF3B30" font-family="Montserrat" font-weight="800" font-size="20">THALASSERY</text>
+        </g>
+        <g id="m-kzk" opacity="0">
+          <circle cx="1165.6" cy="1476.32" r="14" fill="#FFB800" stroke="#0B0E14" stroke-width="4" />
+          <rect x="1195" y="1454" width="230" height="44" rx="8" fill="rgba(11,14,20,0.9)" stroke="#FFB800" stroke-width="2" />
+          <text x="1310" y="1483" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat" font-weight="800" font-size="22">KOZHIKODE</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="vignette"></div>
+
+    <div class="header-banner">
+      01 • <span class="hl">MALABAR BELT</span>
+    </div>
+
+    <div class="hud-pill">
+      <div class="hud-col">
+        <span class="hud-tag">REGION</span>
+        <span class="hud-val">KASARAGOD → KOZHIKODE</span>
+      </div>
+      <div class="hud-col">
+        <span class="hud-tag">ZONE</span>
+        <span class="hud-white">NORTH KERALA</span>
+      </div>
+    </div>
+
+    <div id="card-1" class="dish-card c1">
+      <div class="dc-tag">RICH BASE</div>
+      <div class="dc-title">COCONUT MILK &amp; OIL</div>
+      <div class="dc-ml">തേങ്ങാപ്പാൽ &amp; വെളിച്ചെണ്ണ</div>
+    </div>
+
+    <div id="card-2" class="dish-card c2">
+      <div class="dc-tag">SIGNATURE SIDES</div>
+      <div class="dc-title">INJI • KOOTTUCURRY</div>
+      <div class="dc-ml">ഇഞ്ചിക്കറി • കടല കൂട്ടുകറി • പച്ചടി</div>
+    </div>
+
+    <div id="card-3" class="dish-card c3">
+      <div class="dc-tag">WEDDING EXCEPTION</div>
+      <div class="dc-title">NON-VEG SIDES</div>
+      <div class="dc-ml">കണ്ണൂർ • തലശ്ശേരി കല്യാണ സദ്യ</div>
+    </div>
+
+    <div id="poi-malabar" class="poi-card">
+      <img src="assets/photos/sadya_leaf.jpg" alt="Malabar Sadya on Banana Leaf" />
+      <div class="poi-cap">SADYA SPREAD</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const r = document.getElementById("route-malabar");
+      const rLen = r.getTotalLength();
+      gsap.set(r, { strokeDasharray: rLen, strokeDashoffset: rLen });
+
+      const tl = gsap.timeline({ paused: true });
+
+      // Continuous southward camera flight down Malabar coast
+      tl.fromTo("#map-stage",
+        { scale: 1.02, x: 40, y: 120 },
+        { scale: 1.16, x: -70, y: -150, duration: 16.55, ease: "none" },
+        0
+      );
+
+      tl.to(r, { strokeDashoffset: 0, duration: 11.5, ease: "power1.inOut" }, 0.4);
+      tl.to("#m-knr", { opacity: 1, duration: 0.3 }, 3.2);
+      tl.to("#m-tly", { opacity: 1, duration: 0.3 }, 11.0);
+      tl.to("#m-kzk", { opacity: 1, duration: 0.3 }, 6.5);
+
+      // 33.00s global -> 4.20s local
+      tl.fromTo("#card-1", { opacity: 0, scale: 0.88, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.4)" }, 4.20);
+      tl.fromTo("#poi-malabar", { opacity: 0, scale: 0.85, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.5)" }, 5.0);
+      // 36.90s global -> 8.10s local
+      tl.fromTo("#card-2", { opacity: 0, scale: 0.88, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.4)" }, 8.10);
+      // 40.50s global -> 11.70s local
+      tl.fromTo("#card-3", { opacity: 0, scale: 0.88, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.4)" }, 11.70);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-malabar"] = tl;
+    })();
+  </script>
+</template>

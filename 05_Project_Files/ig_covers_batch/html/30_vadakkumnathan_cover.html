@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ml">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face { font-family: 'Montserrat'; src: url('../../khalifa_boxoffice_reel/assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+      @font-face { font-family: 'Manjari'; src: url('../../khalifa_boxoffice_reel/assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+      @font-face { font-family: 'NotoMal'; src: url('../../khalifa_boxoffice_reel/assets/fonts/NotoSansMalayalam-ExtraBold.ttf') format('truetype'); font-weight: 800; }
+      @font-face { font-family: 'JetBrainsMono'; src: url('../../khalifa_boxoffice_reel/assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0B0E14;
+        font-family: 'Montserrat', 'NotoMal', sans-serif;
+        color: #FFFFFF;
+      }
+      .canvas {
+        width: 1080px;
+        height: 1920px;
+        position: relative;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 48%, rgba(2, 44, 34, 0.78) 0%, #0B0E14 70%);
+      }
+      .bg-photo {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+        opacity: 0.13;
+        filter: saturate(0.35) contrast(1.25);
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 184, 0, 0.055) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 184, 0, 0.055) 1px, transparent 1px);
+        background-size: 62px 62px;
+      }
+      .vignette {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(11,14,20,0.88) 0%, rgba(11,14,20,0.16) 46%, rgba(11,14,20,0.94) 100%);
+      }
+
+      /* Top telemetry (outside 3:4 grid crop for Reels fullscreen) */
+      .top-bar {
+        position: absolute;
+        top: 118px;
+        left: 72px;
+        width: 936px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: 'JetBrainsMono', monospace;
+        font-size: 23px;
+        font-weight: 700;
+        color: #B0B7C3;
+        letter-spacing: 0.07em;
+      }
+      .rec-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 59, 48, 0.16);
+        border: 1.5px solid #FF3B30;
+        border-radius: 999px;
+        padding: 8px 18px;
+        color: #FFFFFF;
+      }
+      .rec-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: #FF3B30;
+        box-shadow: 0 0 12px #FF3B30;
+      }
+
+      /* 3:4 Grid-Safe Hero Headline Block (Y: 268 - 640) */
+      .title-block {
+        position: absolute;
+        top: 268px;
+        left: 44px;
+        width: 992px;
+        text-align: center;
+        z-index: 5;
+      }
+      .kicker {
+        display: inline-block;
+        background: #FFB800;
+        color: #0B0E14;
+        font-family: 'JetBrainsMono', monospace;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: 0.10em;
+        padding: 7px 22px;
+        border-radius: 8px;
+        margin-bottom: 14px;
+      }
+      .main-title {
+        font-size: 98px;
+        font-weight: 900;
+        line-height: 0.98;
+        letter-spacing: -0.01em;
+        color: #FFFFFF;
+        text-shadow: 0 10px 36px rgba(0, 0, 0, 0.9);
+      }
+      .box-wrap {
+        margin-top: 12px;
+        display: flex;
+        justify-content: center;
+      }
+      .punch-box {
+        display: inline-block;
+        background: #F2A51C;
+        color: #111111;
+        border-radius: 22px;
+        padding: 10px 36px 12px;
+        font-size: 92px;
+        font-weight: 900;
+        line-height: 1.02;
+        white-space: nowrap;
+        box-shadow: 0 0 55px rgba(242, 165, 28, 0.52), 0 18px 44px rgba(0,0,0,0.55);
+      }
+      .sub-ml {
+        margin-top: 16px;
+        font-family: 'Manjari', 'NotoMal', sans-serif;
+        font-size: 38px;
+        font-weight: 700;
+        color: #FFB800;
+        text-shadow: 0 4px 18px rgba(0, 0, 0, 0.95);
+      }
+
+      /* 3-Card Stage (Y: 660 - 1190, safely inside 3:4 grid crop) */
+      .cards-stage {
+        position: absolute;
+        top: 660px;
+        left: 40px;
+        width: 1000px;
+        height: 525px;
+        z-index: 4;
+      }
+      .card {
+        position: absolute;
+        background: #0B0E14;
+        border: 3px solid #FFFFFF;
+        border-radius: 16px;
+        box-shadow: 0 24px 54px rgba(0, 0, 0, 0.88);
+        overflow: hidden;
+      }
+      .card img {
+        width: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+      }
+      .card-cap {
+        padding: 10px 11px;
+        background: #161922;
+        font-family: 'JetBrainsMono', monospace;
+        font-size: 16.5px;
+        font-weight: 800;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+      .card-left {
+        top: 66px;
+        left: 10px;
+        width: 282px;
+        transform: rotate(-3.5deg);
+        z-index: 1;
+      }
+      .card-left img { height: 312px; }
+
+      .card-right {
+        top: 66px;
+        right: 10px;
+        width: 282px;
+        transform: rotate(3.5deg);
+        z-index: 1;
+      }
+      .card-right img { height: 312px; }
+
+      .card-center {
+        top: 8px;
+        left: 312px;
+        width: 376px;
+        border: 4px solid #F2A51C;
+        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.95), 0 0 44px rgba(242, 165, 28, 0.30);
+        z-index: 3;
+      }
+      .card-center img { height: 416px; }
+
+      /* Stat Chips Row */
+      .stats-row {
+        position: absolute;
+        top: 1222px;
+        left: 50px;
+        width: 980px;
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+        z-index: 5;
+      }
+      .stat-chip {
+        background: rgba(15, 20, 25, 0.92);
+        border: 1.8px solid rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+        padding: 13px 22px;
+        font-family: 'JetBrainsMono', monospace;
+        font-size: 24px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      /* Brand Footer inside 3:4 crop (Y: 1345..1510) */
+      .brand-footer {
+        position: absolute;
+        top: 1345px;
+        left: 90px;
+        width: 900px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        background: rgba(2, 44, 34, 0.78);
+        border: 2px solid rgba(250, 204, 72, 0.72);
+        border-radius: 20px;
+        padding: 16px 32px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72);
+        z-index: 5;
+      }
+      .brand-dp {
+        width: 92px;
+        height: 92px;
+        border-radius: 20px;
+        border: 2px solid #FACC48;
+        object-fit: cover;
+      }
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .brand-title {
+        font-size: 33px;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        color: #FFFFFF;
+      }
+      .brand-sub {
+        font-family: 'JetBrainsMono', monospace;
+        font-size: 23px;
+        font-weight: 700;
+        color: #FACC48;
+      }
+
+      .bottom-tag {
+        position: absolute;
+        top: 1730px;
+        left: 90px;
+        width: 900px;
+        text-align: center;
+        font-family: 'JetBrainsMono', monospace;
+        font-size: 23px;
+        letter-spacing: 0.14em;
+        color: rgba(255, 255, 255, 0.45);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <img class="bg-photo" src="../assets/cards_b3/30_left_day.jpg" alt="" />
+      <div class="grid"></div>
+      <div class="vignette"></div>
+
+      <div class="top-bar">
+        <div class="rec-pill"><div class="rec-dot"></div><span>THEKKINKADU MAIDAN</span></div>
+        <span>THRISSUR HEART</span>
+      </div>
+
+      <div class="title-block">
+        <div class="kicker">PARASURAMA LEGEND • POORAM</div>
+        <div class="main-title">VADAKKUM-</div>
+        <div class="box-wrap"><div class="punch-box">NATHAN</div></div>
+        <div class="sub-ml">തൃശ്ശൂരിന്റെ ചരിത്രവും പൂരത്തിന്റെ ആത്മാവും!</div>
+      </div>
+
+      <div class="cards-stage">
+        <div class="card card-left">
+          <img src="../assets/cards_b3/30_left_day.jpg" alt="" />
+          <div class="card-cap"><span>THEKKINKADU</span><span style="color:#FFB800;">MAIDAN</span></div>
+        </div>
+
+        <div class="card card-right">
+          <img src="../assets/cards_b3/30_right_pillars.jpg" alt="" />
+          <div class="card-cap"><span>CARVED STONE</span><span style="color:#00E5FF;">CRAFT</span></div>
+        </div>
+
+        <div class="card card-center">
+          <img src="../assets/cards_b3/30_center_night.jpg" alt="" />
+          <div class="card-cap" style="padding:13px 16px; font-size:22px;">
+            <span style="color:#FFB800;">GOPURAM</span>
+            <span style="color:#30D158;">THRISSUR</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-chip" style="border-color:#30D158; color:#30D158;">HEART OF THRISSUR POORAM</div>
+        <div class="stat-chip" style="border-color:#00E5FF; color:#00E5FF;">KERALA TIMBER ARCHITECTURE</div>
+      </div>
+
+      <div class="brand-footer">
+        <img class="brand-dp" src="../../../03_Graphics_Assets/Logos/insta_dp.png" alt="Kerala In Frames" />
+        <div class="brand-text">
+          <div class="brand-title">KERALA IN FRAMES</div>
+          <div class="brand-sub">@keralainframe • HERITAGE</div>
+        </div>
+      </div>
+
+      <div class="bottom-tag">SWIPE UP TO WATCH FULL STORY</div>
+    </div>
+  </body>
+</html>

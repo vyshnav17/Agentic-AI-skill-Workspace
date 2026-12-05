@@ -1,0 +1,197 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'AnekMal'; src: url('assets/fonts/AnekMalayalam.ttf') format('truetype'); font-weight: 100 800; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root { perspective: 1100px; width: 1080px; height: 1920px; background: #041E16; position: relative; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #FFFFFF; }
+    #cam { transform-style: preserve-3d; position: absolute; inset: 0; width: 1080px; height: 1920px; transform-origin: 50% 48%; }
+    .grind-card {
+      position: absolute; top: 185px; left: 72px; width: 936px;
+      background: #F2A51C; color: #111111; border: 5px solid #111111; border-radius: 22px;
+      padding: 24px 32px; box-shadow: 12px 12px 0 #000000;
+    }
+    .grind-card .tag { font-family: 'JetBrainsMono', monospace; font-size: 28px; font-weight: 800; }
+    .grind-card .title { font-family: 'AnekMal', sans-serif; font-size: 42px; font-weight: 800; line-height: 1.15; margin-top: 6px; }
+
+    .cta-box {
+      position: absolute; top: 445px; left: 72px; width: 936px;
+      background: #FFFFFF; color: #111111; border: 5px solid #111111; border-radius: 24px;
+      padding: 28px 32px; box-shadow: 14px 14px 0 #000000; text-align: center; opacity: 0;
+    }
+    .cta-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 88px; height: 88px; background: #064E3B; color: #F2A51C;
+      border: 4px solid #111111; border-radius: 20px; margin-bottom: 14px;
+    }
+    .cta-title { font-size: 42px; font-weight: 900; color: #111111; line-height: 1.15; }
+    .cta-handle { font-family: 'JetBrainsMono', monospace; font-size: 30px; font-weight: 800; color: #064E3B; margin-top: 10px; }
+
+    /* Lower Stage: Y 740 -> 1300 (zero overlap with CTA box or captions!) */
+    .raja-rig { position: absolute; left: 300px; top: 740px; width: 480px; height: 820px; z-index: 8; transform-origin: 50% 85%; transform: scale(0.68); }
+    .raja-head-wrap { position: absolute; left: 115px; top: 0px; width: 250px; height: 308px; transform-origin: 50% 86%; z-index: 4; }
+    .raja-head-wrap img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0,0,0,0.4)); }
+    .raja-body-svg { position: absolute; left: 0; top: 245px; width: 480px; height: 575px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-07-cta" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="grind-card">
+        <div class="tag">⏳ THE REAL PRICE</div>
+        <div class="title">12 മണിക്കൂർ തട്ടിന്റെ പുകയും കൊണ്ട് കട്ടയ്ക്ക് നിൽക്കണം!</div>
+      </div>
+
+      <div id="cta-box" class="cta-box">
+        <div id="save-icon" class="cta-icon">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3a2 2 0 0 0-2 2v16l9-4 9 4V5a2 2 0 0 0-2-2H5z"/></svg>
+        </div>
+        <div class="cta-title">SAVE FOR MORE LIKE THESE VIDEOS</div>
+        <div class="cta-handle">@keralainframe</div>
+      </div>
+
+      <div id="raja" class="raja-rig">
+        <div id="raja-head" class="raja-head-wrap"><img src="assets/images/raja_head.png" alt="Bellari Raja" /></div>
+        <svg class="raja-body-svg" viewBox="0 0 480 575">
+          <defs>
+            <radialGradient id="handGrad" cx="35%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#FAD7B8"/>
+              <stop offset="65%" stop-color="#E0A076"/>
+              <stop offset="100%" stop-color="#A8653E"/>
+            </radialGradient>
+            <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#10B981"/>
+              <stop offset="52%" stop-color="#064E3B"/>
+              <stop offset="100%" stop-color="#022C22"/>
+            </linearGradient>
+          </defs>
+          <g id="burst-fx" opacity="0" style="transform-origin: 240px 260px;">
+            <line x1="240" y1="60" x2="240" y2="10" stroke="#F2A51C" stroke-width="10" stroke-linecap="round"/>
+            <line x1="90" y1="120" x2="40" y2="85" stroke="#F2A51C" stroke-width="10" stroke-linecap="round"/>
+            <line x1="390" y1="120" x2="440" y2="85" stroke="#F2A51C" stroke-width="10" stroke-linecap="round"/>
+            <line x1="70" y1="280" x2="15" y2="280" stroke="#D92B2B" stroke-width="10" stroke-linecap="round"/>
+            <line x1="410" y1="280" x2="465" y2="280" stroke="#D92B2B" stroke-width="10" stroke-linecap="round"/>
+          </g>
+          <ellipse id="raja-shadow" cx="240" cy="506" rx="120" ry="20" fill="rgba(26,16,37,0.28)"/>
+          <g id="leg-l">
+            <path d="M 205 250 Q 178 365 175 490" stroke="#1A1025" stroke-width="20" stroke-linecap="round" fill="none"/>
+            <path d="M 205 250 Q 178 365 175 490" stroke="#334155" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <ellipse cx="156" cy="496" rx="38" ry="16" fill="#1A1025"/>
+            <ellipse cx="154" cy="492" rx="22" ry="7" fill="#475569"/>
+          </g>
+          <g id="leg-r">
+            <path d="M 275 250 Q 304 365 308 490" stroke="#1A1025" stroke-width="20" stroke-linecap="round" fill="none"/>
+            <path d="M 275 250 Q 304 365 308 490" stroke="#334155" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <ellipse cx="328" cy="496" rx="38" ry="16" fill="#1A1025"/>
+            <ellipse cx="326" cy="492" rx="22" ry="7" fill="#475569"/>
+          </g>
+          <g id="arm-l">
+            <path d="M 156 116 L 130 185" stroke="#1A1025" stroke-width="18" stroke-linecap="round" fill="none"/>
+            <path d="M 156 116 L 130 185" stroke="#475569" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <g id="forearm-l">
+              <path d="M 130 185 L 116 254" stroke="#1A1025" stroke-width="17" stroke-linecap="round" fill="none"/>
+              <path d="M 130 185 L 116 254" stroke="#475569" stroke-width="6" stroke-linecap="round" fill="none"/>
+              <g id="hand-l-rest">
+                <circle cx="114" cy="264" r="24" fill="url(#handGrad)" stroke="#1A1025" stroke-width="6"/>
+              </g>
+              <g id="hand-l-point" opacity="0" style="transform-origin: 114px 260px;">
+                <!-- Pointing 1-Finger Hand (pointing outward along forearm) -->
+                <path d="M 128 248 L 128 282 Q 114 294 98 286 L 94 316 Q 82 324 76 312 L 82 276 Q 74 260 90 246 Q 108 238 128 248 Z"
+                      fill="url(#handGrad)" stroke="#1A1025" stroke-width="5" stroke-linejoin="round"/>
+                <!-- Extended Index Finger pointing outward/down-left -->
+                <path d="M 88 264 L 46 292 Q 38 298 44 306 Q 52 312 62 304 L 96 280"
+                      fill="url(#handGrad)" stroke="#1A1025" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </g>
+          </g>
+          <g id="arm-r">
+            <path d="M 324 116 L 350 185" stroke="#1A1025" stroke-width="18" stroke-linecap="round" fill="none"/>
+            <path d="M 324 116 L 350 185" stroke="#475569" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <g id="forearm-r">
+              <path d="M 350 185 L 364 254" stroke="#1A1025" stroke-width="17" stroke-linecap="round" fill="none"/>
+              <path d="M 350 185 L 364 254" stroke="#475569" stroke-width="6" stroke-linecap="round" fill="none"/>
+              <g id="hand-r-rest">
+                <circle cx="366" cy="264" r="24" fill="url(#handGrad)" stroke="#1A1025" stroke-width="6"/>
+              </g>
+              <g id="hand-r-point" opacity="0" style="transform-origin: 366px 260px;">
+                <path d="M 352 248 L 352 282 Q 366 294 382 286 L 386 316 Q 398 324 404 312 L 398 276 Q 406 260 390 246 Q 372 238 352 248 Z"
+                      fill="url(#handGrad)" stroke="#1A1025" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M 392 264 L 434 292 Q 442 298 436 306 Q 428 312 418 304 L 384 280"
+                      fill="url(#handGrad)" stroke="#1A1025" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </g>
+          </g>
+          <g id="torso">
+            <path d="M 155 55 Q 170 35 205 32 Q 240 48 275 32 Q 310 35 325 55 L 348 118 L 310 132 L 304 260 Q 240 274 176 260 L 170 132 L 132 118 Z"
+                  fill="url(#shirtGrad)" stroke="#1A1025" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M 162 58 L 142 114 L 166 122" stroke="#6EE7B7" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.65"/>
+            <path d="M 206 38 Q 240 94 274 38" stroke="#F2A51C" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <circle cx="240" cy="88" r="11" fill="#FDE047" stroke="#1A1025" stroke-width="4"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const AL = "152 124", AR = "328 124", LL = "205 252", LR = "275 252";
+      const EL = "130 185", ER = "350 185";
+      function pointLeft(t, shoulderRot, elbowRot) {
+        tl.set("#hand-l-rest", { opacity: 0 }, t);
+        tl.set("#hand-l-point", { opacity: 1 }, t);
+        tl.to("#arm-l", { rotation: shoulderRot, svgOrigin: AL, duration: 0.22, ease: "back.out(1.7)" }, t);
+        tl.to("#forearm-l", { rotation: elbowRot, svgOrigin: EL, duration: 0.22, ease: "back.out(1.7)" }, t);
+        // Animated finger jab
+        tl.to("#hand-l-point", { x: -8, y: 4, duration: 0.12, ease: "power2.out" }, t + 0.22);
+        tl.to("#hand-l-point", { x: 0, y: 0, duration: 0.14, ease: "power2.inOut" }, t + 0.34);
+      }
+      function relaxLeft(t) {
+        tl.set("#hand-l-point", { opacity: 0 }, t);
+        tl.set("#hand-l-rest", { opacity: 1 }, t);
+        tl.to("#arm-l", { rotation: 0, svgOrigin: AL, duration: 0.22, ease: "power2.out" }, t);
+        tl.to("#forearm-l", { rotation: 0, svgOrigin: EL, duration: 0.22, ease: "power2.out" }, t);
+      }
+
+      function starJump(t, peakY) {
+        tl.to("#raja", { scaleY: 0.62, scaleX: 0.74, y: 12, duration: 0.07, ease: "power2.in" }, t);
+        tl.to("#raja-shadow", { scaleX: 1.15, opacity: 0.55, transformOrigin: "50% 50%", duration: 0.07 }, t);
+        tl.fromTo("#burst-fx", { opacity: 1, scale: 0.4 }, { opacity: 0, scale: 1.45, duration: 0.35, ease: "power3.out" }, t + 0.07);
+        tl.to("#raja", { y: peakY, scaleY: 0.74, scaleX: 0.64, duration: 0.17, ease: "power2.out" }, t + 0.07);
+        tl.to("#raja-shadow", { scaleX: 0.45, opacity: 0.15, duration: 0.17 }, t + 0.07);
+        tl.to("#leg-l", { rotation: 40, svgOrigin: LL, duration: 0.17, ease: "power2.out" }, t + 0.07);
+        tl.to("#leg-r", { rotation: -40, svgOrigin: LR, duration: 0.17, ease: "power2.out" }, t + 0.07);
+        tl.to("#arm-l", { rotation: 122, svgOrigin: AL, duration: 0.17, ease: "power2.out" }, t + 0.07);
+        tl.to("#arm-r", { rotation: -122, svgOrigin: AR, duration: 0.17, ease: "power2.out" }, t + 0.07);
+        tl.to("#raja", { y: 8, scaleY: 0.62, scaleX: 0.74, duration: 0.16, ease: "power2.in" }, t + 0.24);
+        tl.to("#raja-shadow", { scaleX: 1.18, opacity: 0.55, duration: 0.16 }, t + 0.24);
+        tl.to(["#leg-l", "#leg-r"], { rotation: 0, duration: 0.15, ease: "power2.out" }, t + 0.24);
+        tl.to("#raja", { y: 0, scaleY: 0.68, scaleX: 0.68, duration: 0.14, ease: "back.out(2)" }, t + 0.40);
+        tl.to("#raja-shadow", { scaleX: 1.0, opacity: 0.45, duration: 0.14 }, t + 0.40);
+      }
+
+      tl.fromTo("#cam", { scale: 1.0, rotation: 0, rotateY: 0 }, { scale: 1.05, rotation: 0.4, rotateY: 2.2, duration: 7.0, ease: "none" }, 0);
+      // Raja zooms forward from back (scale 0.35 -> 0.68) pointing UP at "12 Hours" card!
+      gsap.set("#raja", { scale: 0.35, y: 100 });
+      tl.to("#raja", { scale: 0.68, y: 0, duration: 0.45, ease: "back.out(1.6)" }, 0.1);
+      pointLeft(0.45, 118.0, -18);
+      tl.to("#arm-r", { rotation: -24, svgOrigin: AR, duration: 0.22 }, 0.45);
+
+      // CTA Box pops in at 1.6s -> Star-Jump pointing straight UP at Save Icon!
+      tl.fromTo("#cta-box", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.7)" }, 1.6);
+      tl.to("#save-icon", { scale: 1.18, duration: 0.25, ease: "back.out(2)" }, 2.2);
+      tl.to("#save-icon", { scale: 1.0, duration: 0.25 }, 2.45);
+      starJump(2.0, -72);
+      tl.to("#raja-head", { rotation: -9, duration: 0.18 }, 2.05);
+      tl.to("#raja-head", { rotation: 0, duration: 0.22 }, 2.5);
+
+      // Final punch jab pointing at Save button!
+      tl.to("#arm-r", { rotation: -90, svgOrigin: AR, duration: 0.16 }, 4.2);
+      tl.to("#arm-r", { rotation: -122, svgOrigin: AR, duration: 0.16 }, 4.38);
+
+      window.__timelines["scene-07-cta"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

@@ -1,0 +1,223 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'JetBrains Mono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 700; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      overflow: hidden;
+      background: #0B0E14;
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    #map-stage {
+      position: absolute;
+      width: 1536px;
+      height: 2304px;
+      left: -228px;
+      top: -192px;
+      transform-origin: 768px 1152px;
+      will-change: transform;
+    }
+    #map-stage img {
+      width: 1536px;
+      height: 2304px;
+      display: block;
+      filter: sepia(0.28) contrast(1.08);
+    }
+    #map-svg {
+      position: absolute;
+      inset: 0;
+      width: 1536px;
+      height: 2304px;
+      overflow: visible;
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(11,14,20,0.06) 28%, rgba(11,14,20,0.82) 94%);
+      pointer-events: none;
+    }
+
+    .header-banner {
+      position: absolute;
+      top: 128px;
+      left: 60px;
+      right: 60px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 50px;
+      line-height: 1.14;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow: 0 4px 22px rgba(0,0,0,0.95);
+    }
+    .header-banner .hl { color: #FFB800; }
+
+    .hud-pill {
+      position: absolute;
+      top: 268px;
+      left: 90px;
+      width: 900px;
+      background: rgba(15, 20, 25, 0.88);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.65);
+    }
+    .hud-col { display: flex; flex-direction: column; gap: 2px; }
+    .hud-tag { color: #B0B7C3; font-size: 16px; letter-spacing: 0.08em; }
+    .hud-val { color: #FFB800; font-size: 26px; font-weight: 700; }
+    .hud-white { color: #FFFFFF; font-size: 26px; font-weight: 700; }
+
+    /* Generously spaced region cards on alternating flanks */
+    .region-card {
+      position: absolute;
+      width: 440px;
+      background: rgba(15, 20, 25, 0.90);
+      border-radius: 14px;
+      padding: 18px 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.72);
+      opacity: 0;
+    }
+    .region-card.amber { border: 2px solid #FFB800; left: 56px; top: 470px; }
+    .region-card.cyan  { border: 2px solid #00E5FF; left: 580px; top: 790px; }
+    .region-card.green { border: 2px solid #30D158; left: 64px; top: 1090px; }
+
+    .rc-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      color: #B0B7C3;
+      margin-bottom: 4px;
+    }
+    .rc-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 30px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .amber .rc-title { color: #FFB800; }
+    .cyan  .rc-title { color: #00E5FF; }
+    .green .rc-title { color: #30D158; }
+
+    .rc-ml {
+      font-family: 'Manjari', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-top: 4px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-history" data-width="1080" data-height="1920">
+    <div id="map-stage">
+      <img src="assets/maps/sat_kerala_macro.jpg" alt="Pre-1956 Kerala Map" />
+      <svg id="map-svg" viewBox="0 0 1536 2304">
+        <!-- Full Kerala subtle base -->
+        <path id="kerala-base" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.5" />
+
+        <!-- Three Historical Regions -->
+        <path id="zone-malabar" fill="rgba(255, 184, 0, 0.28)" stroke="#FFB800" stroke-width="4" opacity="0" />
+        <path id="zone-cochin" fill="rgba(0, 229, 255, 0.28)" stroke="#00E5FF" stroke-width="4" opacity="0" />
+        <path id="zone-travancore" fill="rgba(48, 209, 88, 0.28)" stroke="#30D158" stroke-width="4" opacity="0" />
+
+        <!-- Historical Border Lines -->
+        <path id="border-mc" d="M 761.63,1171.76 L 805.32,1153.23 L 859.93,1160.64 L 889.06,1179.17 L 954.6,1179.17 L 1027.41,1171.76 L 1089.31,1175.46"
+              fill="none" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="14 10" opacity="0" />
+        <path id="border-ct" d="M 870.86,1475.27 L 914.55,1453.09 L 965.52,1416.11 L 1027.41,1393.92 L 1125.72,1405.02 L 1234.94,1423.51"
+              fill="none" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="14 10" opacity="0" />
+      </svg>
+    </div>
+
+    <div class="vignette"></div>
+
+    <!-- Arrives composed under zoom-through seam -->
+    <div id="hdr" class="header-banner">
+      BEFORE 1956:<br /><span class="hl">THREE KINGDOMS</span>
+    </div>
+
+    <div id="hud" class="hud-pill">
+      <div class="hud-col">
+        <span class="hud-tag">TIMELINE</span>
+        <span class="hud-val">PRE-1956</span>
+      </div>
+      <div class="hud-col">
+        <span class="hud-tag">STATUS</span>
+        <span class="hud-white">3 SEPARATE POLITIES</span>
+      </div>
+    </div>
+
+    <div id="card-malabar" class="region-card amber">
+      <div class="rc-eyebrow">01 • MADRAS PRESIDENCY</div>
+      <div class="rc-title">MALABAR</div>
+      <div class="rc-ml">മലബാർ (വടക്ക്)</div>
+    </div>
+
+    <div id="card-cochin" class="region-card cyan">
+      <div class="rc-eyebrow">02 • PRINCELY STATE</div>
+      <div class="rc-title">COCHIN</div>
+      <div class="rc-ml">കൊച്ചി രാജ്യം</div>
+    </div>
+
+    <div id="card-travancore" class="region-card green">
+      <div class="rc-eyebrow">03 • ROYAL KINGDOM</div>
+      <div class="rc-title">TRAVANCORE</div>
+      <div class="rc-ml">തിരുവിതാംകൂർ</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const keralaD = "M 401.3,441.5 L 431.7,448.6 L 456.6,472.0 L 494.6,506.0 L 537.1,540.0 L 570.6,593.7 L 605.8,653.4 L 645.2,693.0 L 686.9,721.2 L 732.0,766.3 L 774.9,806.2 L 823.7,833.4 L 855.7,876.1 L 873.5,914.7 L 891.8,959.6 L 943.7,981.6 L 981.1,1021.3 L 1018.8,1054.1 L 1044.1,1096.6 L 1054.5,1149.1 L 1041.0,1194.2 L 1029.8,1244.7 L 1047.5,1294.7 L 1086.1,1341.0 L 1118.4,1376.4 L 1152.9,1404.2 L 1185.7,1452.9 L 1173.4,1513.5 L 1166.9,1574.1 L 1179.9,1638.9 L 1160.2,1688.8 L 1138.0,1744.7 L 1132.4,1796.7 L 1161.2,1847.2 L 1191.0,1898.3 L 1221.4,1951.1 L 1252.9,2006.1 L 1277.6,2064.5 L 1236.2,2095.6 L 1188.0,2067.7 L 1143.9,2024.3 L 1094.0,1964.3 L 1047.0,1903.4 L 1006.5,1841.3 L 966.2,1767.4 L 929.5,1693.1 L 903.0,1614.1 L 890.0,1529.0 L 878.8,1440.9 L 859.0,1360.7 L 827.5,1284.7 L 787.2,1208.8 L 751.6,1129.0 L 722.6,1047.0 L 685.6,966.8 L 635.9,886.9 L 585.8,811.7 L 533.1,729.9 L 478.2,647.5 L 430.9,559.1 L 395.9,472.7 Z";
+      const malabarD = "M 395.9,472.7 L 401.3,441.5 L 431.7,448.6 L 456.6,472.0 L 494.6,506.0 L 537.1,540.0 L 570.6,593.7 L 605.8,653.4 L 645.2,693.0 L 686.9,721.2 L 732.0,766.3 L 774.9,806.2 L 823.7,833.4 L 855.7,876.1 L 873.5,914.7 L 891.8,959.6 L 943.7,981.6 L 981.1,1021.3 L 1018.8,1054.1 L 1044.1,1096.6 L 1054.5,1149.1 L 1046.5,1176 L 772.5,1176 L 751.6,1129.0 L 722.6,1047.0 L 685.6,966.8 L 635.9,886.9 L 585.8,811.7 L 533.1,729.9 L 478.2,647.5 L 430.9,559.1 Z";
+      const cochinD = "M 772.5,1176 L 1046.5,1176 L 1041.0,1194.2 L 1029.8,1244.7 L 1047.5,1294.7 L 1086.1,1341.0 L 1118.4,1376.4 L 1152.9,1404.2 L 1183.7,1450 L 880.7,1450 L 878.8,1440.9 L 859.0,1360.7 L 827.5,1284.7 L 787.2,1208.8 Z";
+      const travancoreD = "M 880.7,1450 L 1183.7,1450 L 1185.7,1452.9 L 1173.4,1513.5 L 1166.9,1574.1 L 1179.9,1638.9 L 1160.2,1688.8 L 1138.0,1744.7 L 1132.4,1796.7 L 1161.2,1847.2 L 1191.0,1898.3 L 1221.4,1951.1 L 1252.9,2006.1 L 1277.6,2064.5 L 1236.2,2095.6 L 1188.0,2067.7 L 1143.9,2024.3 L 1094.0,1964.3 L 1047.0,1903.4 L 1006.5,1841.3 L 966.2,1767.4 L 929.5,1693.1 L 903.0,1614.1 L 890.0,1529.0 Z";
+
+      document.getElementById("kerala-base").setAttribute("d", keralaD);
+      document.getElementById("zone-malabar").setAttribute("d", malabarD);
+      document.getElementById("zone-cochin").setAttribute("d", cochinD);
+      document.getElementById("zone-travancore").setAttribute("d", travancoreD);
+
+      const tl = gsap.timeline({ paused: true });
+
+      // Continuous gentle camera glide
+      tl.fromTo("#map-stage",
+        { scale: 0.90, y: -40 },
+        { scale: 0.98, y: -110, duration: 17.8, ease: "none" },
+        0
+      );
+
+      // 18.76s global -> 7.76s local: Malabar
+      tl.to("#zone-malabar", { opacity: 1, duration: 0.45, ease: "power2.out" }, 7.76);
+      tl.to("#border-mc", { opacity: 1, duration: 0.35 }, 7.76);
+      tl.fromTo("#card-malabar", { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 7.80);
+
+      // 21.43s global -> 10.43s local: Cochin
+      tl.to("#zone-cochin", { opacity: 1, duration: 0.45, ease: "power2.out" }, 10.43);
+      tl.to("#border-ct", { opacity: 1, duration: 0.35 }, 10.43);
+      tl.fromTo("#card-cochin", { opacity: 0, x: 36 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 10.48);
+
+      // 22.73s global -> 11.73s local: Travancore
+      tl.to("#zone-travancore", { opacity: 1, duration: 0.45, ease: "power2.out" }, 11.73);
+      tl.fromTo("#card-travancore", { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 11.78);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-history"] = tl;
+    })();
+  </script>
+</template>

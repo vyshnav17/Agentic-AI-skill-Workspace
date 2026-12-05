@@ -1,0 +1,147 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px; height: 1920px; background: #F4F1EA; position: relative; overflow: hidden;
+      font-family: 'Montserrat', sans-serif; color: #111111;
+    }
+    #cam { position: absolute; inset: 0; width: 1080px; height: 1920px; transform-origin: 50% 48%; }
+    .paper-grid {
+      position: absolute; inset: -120px;
+      background-image: linear-gradient(rgba(17, 17, 17, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark { position: absolute; top: 380px; left: -40px; font-size: 240px; font-weight: 900; color: rgba(6, 78, 59, 0.055); white-space: nowrap; pointer-events: none; }
+    .top-pill {
+      position: absolute; top: 188px; left: 112px; background: #064E3B; color: #F2A51C;
+      font-family: 'JetBrainsMono', monospace; font-weight: 800; font-size: 26px; letter-spacing: 0.05em;
+      padding: 10px 22px; border: 4px solid #111111; border-radius: 12px; box-shadow: 6px 6px 0 #111111;
+    }
+    .score-hero { position: absolute; top: 274px; left: 112px; width: 856px; display: flex; align-items: center; gap: 24px; }
+    .score-box {
+      background: #064E3B; color: #F2A51C; font-size: 88px; font-weight: 900; line-height: 1;
+      padding: 18px 28px; border: 5px solid #111111; border-radius: 18px; box-shadow: 10px 10px 0 #111111;
+    }
+    .score-meta h2 { font-size: 48px; font-weight: 900; line-height: 1.05; text-transform: uppercase; }
+    .score-meta .sr {
+      display: inline-block; margin-top: 8px; background: #F2A51C; color: #111111;
+      font-family: 'JetBrainsMono', monospace; font-weight: 800; font-size: 24px;
+      padding: 6px 14px; border: 3px solid #111111; border-radius: 8px;
+    }
+    .ledger-card {
+      position: absolute; top: 470px; left: 112px; width: 470px;
+      background: #FFFFFF; border: 4px solid #111111; border-radius: 16px; padding: 16px 18px;
+      box-shadow: 10px 10px 0 #111111;
+    }
+    .row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 2px dashed rgba(17, 17, 17, 0.16);
+      font-size: 22px; font-weight: 800;
+    }
+    .row:last-child { border-bottom: none; }
+    .badge-hit { background: #F2A51C; color: #111111; padding: 4px 10px; border-radius: 6px; border: 2px solid #111111; font-family: 'JetBrainsMono', monospace; font-size: 18px; }
+    .badge-bb { background: #064E3B; color: #F2A51C; padding: 4px 10px; border-radius: 6px; border: 2px solid #111111; font-family: 'JetBrainsMono', monospace; font-size: 18px; }
+    .badge-flop { background: #D92B2B; color: #FFFFFF; padding: 4px 10px; border-radius: 6px; border: 2px solid #111111; font-family: 'JetBrainsMono', monospace; font-size: 18px; }
+    .amal-mini {
+      position: absolute; top: 890px; left: 112px; width: 470px; height: 150px;
+      background: #041E16; border: 4px solid #111111; border-radius: 16px; padding: 12px 16px;
+      display: flex; align-items: center; gap: 16px; box-shadow: 8px 8px 0 #111111;
+    }
+    .amal-mini img { width: 110px; height: 110px; object-fit: cover; border-radius: 12px; border: 3px solid #F2A51C; }
+    .amal-mini .txt { color: #FFFFFF; font-size: 24px; font-weight: 800; line-height: 1.25; }
+    .amal-mini .txt span { color: #F2A51C; font-family: 'JetBrainsMono', monospace; font-size: 20px; display: block; margin-top: 4px; }
+    .cta-card {
+      position: absolute; top: 1085px; left: 112px; width: 470px;
+      background: #064E3B; color: #FFFFFF; border: 4px solid #111111; border-radius: 16px; padding: 18px 20px;
+      box-shadow: 8px 8px 0 #F2A51C; opacity: 0;
+    }
+    .cta-card .q { font-size: 25px; font-weight: 900; color: #F2A51C; }
+    .cta-card .f { margin-top: 6px; font-family: 'JetBrainsMono', monospace; font-size: 22px; font-weight: 800; }
+    .vak-rig { position: absolute; left: 530px; top: 545px; width: 520px; height: 840px; z-index: 6; }
+    .vak-head { position: absolute; left: 0; top: 0; width: 250px; height: 308px; transform-origin: 50% 85%; z-index: 4; pointer-events: none; }
+    .vak-head img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.22)); }
+    .vak-svg { position: absolute; inset: 0; width: 520px; height: 840px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-08-scorecard" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm1" class="watermark" data-layout-ignore="true">5 / 6 · 83%</div>
+
+      <div class="top-pill">FINAL THEATRICAL SCORECARD</div>
+
+      <div class="score-hero">
+        <div id="score-box" class="score-box">5/6</div>
+        <div class="score-meta">
+          <h2>HIT TRACK RECORD</h2>
+          <div id="sr-badge" class="sr">83% STRIKE RATE</div>
+        </div>
+      </div>
+
+      <div id="ledger-card" class="ledger-card">
+        <div class="row"><span>1. Iyobinte Pusthakam</span><span class="badge-hit">SUPER HIT</span></div>
+        <div class="row"><span>2. CIA (2017)</span><span class="badge-hit">SUPER HIT</span></div>
+        <div class="row"><span>3. Varathan (2018)</span><span class="badge-hit">SUPER HIT</span></div>
+        <div class="row"><span>4. Bheeshma Parvam</span><span class="badge-bb">BLOCKBUSTER</span></div>
+        <div class="row"><span>5. Bougainvillea (2024)</span><span class="badge-hit">HIT</span></div>
+        <div class="row"><span>6. Bachelor Party Deux</span><span class="badge-flop">FLOP</span></div>
+      </div>
+
+      <div id="amal-mini" class="amal-mini">
+        <img src="assets/images/amal_portrait_bw.jpg" alt="Amal Neerad" />
+        <div class="txt">5 BIG WINS OUT OF 6<span>@KERALAINFRAME VERIFIED</span></div>
+      </div>
+
+      <div id="cta-card" class="cta-card">
+        <div class="q">FAVOURITE AMAL NEERAD FILM?</div>
+        <div class="f">COMMENT BELOW · FOLLOW @KERALAINFRAME</div>
+      </div>
+
+      <div class="vak-rig"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const rig = window.createVakkachanRig("scene-08-scorecard", tl, { x: 55, armL: -25, elbowL: -40, armR: 25, elbowR: 40 });
+
+      tl.to("#wm1", { x: -160, duration: 19.99, ease: "none" }, 0);
+      tl.fromTo("#cam", { scale: 1.04, x: 18, y: 0 }, { scale: 1.0, x: 0, y: 0, duration: 0.70, ease: "power3.out" }, 0);
+
+      // Strut in + sweep hand across the 5/6 Scorecard ("മൊത്തം Track Record നോക്കിയേ... ആറിൽ അഞ്ച് പടവും Hit!")
+      rig.walk(0.15, 1.35, 55, 0, 2);
+      rig.pose(1.65, 0.50, { lean: -8, armL: -108, elbowL: -15, armR: 30, elbowR: 75, headTilt: -8 }, "power2.inOut");
+      rig.talk(2.60, 1.25, 8);
+
+      // 4.22s local (87.88s global): "Strike Rate: 83%!" — Hop + raise fist
+      tl.fromTo("#sr-badge", { scale: 0.85 }, { scale: 1.08, duration: 0.20, ease: "back.out(1.7)" }, 4.22);
+      tl.to("#sr-badge", { scale: 1.0, duration: 0.20 }, 4.50);
+      rig.hop(4.22, 34, 0.45);
+      rig.pose(4.30, 0.35, { armR: 150, elbowR: 20, armL: -85, elbowL: -35, headTilt: -7 }, "back.out(1.6)");
+      rig.talk(5.50, 1.25, 7);
+
+      // 8.75s local (92.41s global): "ഒരെണ്ണം പാളിയാലും, Theatrical ആയി 5 തവണ ബോക്സ് ഓഫീസ് തൂക്കി!"
+      rig.hop(8.75, 38, 0.46);
+      rig.pose(8.85, 0.40, { lean: 4, armL: -135, elbowL: -22, armR: 135, elbowR: 22, headTilt: 7 }, "back.out(1.6)");
+      rig.talk(9.90, 1.40, 8);
+
+      // 11.72s local (95.38s global): Comment CTA + @keralainframe Follow — Point down to comment card & friendly wave!
+      tl.fromTo("#cta-card", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.7)" }, 11.72);
+      tl.to("#cam", { scale: 1.05, x: -10, y: 10, duration: 0.50, ease: "power3.out" }, 11.72);
+      rig.pose(11.72, 0.48, { lean: -9, armL: -64, elbowL: -18, armR: 132, elbowR: 35, headTilt: -8 }, "power2.inOut");
+      rig.talk(13.20, 1.35, 8);
+      // Friendly goodbye wave on "@keralainframe ഫോളോ ചെയ്യ്!"
+      rig.pose(15.63, 0.36, { lean: 3, armR: 148, elbowR: 45, armL: -45, elbowL: -55, headTilt: 6 }, "sine.inOut");
+      rig.pose(16.20, 0.32, { armR: 122, elbowR: 15, headTilt: -5 }, "sine.inOut");
+      rig.pose(16.70, 0.32, { armR: 148, elbowR: 45, headTilt: 5 }, "sine.inOut");
+      rig.pose(17.30, 0.45, { lean: 0, armR: 135, elbowR: 25, headTilt: 0 }, "power2.out");
+
+      window.__timelines["scene-08-scorecard"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

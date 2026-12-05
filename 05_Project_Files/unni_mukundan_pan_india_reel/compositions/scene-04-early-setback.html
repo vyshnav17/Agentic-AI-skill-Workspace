@@ -1,0 +1,256 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      background: #F4F1EA;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+      color: #111111;
+    }
+    #cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 48%;
+    }
+    .paper-grid {
+      position: absolute;
+      inset: -120px;
+      background-image:
+        linear-gradient(rgba(17, 17, 17, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark {
+      position: absolute;
+      top: 410px;
+      left: -40px;
+      font-size: 210px;
+      font-weight: 900;
+      color: rgba(17, 17, 17, 0.05);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .top-pill {
+      position: absolute;
+      top: 224px;
+      left: 120px;
+      background: #064E3B;
+      color: #F2A51C;
+      font-family: 'JetBrainsMono', monospace;
+      font-weight: 800;
+      font-size: 28px;
+      padding: 10px 22px;
+      border: 4px solid #111111;
+      border-radius: 12px;
+      box-shadow: 6px 6px 0 #111111;
+    }
+    .early-row {
+      position: absolute;
+      top: 304px;
+      left: 120px;
+      width: 840px;
+      display: flex;
+      gap: 24px;
+    }
+    .movie-card {
+      flex: 1;
+      background: #FFFFFF;
+      border: 5px solid #111111;
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 10px 10px 0 #111111;
+    }
+    .movie-card img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      object-position: 50% 20%;
+      border-radius: 10px;
+      border: 3px solid #111111;
+      display: block;
+    }
+    .movie-card .m-foot {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrainsMono', monospace;
+      font-weight: 800;
+      font-size: 28px;
+    }
+    .movie-card .m-foot .tag {
+      background: #064E3B;
+      color: #F2A51C;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .setback-stage {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .mam-card {
+      position: absolute;
+      top: 304px;
+      left: 120px;
+      width: 400px;
+      background: #1E0B0E;
+      border: 5px solid #111111;
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 12px 12px 0 #D92B2B;
+    }
+    .mam-card img { width: 100%; height: 530px; object-fit: cover; border-radius: 10px; display: block; }
+    .mam-info {
+      position: absolute;
+      top: 312px;
+      left: 545px;
+      width: 415px;
+      background: #FFFFFF;
+      border: 5px solid #111111;
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: 10px 10px 0 #111111;
+    }
+    .mam-info .k { font-family: 'JetBrainsMono', monospace; font-size: 28px; font-weight: 800; color: #D92B2B; }
+    .mam-info .h { font-size: 38px; font-weight: 900; margin: 6px 0; }
+    .mam-info .row { font-family: 'JetBrainsMono', monospace; font-size: 28px; font-weight: 800; margin-top: 8px; padding-top: 8px; border-top: 2px solid #E5E7EB; }
+    .slump-stamp {
+      position: absolute;
+      top: 660px;
+      left: 545px;
+      background: #D92B2B;
+      color: #FFFFFF;
+      font-size: 32px;
+      font-weight: 900;
+      padding: 12px 20px;
+      border: 5px solid #111111;
+      border-radius: 12px;
+      box-shadow: 8px 8px 0 #111111;
+      opacity: 0;
+    }
+    .bal-rig {
+      position: absolute;
+      left: 340px;
+      top: 820px;
+      width: 420px;
+      height: 690px;
+      z-index: 8;
+      transform-origin: 50% 85%;
+    }
+    .bal-head-wrap {
+      position: absolute;
+      left: 95px;
+      top: 40px;
+      width: 230px;
+      height: 224px;
+      transform-origin: 50% 86%;
+      z-index: 4;
+    }
+    .bal-head-wrap img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0,0,0,0.22)); }
+    .bal-body-svg { position: absolute; left: 0; top: 220px; width: 420px; height: 470px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-04-early-setback" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm" class="watermark" data-layout-ignore="true">2011–2019</div>
+
+      <div class="top-pill">THE GRIND · HITS &amp; SETBACKS</div>
+
+      <div id="early-row" class="early-row">
+        <div id="mc-1" class="movie-card">
+          <img src="assets/images/poster_mallusingh.jpg" alt="Mallu Singh" />
+          <div class="m-foot"><span>MALLU SINGH</span><span class="tag">₹8+ CR</span></div>
+        </div>
+        <div id="mc-2" class="movie-card">
+          <img src="assets/images/unni_portrait_bw.jpg" alt="Early Hits" />
+          <div class="m-foot"><span>2014–16</span><span class="tag">₹11–20 CR</span></div>
+        </div>
+      </div>
+
+      <div id="setback-stage" class="setback-stage">
+        <div id="mam-card" class="mam-card">
+          <img src="assets/images/poster_mamangam.jpg" alt="Mamangam" />
+        </div>
+        <div id="mam-info" class="mam-info">
+          <div class="k">2019 SETBACK PHASE</div>
+          <div class="h">MAMANGAM</div>
+          <div class="row">BUDGET: ~₹55 CR</div>
+          <div class="row">WW GROSS: ~₹57–60 CR</div>
+        </div>
+        <div id="slump-stamp" class="slump-stamp">SOLO CAREER STALLED</div>
+      </div>
+
+      <div id="bal" class="bal-rig">
+        <div id="bal-head" class="bal-head-wrap">
+          <img src="assets/images/balaraman_head.png" alt="Balaraman" />
+        </div>
+        <svg class="bal-body-svg" viewBox="0 0 480 575">
+          <g id="leg-l">
+            <path d="M 205 250 L 188 375 L 178 490" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="160" cy="496" rx="34" ry="14" fill="#111111"/>
+          </g>
+          <g id="leg-r">
+            <path d="M 275 250 L 295 375 L 305 490" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="323" cy="496" rx="34" ry="14" fill="#111111"/>
+          </g>
+          <g id="arm-l">
+            <path d="M 156 116 L 96 146 L 66 76" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="63" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="arm-r">
+            <path d="M 324 116 L 386 146 L 414 76" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="417" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="torso">
+            <rect x="216" y="4" width="48" height="44" rx="14" fill="#E8B89A" stroke="#111111" stroke-width="6"/>
+            <path d="M 155 55 Q 170 35 205 32 Q 240 48 275 32 Q 310 35 325 55 L 348 118 L 310 132 L 304 260 Q 240 272 176 260 L 170 132 L 132 118 Z"
+                  fill="#042F2E" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M 206 38 Q 240 82 274 38" stroke="#F2A51C" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const rig = window.BalaramanRig.mount(document.querySelector("#bal"), tl, 8.60, { initialPose: "neutral" });
+
+      tl.to("#wm", { x: -130, duration: 8.61, ease: "none" }, 0);
+      tl.fromTo("#cam", { scale: 1.03 }, { scale: 1.0, duration: 0.65, ease: "power3.out" }, 0);
+
+      // 0.00 - 4.50s: Mallu Singh + Early Hits with alternating pointing gestures
+      tl.fromTo("#mc-1", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "back.out(1.4)" }, 1.95);
+      tl.fromTo("#mc-2", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "back.out(1.4)" }, 2.35);
+      rig.act(1.92, "count_one", { dur: 0.38 });
+      rig.act(2.40, "count_two", { dur: 0.38 });
+
+      // 4.58s local (39.62s global): Mamangam / Setback walk & slumped defeat posture
+      tl.to("#early-row", { y: -60, opacity: 0, duration: 0.24, ease: "power3.in" }, 4.45);
+      tl.set("#early-row", { visibility: "hidden" }, 4.69);
+      tl.set("#setback-stage", { visibility: "visible", opacity: 1 }, 4.70);
+      tl.fromTo("#mam-card", { x: -45, opacity: 0 }, { x: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 4.72);
+      tl.fromTo("#mam-info", { x: 45, opacity: 0 }, { x: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 4.82);
+      tl.fromTo("#slump-stamp", { opacity: 0, scale: 1.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.24, ease: "power4.out" }, 6.15);
+      rig.walkTo(4.70, 185, 15, 0.48, 2, "slump_setback");
+      rig.act(6.20, "slump_setback", { dur: 0.26, override: { headTilt: 7, lArmAng: -36, lBend: 48 } });
+      rig.act(6.75, "slump_setback", { dur: 0.34, override: { headTilt: -6, lArmAng: -24, lBend: 26 } });
+      tl.to("#cam", { scale: 1.04, x: -12, duration: 0.45, ease: "power3.out" }, 6.20);
+
+      window.__timelines["scene-04-early-setback"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

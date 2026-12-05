@@ -1,0 +1,187 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      background: linear-gradient(160deg, #BDEBDE 0%, #D2E6FF 48%, #FDDBC2 100%);
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .ui-card {
+      position: absolute;
+      top: 165px;
+      left: 64px;
+      width: 952px;
+      height: 885px;
+      background: #FFFFFF;
+      border: 5px solid #16161d;
+      border-radius: 34px;
+      padding: 30px;
+      box-shadow: 0 18px 0 rgba(22, 22, 29, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .header { display: flex; justify-content: space-between; align-items: center; }
+    .date-pill {
+      background: #FF6B35;
+      color: #FFFFFF;
+      border: 3px solid #16161d;
+      font-size: 23px;
+      font-weight: 900;
+      padding: 10px 20px;
+      border-radius: 999px;
+    }
+    .sub-pill {
+      background: #16161d;
+      color: #4ADE80;
+      font-size: 20px;
+      font-weight: 900;
+      padding: 10px 18px;
+      border-radius: 999px;
+    }
+    .spotlight {
+      position: relative;
+      width: 100%;
+      height: 480px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #0F172A;
+      border: 4px solid #16161d;
+    }
+    .spot-slide { position: absolute; inset: 0; opacity: 0; }
+    .spot-slide img.bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 392px;
+      object-fit: cover;
+      filter: blur(16px) brightness(0.5);
+      transform: scale(1.15);
+    }
+    .spot-slide img.fg {
+      position: relative;
+      width: 100%;
+      height: 392px;
+      object-fit: contain;
+      z-index: 2;
+      display: block;
+    }
+    .spot-bar {
+      position: relative;
+      z-index: 3;
+      height: 88px;
+      background: #16161d;
+      color: #FFFFFF;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .spot-title { font-size: 30px; font-weight: 900; }
+    .spot-tag {
+      background: #4ADE80;
+      color: #0B1911;
+      font-size: 18px;
+      font-weight: 900;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+    /* Always-visible 4x2 grid of ALL 8 posters */
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      height: 230px;
+    }
+    .g-item {
+      border-radius: 14px;
+      border: 3px solid #CBD5E1;
+      overflow: hidden;
+      background: #16161d;
+      display: flex;
+      flex-direction: column;
+    }
+    .g-item img {
+      width: 100%;
+      height: 78px;
+      object-fit: cover;
+      display: block;
+    }
+    .g-item .g-lbl {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 0 4px;
+      text-align: center;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-dec04-pan" data-width="1080" data-height="1920">
+    <div class="ui-card" id="pan-card">
+      <div class="header">
+        <div class="date-pill">DEC 04 • PAN-INDIA &amp; HOLLYWOOD</div>
+        <div class="sub-pill">8 BIGGIES</div>
+      </div>
+
+      <div class="spotlight">
+        <div class="spot-slide" id="sp-0"><img class="bg" src="assets/posters/03_train.jpg" alt="" /><img class="fg" src="assets/posters/03_train.jpg" alt="Train" /><div class="spot-bar"><span class="spot-title">TRAIN</span><span class="spot-tag">VIJAY SETHUPATHI • MYSSKIN</span></div></div>
+        <div class="spot-slide" id="sp-1"><img class="bg" src="assets/posters/04_maatrubhumi.jpg" alt="" /><img class="fg" src="assets/posters/04_maatrubhumi.jpg" alt="Maatrubhumi" /><div class="spot-bar"><span class="spot-title">MAATRUBHUMI</span><span class="spot-tag">SALMAN KHAN</span></div></div>
+        <div class="spot-slide" id="sp-2"><img class="bg" src="assets/posters/06_ignore_makkal_kaavalan.jpg" alt="" /><img class="fg" src="assets/posters/06_ignore_makkal_kaavalan.jpg" alt="Ignore" /><div class="spot-bar"><span class="spot-title">MAKKAL KAAVALAN (IGNORE)</span><span class="spot-tag">MANIKANDAN</span></div></div>
+        <div class="spot-slide" id="sp-3"><img class="bg" src="assets/posters/07_vrushakarma.jpg" alt="" /><img class="fg" src="assets/posters/07_vrushakarma.jpg" alt="Vrushakarma" /><div class="spot-bar"><span class="spot-title">VRUSHAKARMA</span><span class="spot-tag">NAGA CHAITANYA</span></div></div>
+        <div class="spot-slide" id="sp-4"><img class="bg" src="assets/posters/09_hello_kadhal.jpg" alt="" /><img class="fg" src="assets/posters/09_hello_kadhal.jpg" alt="Hello Kadhal" /><div class="spot-bar"><span class="spot-title">HELLO KADHAL</span><span class="spot-tag">ARYA • NIKHILA VIMAL</span></div></div>
+        <div class="spot-slide" id="sp-5"><img class="bg" src="assets/posters/10_chamunda.jpg" alt="" /><img class="fg" src="assets/posters/10_chamunda.jpg" alt="Chamunda" /><div class="spot-bar"><span class="spot-title">CHAMUNDA</span><span class="spot-tag">ALIA BHATT • MHCU</span></div></div>
+        <div class="spot-slide" id="sp-6"><img class="bg" src="assets/posters/13_eetha.jpg" alt="" /><img class="fg" src="assets/posters/13_eetha.jpg" alt="Eetha" /><div class="spot-bar"><span class="spot-title">EETHA</span><span class="spot-tag">SHRADDHA KAPOOR</span></div></div>
+        <div class="spot-slide" id="sp-7"><img class="bg" src="assets/posters/12_violent_night_2.jpg" alt="" /><img class="fg" src="assets/posters/12_violent_night_2.jpg" alt="Violent Night 2" /><div class="spot-bar"><span class="spot-title">VIOLENT NIGHT 2</span><span class="spot-tag">HOLLYWOOD ACTION</span></div></div>
+      </div>
+
+      <div class="mini-grid">
+        <div class="g-item" id="gi-0"><img src="assets/posters/03_train.jpg" alt="Train" /><div class="g-lbl">TRAIN</div></div>
+        <div class="g-item" id="gi-1"><img src="assets/posters/04_maatrubhumi.jpg" alt="Maatrubhumi" /><div class="g-lbl">MAATRUBHUMI</div></div>
+        <div class="g-item" id="gi-2"><img src="assets/posters/06_ignore_makkal_kaavalan.jpg" alt="Ignore" /><div class="g-lbl">IGNORE</div></div>
+        <div class="g-item" id="gi-3"><img src="assets/posters/07_vrushakarma.jpg" alt="Vrushakarma" /><div class="g-lbl">VRUSHAKARMA</div></div>
+        <div class="g-item" id="gi-4"><img src="assets/posters/09_hello_kadhal.jpg" alt="Hello Kadhal" /><div class="g-lbl">HELLO KADHAL</div></div>
+        <div class="g-item" id="gi-5"><img src="assets/posters/10_chamunda.jpg" alt="Chamunda" /><div class="g-lbl">CHAMUNDA</div></div>
+        <div class="g-item" id="gi-6"><img src="assets/posters/13_eetha.jpg" alt="Eetha" /><div class="g-lbl">EETHA</div></div>
+        <div class="g-item" id="gi-7"><img src="assets/posters/12_violent_night_2.jpg" alt="Violent Night 2" /><div class="g-lbl">VIOLENT NIGHT 2</div></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const slots = [
+        { id: '#sp-0', gi: '#gi-0', s: 0.05, e: 2.95 },
+        { id: '#sp-1', gi: '#gi-1', s: 2.95, e: 4.65 },
+        { id: '#sp-2', gi: '#gi-2', s: 4.65, e: 8.05 },
+        { id: '#sp-3', gi: '#gi-3', s: 8.05, e: 11.15 },
+        { id: '#sp-4', gi: '#gi-4', s: 11.15, e: 13.80 },
+        { id: '#sp-5', gi: '#gi-5', s: 13.80, e: 17.00 },
+        { id: '#sp-6', gi: '#gi-6', s: 17.00, e: 18.70 },
+        { id: '#sp-7', gi: '#gi-7', s: 18.70, e: 23.34 }
+      ];
+
+      tl.from('#pan-card', { scale: 0.92, y: 30, opacity: 0, duration: 0.3, ease: 'back.out(1.4)' }, 0.05);
+      slots.forEach((sl, idx) => {
+        tl.fromTo(sl.id, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.22, ease: 'back.out(1.2)' }, sl.s);
+        tl.to(sl.gi, { borderColor: '#FF6B35', scale: 1.05, duration: 0.2 }, sl.s);
+        if (idx < slots.length - 1) {
+          tl.to(sl.id, { opacity: 0, duration: 0.16 }, sl.e - 0.16);
+          tl.to(sl.gi, { borderColor: '#CBD5E1', scale: 1, duration: 0.16 }, sl.e - 0.16);
+        }
+      });
+      tl.to('#pan-card', { scale: 0.96, opacity: 0, y: -24, duration: 0.25, ease: 'power2.in' }, 23.05);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene-dec04-pan'] = tl;
+    })();
+  </script>
+</template>

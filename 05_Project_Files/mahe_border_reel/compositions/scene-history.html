@@ -1,0 +1,290 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'JetBrains Mono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 700; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      overflow: hidden;
+      background: #0B0E14;
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    #map-stage {
+      position: absolute;
+      width: 1536px;
+      height: 1536px;
+      left: -228px;
+      top: 192px;
+      transform-origin: 960px 860px;
+    }
+    #map-stage img.sat {
+      width: 1536px;
+      height: 1536px;
+      display: block;
+      filter: sepia(0.25) contrast(1.08);
+    }
+    #map-svg {
+      position: absolute;
+      inset: 0;
+      width: 1536px;
+      height: 1536px;
+      overflow: visible;
+    }
+
+    /* Archival 1721 French Colonial Map Overlay */
+    #archival-overlay {
+      position: absolute;
+      left: 720px;
+      top: 660px;
+      width: 560px;
+      height: 430px;
+      background: radial-gradient(circle at 45% 45%, rgba(214, 184, 132, 0.42), rgba(140, 106, 62, 0.24));
+      border: 2.5px solid rgba(255, 224, 163, 0.72);
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+      opacity: 0;
+      overflow: hidden;
+    }
+    .archival-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255,224,163,0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,224,163,0.18) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .archival-title {
+      position: absolute;
+      top: 14px;
+      left: 18px;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 22px;
+      color: #FFE4B5;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.85);
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(11,14,20,0.1) 28%, rgba(11,14,20,0.84) 94%);
+      pointer-events: none;
+    }
+
+    .header-banner {
+      position: absolute;
+      top: 130px;
+      left: 60px;
+      right: 60px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 48px;
+      line-height: 1.12;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow: 0 4px 18px rgba(0,0,0,0.92);
+    }
+    .header-banner .hl { color: #FFB800; }
+
+    /* Timeline HUD Bar */
+    .timeline-hud {
+      position: absolute;
+      top: 258px;
+      left: 90px;
+      width: 900px;
+      background: rgba(15, 20, 25, 0.9);
+      border: 1.5px solid rgba(255,255,255,0.18);
+      border-radius: 16px;
+      padding: 18px 28px;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.65);
+    }
+    .tl-track {
+      position: relative;
+      height: 6px;
+      background: rgba(255,255,255,0.16);
+      border-radius: 3px;
+      margin: 14px 20px 18px;
+    }
+    .tl-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #FFB800, #00E5FF, #30D158);
+      border-radius: 3px;
+    }
+    .tl-nodes {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .tl-node { color: #B0B7C3; padding: 4px 12px; border-radius: 8px; }
+    .tl-node.active { color: #0B0E14; background: #FFB800; }
+
+    .era-card {
+      position: absolute;
+      left: 100px;
+      right: 100px;
+      top: 1145px;
+      background: rgba(15, 20, 25, 0.92);
+      border: 2px solid rgba(255,255,255,0.22);
+      border-radius: 16px;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.75);
+      opacity: 0;
+    }
+    .era-year {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 42px;
+      font-weight: 700;
+      color: #FFB800;
+    }
+    .era-desc {
+      text-align: right;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 24px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+    .flag-pill {
+      display: inline-flex;
+      height: 18px;
+      width: 32px;
+      border-radius: 3px;
+      overflow: hidden;
+      vertical-align: middle;
+      margin-right: 10px;
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .esri-credit {
+      position: absolute;
+      right: 36px;
+      top: 1580px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      background: rgba(11,14,20,0.55);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-history" data-width="1080" data-height="1920">
+    <div id="map-stage">
+      <img class="sat" src="assets/maps/sat_mahe_corridor.jpg" alt="Mahe Historic Coast" />
+
+      <div id="archival-overlay">
+        <div class="archival-grid"></div>
+        <div class="archival-title">CÔTE DE MALABAR • MAHIÉ (1721)</div>
+      </div>
+
+      <svg id="map-svg" viewBox="0 0 1536 1536">
+        <circle id="fort-pin" cx="895" cy="835" r="14" fill="#FFB800" stroke="#FFFFFF" stroke-width="3" opacity="0" />
+        <g id="french-tag" opacity="0">
+          <rect x="780" y="725" width="250" height="44" rx="8" fill="rgba(11,14,20,0.92)" stroke="#00E5FF" stroke-width="2" />
+          <text x="905" y="754" text-anchor="middle" fill="#00E5FF" font-family="Montserrat, sans-serif" font-weight="900" font-size="19">FRENCH ENCLAVE</text>
+        </g>
+        <g id="india-tag" opacity="0">
+          <rect x="780" y="725" width="265" height="46" rx="8" fill="rgba(11,14,20,0.94)" stroke="#30D158" stroke-width="2.5" />
+          <text x="912" y="755" text-anchor="middle" fill="#30D158" font-family="Montserrat, sans-serif" font-weight="900" font-size="20">MERGED WITH INDIA</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="vignette" data-layout-ignore="true"></div>
+
+    <div class="header-banner" id="hist-title">
+      <span class="hl">300 YEARS</span> IN THE MAKING
+    </div>
+
+    <div class="timeline-hud">
+      <div class="tl-track"><div class="tl-fill" id="tl-fill"></div></div>
+      <div class="tl-nodes">
+        <span class="tl-node" id="node-1721">1721</span>
+        <span class="tl-node" id="node-1947">1947</span>
+        <span class="tl-node" id="node-1954">1954</span>
+      </div>
+    </div>
+
+    <div class="era-card" id="card-1721">
+      <div class="era-year">1721</div>
+      <div class="era-desc">
+        <span class="flag-pill"><span style="flex:1;background:#0055A4"></span><span style="flex:1;background:#FFF"></span><span style="flex:1;background:#EF4135"></span></span>
+        FRENCH SETTLEMENT
+      </div>
+    </div>
+
+    <div class="era-card" id="card-1947" style="border-color:#FF3B30;">
+      <div class="era-year" style="color:#FF3B30;">1947</div>
+      <div class="era-desc">INDIA FREE • MAHE STILL FRENCH</div>
+    </div>
+
+    <div class="era-card" id="card-1954" style="border-color:#30D158;">
+      <div class="era-year" style="color:#30D158;">1954</div>
+      <div class="era-desc">
+        <span class="flag-pill"><span style="flex:1;background:#FF9933"></span><span style="flex:1;background:#FFF"></span><span style="flex:1;background:#138808"></span></span>
+        JOINED INDIA (NOV 1)
+      </div>
+    </div>
+
+    <div class="esri-credit" data-layout-ignore="true">Esri, Maxar, Earthstar Geographics</div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      gsap.set("#map-stage", { scale: 1.45, x: 40, y: 80 });
+      gsap.set("#archival-overlay", { scale: 0.94, opacity: 0 });
+      gsap.set(".era-card", { y: 30, opacity: 0 });
+
+      // Continuous slow coastal orbit/push (0 -> 19.0s)
+      tl.to("#map-stage", { scale: 1.24, x: -30, y: 20, duration: 19.0, ease: "power1.inOut" }, 0);
+
+      // 1721 Beat at 4.33s (29.23s master)
+      tl.to("#tl-fill", { width: "16%", duration: 0.5, ease: "power2.out" }, 4.2);
+      tl.call(function () { document.getElementById("node-1721").classList.add("active"); }, null, 4.33);
+      tl.to("#archival-overlay", { scale: 1, opacity: 1, duration: 0.7, ease: "power3.out" }, 4.33);
+      tl.to("#fort-pin", { opacity: 1, duration: 0.3 }, 4.5);
+      tl.to("#french-tag", { opacity: 1, duration: 0.3 }, 4.6);
+      tl.to("#card-1721", { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.4)" }, 4.4);
+      tl.to("#card-1721", { y: -20, opacity: 0, duration: 0.25, ease: "power2.in" }, 8.1);
+
+      // 1947 Beat at 8.46s (33.36s master)
+      tl.to("#tl-fill", { width: "54%", duration: 0.6, ease: "power2.out" }, 8.4);
+      tl.call(function () {
+        document.getElementById("node-1721").classList.remove("active");
+        document.getElementById("node-1947").classList.add("active");
+      }, null, 8.46);
+      tl.to("#card-1947", { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.4)" }, 8.5);
+      tl.to("#card-1947", { y: -20, opacity: 0, duration: 0.25, ease: "power2.in" }, 14.2);
+
+      // 1954 Beat at 14.72s (39.62s master)
+      tl.to("#tl-fill", { width: "100%", duration: 0.6, ease: "power2.out" }, 14.6);
+      tl.call(function () {
+        document.getElementById("node-1947").classList.remove("active");
+        document.getElementById("node-1954").classList.add("active");
+      }, null, 14.72);
+      tl.to("#french-tag", { opacity: 0, duration: 0.25 }, 14.6);
+      tl.to("#archival-overlay", { opacity: 0.28, duration: 0.6 }, 14.7);
+      tl.to("#india-tag", { opacity: 1, duration: 0.35, ease: "back.out(1.5)" }, 14.85);
+      tl.to("#card-1954", { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.4)" }, 14.8);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-history"] = tl;
+    })();
+  </script>
+</template>

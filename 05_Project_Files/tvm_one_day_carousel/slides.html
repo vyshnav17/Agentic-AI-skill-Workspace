@@ -1,0 +1,1343 @@
+<!doctype html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+@font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+@font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+@font-face { font-family: 'TNJoy'; src: url('assets/fonts/RIT-tnjoy-extrabold.ttf') format('truetype'); font-weight: 800; }
+@font-face { font-family: 'AnekMal'; src: url('assets/fonts/AnekMalayalam.ttf') format('truetype'); font-weight: 100 900; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #000; font-family: 'Montserrat', 'AnekMal', sans-serif; color: #FFFFFF; }
+
+.slide {
+  width: 1080px;
+  height: 1350px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 54px 54px;
+  pointer-events: none;
+}
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, transparent 45%, rgba(6, 8, 12, 0.72) 100%);
+  pointer-events: none;
+}
+
+/* Top Bar */
+.top-bar {
+  position: absolute;
+  top: 38px;
+  left: 48px;
+  right: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+.brand-pill {
+  display: flex; align-items: center; gap: 11px;
+  background: rgba(11, 16, 22, 0.90);
+  border: 1.5px solid rgba(242, 165, 28, 0.65);
+  border-radius: 999px;
+  padding: 6px 20px 6px 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+}
+.brand-pill img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; }
+.brand-pill span { font-size: 21px; font-weight: 800; letter-spacing: 0.03em; }
+.brand-pill .hl { color: #F2A51C; }
+
+.time-pill {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(11, 16, 22, 0.90);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  padding: 8px 10px 8px 20px;
+  font-family: 'JetBrainsMono', monospace;
+  font-size: 19px; font-weight: 800; color: #FFFFFF;
+}
+.slide-badge {
+  background: #F2A51C;
+  color: #111111;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+/* Cover Slide (Slide 1) */
+.cover-hero {
+  position: absolute;
+  top: 118px;
+  left: 40px;
+  right: 40px;
+  text-align: center;
+  z-index: 8;
+}
+.cover-l1 {
+  font-family: 'TNJoy', 'AnekMal', sans-serif;
+  font-size: 62px;
+  line-height: 1.12;
+  color: #FFFFFF;
+  text-shadow: 0 8px 28px rgba(0,0,0,0.85);
+}
+.cover-box {
+  display: inline-block;
+  margin-top: 10px;
+  background: #F2A51C;
+  color: #111111;
+  font-family: 'TNJoy', 'AnekMal', sans-serif;
+  font-size: 84px;
+  line-height: 1.08;
+  padding: 12px 42px 16px;
+  border-radius: 22px;
+  box-shadow: 0 0 55px rgba(242, 165, 28, 0.55), 0 16px 38px rgba(0,0,0,0.6);
+}
+.cover-l3 {
+  margin-top: 12px;
+  font-family: 'TNJoy', 'AnekMal', sans-serif;
+  font-size: 54px;
+  color: #00E5FF;
+  text-shadow: 0 6px 22px rgba(0,0,0,0.9);
+}
+
+.cover-stage {
+  position: absolute;
+  top: 430px;
+  left: 0;
+  right: 0;
+  height: 580px;
+  z-index: 6;
+}
+.cover-tile {
+  position: absolute;
+  width: 310px;
+  background: #FFFFFF;
+  padding: 10px 10px 40px 10px;
+  border-radius: 16px;
+  box-shadow: 0 24px 55px rgba(0,0,0,0.75);
+  border: 3px solid #F2A51C;
+}
+.cover-tile img {
+  width: 100%; height: 265px; object-fit: cover; border-radius: 10px; display: block;
+}
+.cover-tile .tile-cap {
+  position: absolute; bottom: 8px; left: 0; right: 0; text-align: center;
+  font-family: 'JetBrainsMono', monospace; font-size: 16px; font-weight: 800; color: #0B0E14;
+}
+.cover-tile.left { left: 42px; top: 90px; transform: rotate(-6deg); z-index: 4; }
+.cover-tile.right { right: 42px; top: 70px; transform: rotate(6deg); z-index: 4; }
+
+.raja-rig { position: relative; }
+.raja-head { position: relative; z-index: 5; object-fit: contain; filter: drop-shadow(0 14px 26px rgba(0,0,0,0.6)); }
+.raja-body-svg { position: relative; z-index: 3; overflow: visible; }
+
+.cover-raja {
+  position: absolute;
+  left: 330px;
+  top: 10px;
+  width: 420px;
+  height: 560px;
+  z-index: 7;
+}
+.cover-raja .raja-head { width: 235px; height: 285px; margin-left: 92px; display: block; }
+.cover-raja .raja-body-svg { width: 350px; height: 390px; margin-left: 35px; margin-top: -42px; }
+
+/* Spot Slide Header */
+.spot-header {
+  position: absolute;
+  top: 106px;
+  left: 48px;
+  right: 48px;
+  z-index: 8;
+}
+.kicker {
+  display: inline-block;
+  font-family: 'JetBrainsMono', monospace;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 5px 16px;
+  border-radius: 999px;
+  border: 1.5px solid;
+  margin-bottom: 8px;
+}
+.spot-title-ml { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.spot-l1 {
+  font-family: 'TNJoy', 'AnekMal', sans-serif;
+  font-size: 46px;
+  line-height: 1.08;
+  color: #FFFFFF;
+  text-shadow: 0 6px 20px rgba(0,0,0,0.85);
+}
+.spot-box {
+  display: inline-block;
+  background: #F2A51C;
+  color: #111111;
+  font-family: 'TNJoy', 'AnekMal', sans-serif;
+  font-size: 54px;
+  line-height: 1.08;
+  padding: 7px 26px 10px;
+  border-radius: 16px;
+  box-shadow: 0 0 40px rgba(242, 165, 28, 0.40), 0 12px 28px rgba(0,0,0,0.55);
+}
+.en-sub {
+  margin-top: 8px;
+  font-family: 'JetBrainsMono', monospace;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #B0B7C3;
+}
+
+/* Spot Middle Stage */
+.spot-stage {
+  position: absolute;
+  top: 348px;
+  left: 48px;
+  right: 48px;
+  height: 610px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 6;
+}
+.left-col {
+  width: 575px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.polaroid-single {
+  width: 545px;
+  background: #FFFFFF;
+  padding: 10px 10px 38px 10px;
+  border-radius: 16px;
+  box-shadow: 0 22px 50px rgba(0,0,0,0.75);
+  position: relative;
+}
+.polaroid-single img {
+  width: 100%; height: 245px; object-fit: cover; border-radius: 10px; display: block;
+}
+.pol-cap {
+  position: absolute; bottom: 8px; left: 16px; right: 16px; text-align: center;
+  font-family: 'JetBrainsMono', monospace; font-size: 16px; font-weight: 800; color: #0B0E14;
+  letter-spacing: 0.04em;
+}
+
+.polaroid-stack {
+  position: relative;
+  width: 565px;
+  height: 368px;
+}
+.pol-card {
+  position: absolute;
+  background: #FFFFFF;
+  padding: 10px 10px 36px 10px;
+  border-radius: 14px;
+  box-shadow: 0 20px 48px rgba(0,0,0,0.78);
+}
+.pol-card img { width: 100%; object-fit: cover; border-radius: 8px; display: block; }
+.pol-top { width: 320px; top: 2px; left: 4px; z-index: 2; padding: 34px 10px 10px 10px; }
+.pol-top img { height: 210px; }
+.pol-cap-top { top: 7px; bottom: auto; }
+.pol-bot { width: 320px; top: 102px; right: 4px; z-index: 3; border: 3px solid #F2A51C; }
+.pol-bot img { height: 210px; }
+
+.chips-col { display: flex; flex-direction: column; gap: 9px; margin-top: 2px; }
+.info-chip {
+  background: rgba(15, 22, 30, 0.90);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 8px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+}
+.chip-k { font-family: 'JetBrainsMono', monospace; font-size: 14px; font-weight: 800; letter-spacing: 0.08em; }
+.chip-v { font-family: 'AnekMal', sans-serif; font-size: 21px; font-weight: 700; color: #FFFFFF; line-height: 1.24; }
+
+.right-col { width: 380px; height: 590px; position: relative; }
+.spot-raja {
+  position: absolute;
+  right: -10px;
+  top: 28px;
+  width: 390px;
+  height: 550px;
+}
+.spot-raja .raja-head { width: 225px; height: 274px; margin-left: 82px; display: block; }
+.spot-raja .raja-body-svg { width: 355px; height: 400px; margin-left: 18px; margin-top: -42px; }
+
+/* Speech Guide Bubble */
+.speech-box {
+  position: absolute;
+  bottom: 116px;
+  left: 48px;
+  right: 48px;
+  background: rgba(13, 22, 26, 0.94);
+  border: 2.5px solid #F2A51C;
+  border-radius: 22px;
+  padding: 20px 26px 20px;
+  box-shadow: 0 18px 44px rgba(0,0,0,0.72), 0 0 28px rgba(242, 165, 28, 0.18);
+  z-index: 9;
+}
+.speech-tail {
+  position: absolute;
+  top: -16px;
+  right: 145px;
+  width: 28px;
+  height: 28px;
+  background: #0D161A;
+  border-left: 2.5px solid #F2A51C;
+  border-top: 2.5px solid #F2A51C;
+  transform: rotate(45deg);
+}
+.speech-cover { bottom: 116px; }
+.speech-tag {
+  display: inline-block;
+  background: #F2A51C;
+  color: #111111;
+  font-family: 'JetBrainsMono', monospace;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+.speech-txt {
+  font-family: 'AnekMal', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: #FFFFFF;
+}
+
+/* Bottom Pill */
+.bottom-pill {
+  position: absolute;
+  bottom: 36px;
+  left: 48px;
+  right: 48px;
+  background: rgba(11, 16, 22, 0.94);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  padding: 15px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+  z-index: 9;
+}
+.b-dot { color: rgba(255,255,255,0.3); }
+
+/* Slide 10 Summary */
+.summary-header .spot-title-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.summary-grid {
+  position: absolute;
+  top: 270px;
+  left: 48px;
+  right: 48px;
+  height: 700px;
+  display: flex;
+  gap: 24px;
+  z-index: 6;
+}
+.tl-card {
+  width: 615px;
+  background: rgba(12, 18, 25, 0.90);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+.tl-spine {
+  position: absolute;
+  left: 168px;
+  top: 42px;
+  bottom: 42px;
+  width: 3px;
+  background: linear-gradient(180deg, #FFB800, #00E5FF, #FF6B35, #30D158);
+  opacity: 0.55;
+}
+.tl-row { display: flex; align-items: center; gap: 14px; position: relative; z-index: 2; }
+.tl-time {
+  width: 130px;
+  text-align: center;
+  font-family: 'JetBrainsMono', monospace;
+  font-size: 18px;
+  font-weight: 800;
+  background: rgba(0,0,0,0.5);
+  border: 1.5px solid;
+  border-radius: 8px;
+  padding: 6px 4px;
+  flex-shrink: 0;
+}
+.tl-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; border: 2px solid #0B0E14; }
+.tl-place { font-family: 'AnekMal', sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF; line-height: 1.2; }
+
+.summary-right { flex: 1; display: flex; flex-direction: column; gap: 14px; position: relative; }
+.budget-card {
+  background: rgba(15, 22, 30, 0.92);
+  border: 2px solid #FFB800;
+  border-radius: 16px;
+  padding: 14px 18px;
+}
+.bk { font-family: 'JetBrainsMono', monospace; font-size: 14px; font-weight: 800; color: #FFB800; }
+.bv { font-family: 'Montserrat', sans-serif; font-size: 30px; font-weight: 900; color: #FFFFFF; margin-top: 2px; }
+.bn { font-size: 15px; color: #B0B7C3; margin-top: 2px; }
+
+.alert-card {
+  background: rgba(36, 12, 14, 0.92);
+  border: 2px solid #FF3B30;
+  border-radius: 16px;
+  padding: 12px 18px;
+}
+.ak { font-family: 'JetBrainsMono', monospace; font-size: 15px; font-weight: 900; color: #FF3B30; }
+.av { font-family: 'AnekMal', sans-serif; font-size: 20px; font-weight: 700; color: #FFFFFF; margin-top: 3px; line-height: 1.25; }
+
+.summary-raja { width: 340px; height: 420px; margin-left: 10px; margin-top: -10px; }
+.summary-raja .raja-head { width: 185px; height: 225px; margin-left: 78px; display: block; }
+.summary-raja .raja-body-svg { width: 300px; height: 340px; margin-left: 20px; margin-top: -45px; }
+</style>
+</head>
+<body>
+  
+    <div id="slide-01" class="slide" style="background: radial-gradient(circle at 52% 44%, rgba(242, 165, 28, 0.28) 0%, #041E16 68%), #0B0E14;">
+      <div class="grid-overlay"></div>
+      <div class="vignette"></div>
+      
+    <div class="top-bar">
+      <div class="brand-pill">
+        <img src="assets/images/insta_dp.png" alt="@keralainframes" />
+        <span>@<span class="hl">keralainframes</span></span>
+      </div>
+      <div class="time-pill">
+        <span>05:30 AM → 10:30 PM</span>
+        <span class="slide-badge">01/10</span>
+      </div>
+    </div>
+    
+      
+        <div class="cover-hero">
+          <div class="cover-l1">ഒറ്റ ദിവസം കൊണ്ട്</div>
+          <div class="cover-box">തിരുവനന്തപുരം</div>
+          <div class="cover-l3">ഫുൾ എക്സ്പ്ലോർ ചെയ്യാം!</div>
+        </div>
+
+        <div class="cover-stage">
+          <div class="cover-tile left">
+            <img src="assets/photos/padmanabhaswamy.jpg" alt="" />
+            <div class="tile-cap">05:30 AM • EAST FORT</div>
+          </div>
+          <div class="cover-tile right">
+            <img src="assets/photos/kovalam_sunset.jpg" alt="" />
+            <div class="tile-cap">05:30 PM • KOVALAM</div>
+          </div>
+          <div class="raja-rig cover-raja">
+            <img class="raja-head" src="assets/images/raja_head.png" alt="Bellari Raja" />
+            <svg class="raja-body-svg" viewBox="0 0 420 475">
+      <g id="legs">
+        <path d="M 182 236 L 146 340 L 122 436" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <ellipse cx="106" cy="442" rx="32" ry="13" fill="#111111"/>
+        <path d="M 238 236 L 274 338 L 294 438" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <ellipse cx="312" cy="444" rx="32" ry="13" fill="#111111"/>
+      </g>
+    
+          <path d="M 286 112 L 352 96 L 392 78" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="394" cy="76" r="22" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+        
+      <g id="torso">
+        <path d="M 135 50 Q 150 28 180 24 Q 210 44 240 24 Q 270 28 285 50 L 310 110 L 272 124 L 266 238 Q 210 250 154 238 L 148 124 L 110 110 Z"
+              fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M 174 34 Q 210 92 246 34" stroke="#F2A51C" stroke-width="8" fill="none" stroke-linecap="round"/>
+      </g>
+    
+          <path d="M 134 112 L 82 162 L 142 204" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="146" cy="206" r="21" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+        </svg>
+          </div>
+        </div>
+
+        <div class="speech-box speech-cover">
+          <div class="speech-tag">BELLARI RAJA • TVM GUIDE</div>
+          <div class="speech-txt">മച്ചാനെ! ഫുഡ്, ഹെറിറ്റേജ്, ബീച്ച്, നൈറ്റ് വൈബ് — 8 സ്പോട്ട്സ്, കിളി പോവുന്ന 1-ഡേ റൂട്ട്! SWIPE ➔</div>
+        </div>
+        <div class="bottom-pill"><span style="color:#FFB800;">FOOD & CULTURE</span><span class="b-dot">•</span><span style="color:#00E5FF;">HERITAGE & ICONIC</span><span class="b-dot">•</span><span style="color:#30D158;">SWIPE 01/10 →</span></div>
+        
+    </div>
+    
+
+    <div id="slide-02" class="slide" style="background: radial-gradient(circle at 52% 44%, rgba(242, 165, 28, 0.28) 0%, #041E16 68%), #0B0E14;">
+      <div class="grid-overlay"></div>
+      <div class="vignette"></div>
+      
+    <div class="top-bar">
+      <div class="brand-pill">
+        <img src="assets/images/insta_dp.png" alt="@keralainframes" />
+        <span>@<span class="hl">keralainframes</span></span>
+      </div>
+      <div class="time-pill">
+        <span>05:30 AM – 07:30 AM</span>
+        <span class="slide-badge">02/10</span>
+      </div>
+    </div>
+    
+      
+        <div class="spot-header">
+          <div class="kicker" style="color:#FFB800; border-color:#FFB80066; background:#FFB8001F;">STOP 01 • HERITAGE & SOUL</div>
+          <div class="spot-title-ml">
+            <div class="spot-l1">ശ്രീ പത്മനാഭസ്വാമി</div>
+            <div class="spot-box">ക്ഷേത്രം & പത്മതീർത്ഥം</div>
+          </div>
+          <div class="en-sub">SREE PADMANABHASWAMY TEMPLE • EAST FORT</div>
+        </div>
+
+        <div class="spot-stage">
+          <div class="left-col">
+            
+        <div class="polaroid-single" style="transform: rotate(-2.2deg);">
+          <img src="assets/photos/padmanabhaswamy.jpg" style="object-position:center 20%;" alt="" />
+          <div class="pol-cap">GOLDEN GOPURAM AT DAWN</div>
+        </div>
+        
+            <div class="chips-col">
+              
+        <div class="info-chip" style="border-left: 6px solid #FFB800;">
+          <span class="chip-k" style="color:#FFB800;">TIMING</span>
+          <span class="chip-v">പ്രഭാത ദർശനം • 05:30 AM – 07:30 AM</span>
+        </div>
+        
+
+        <div class="info-chip" style="border-left: 6px solid #00E5FF;">
+          <span class="chip-k" style="color:#00E5FF;">DRESS CODE</span>
+          <span class="chip-v">മുണ്ടും നേര്യതും / സാരി (നിർബന്ധം)</span>
+        </div>
+        
+
+        <div class="info-chip" style="border-left: 6px solid #30D158;">
+          <span class="chip-k" style="color:#30D158;">EMOTION</span>
+          <span class="chip-v">ഉദയസൂര്യനിലെ ഗോപുരവും ശാന്തതയും</span>
+        </div>
+        
+            </div>
+          </div>
+          <div class="right-col">
+            <div class="raja-rig spot-raja">
+              <img class="raja-head" src="assets/images/raja_head.png" alt="Bellari Raja" />
+              <svg class="raja-body-svg" viewBox="0 0 420 475">
+      <g id="legs">
+        <path d="M 180 236 L 164 345 L 156 440" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <ellipse cx="140" cy="446" rx="32" ry="13" fill="#111111"/>
+        <path d="M 240 236 L 258 345 L 266 440" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <ellipse cx="282" cy="446" rx="32" ry="13" fill="#111111"/>
+      </g>
+    
+      <g id="torso">
+        <path d="M 135 50 Q 150 28 180 24 Q 210 44 240 24 Q 270 28 285 50 L 310 110 L 272 124 L 266 238 Q 210 250 154 238 L 148 124 L 110 110 Z"
+              fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M 174 34 Q 210 92 246 34" stroke="#F2A51C" stroke-width="8" fill="none" stroke-linecap="round"/>
+      </g>
+    
+          <!-- Folded hands in front of chest -->
+          <path d="M 134 114 L 116 178 L 194 152" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M 286 114 L 304 178 L 226 152" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M 210 100 Q 232 126 225 158 L 195 158 Q 188 126 210 100 Z" fill="#E8B89A" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+        </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="speech-box">
+          <div class="speech-tail"></div>
+          <div class="speech-tag">BELLARI RAJA GUIDE</div>
+          <div class="speech-txt">രാവിലെ തന്നെ എത്തണം കേട്ടോ! തിരക്കില്ലാത്ത പ്രഭാത ദർശനവും പത്മതീർത്ഥക്കുളക്കരയിലെ ആ വൈബും — വേറെ ലെവൽ!</div>
+        </div>
+        <div class="bottom-pill"><span style="color:#FFB800;">EAST FORT</span><span class="b-dot">•</span><span style="color:#FFFFFF;">CENTURIES OLD</span><span class="b-dot">•</span><span style="color:#30D158;">SWIPE 02/10 →</span></div>
+        
+    </div>
+    
+
+    <div id="slide-03" class="slide" style="background: radial-gradient(circle at 52% 44%, rgba(48, 209, 88, 0.22) 0%, #061A1E 68%), #0B0E14;">
+      <div class="grid-overlay"></div>
+      <div class="vignette"></div>
+      
+    <div class="top-bar">
+      <div class="brand-pill">
+        <img src="assets/images/insta_dp.png" alt="@keralainframes" />
+        <span>@<span class="hl">keralainframes</span></span>
+      </div>
+      <div class="time-pill">
+        <span>07:45 AM – 09:15 AM</span>
+        <span class="slide-badge">03/10</span>
+      </div>
+    </div>
+    
+      
+        <div class="spot-header">
+          <div class="kicker" style="color:#30D158; border-color:#30D15866; background:#30D1581F;">STOP 02 • BREAKFAST & CULTURE</div>
+          <div class="spot-title-ml">
+            <div class="spot-l1">ഈസ്റ്റ് ഫോർട്ട് ചായ &</div>
+            <div class="spot-box">പുട്ട്-കടല + ചാല</div>
+          </div>
+          <div class="en-sub">AGRAHARAM FILTER COFFEE • CHALAI MARKET WALK</div>
+        </div>
+
+        <div class="spot-stage">
+          <div class="left-col">
+            
+        <div class="polaroid-stack">
+          <div class="pol-card pol-top" style="transform: rotate(-3.5deg);">
+            <div class="pol-cap pol-cap-top">STEAMING PUTTU & KADALA</div>
+            <img src="assets/photos/puttu_kadala.jpg" alt="" />
+          </div>
+          <div class="pol-card pol-bot" style="transform: rotate(3.2deg);">
+            <img src="assets/photos/filter_coffee.jpg" alt="" />
+            <div class="pol-cap">STEEL TUMBLER COFFEE</div>
+          </div>
+        </div>
+        
+            <div class="chips-col">
+              
+        <div class="info-chip" style="border-left: 6px solid #FFB800;">
+          <span class="chip-k" style="color:#FFB800;">MUST TRY</span>
+          <span class="chip-v">ആവി പറക്കുന്ന പുട്ട്-കടല / ചൂട് ദോശ</span>
+        </div>
+        
+
+        <div class="info-chip" style="border-left: 6px solid #00E5FF;">
+          <span class="chip-k" style="color:#00E5FF;">WALK</span>
+          <span class="chip-v">200+ വർഷം പഴക്കമുള്ള ചാല മാർക്കറ്റ്</span>
+        </div>
+        
+            </div>
+          </div>
+          <div class="right-col">
+            <div class="raja-rig spot-raja">
+              <img class="raja-head" src="assets/images/raja_head.png" alt="Bellari Raja" />
+              <svg class="raja-body-svg" viewBox="0 0 420 475">
+      <g id="legs">
+        <path d="M 180 236 L 164 345 L 156 440" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <ellipse cx="140" cy="446" rx="32" ry="13" fill="#111111"/>
+        <path d="M 240 236 L 258 345 L 266 440" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <ellipse cx="282" cy="446" rx="32" ry="13" fill="#111111"/>
+      </g>
+    
+          <path d="M 134 114 L 72 104 L 34 86" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="32" cy="84" r="21" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          <path d="M 286 114 L 338 158 L 368 118" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="368" cy="122" r="20" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          <rect x="352" y="72" width="32" height="36" rx="4" fill="#CBD5E1" stroke="#111111" stroke-width="4"/>
+          <ellipse cx="368" cy="110" rx="24" ry="8" fill="#94A3B8" stroke="#111111" stroke-width="4"/>
+          <path d="M 360 62 Q 354 48 364 36 M 374 62 Q 380 48 370 36" stroke="#FFB800" stroke-width="4" fill="none" stroke-linecap="round"/>
+        
+      <g id="torso">
+        <path d="M 135 50 Q 150 28 180 24 Q 210 44 240 24 Q 270 28 285 50 L 310 110 L 272 124 L 266 238 Q 210 250 154 238 L 148 124 L 110 110 Z"
+              fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M 174 34 Q 210 92 246 34" stroke="#F2A51C" stroke-width="8" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="speech-box">
+          <div class="speech-tail"></div>
+          <div class="speech-tag">BELLARI RAJA GUIDE</div>
+          <div class="speech-txt">ദർശനം കഴിഞ്ഞാൽ നേരെ ഫോർട്ട് സ്ട്രീറ്റിലേക്ക്! ഒരു പ്ലേറ്റ് പുട്ടും കടലയും പിന്നെ കടുപ്പത്തിലൊരു ഫിൽറ്റർ കോഫിയും!</div>
+        </div>
+        <div class="bottom-pill"><span style="color:#FFB800;">MORNING FOOD</span><span class="b-dot">•</span><span style="color:#00E5FF;">CHALAI BAZAAR</span><span class="b-dot">•</span><span style="color:#30D158;">SWIPE 03/10 →</span></div>
+        
+    </div>
+    
+
+    <div id="slide-04" class="slide" style="background: radial-gradient(circle at 52% 44%, rgba(48, 209, 88, 0.22) 0%, #061A1E 68%), #0B0E14;">
+      <div class="grid-overlay"></div>
+      <div class="vignette"></div>
+      
+    <div class="top-bar">
+      <div class="brand-pill">
+        <img src="assets/images/insta_dp.png" alt="@keralainframes" />
+        <span>@<span class="hl">keralainframes</span></span>
+      </div>
+      <div class="time-pill">
+        <span>09:30 AM – 12:00 PM</span>
+        <span class="slide-badge">04/10</span>
+      </div>
+    </div>
+    
+      
+        <div class="spot-header">
+          <div class="kicker" style="color:#00E5FF; border-color:#00E5FF66; background:#00E5FF1F;">STOP 03 • ROYAL HERITAGE & ART</div>
+          <div class="spot-title-ml">
+            <div class="spot-l1">കുതിരമാളിക &</div>
+            <div class="spot-box">നേപ്പിയർ മ്യൂസിയം</div>
+          </div>
+          <div class="en-sub">KUTHIRAMALIKA PALACE • SREE CHITRA ART GALLERY</div>
+        </div>
+
+        <div class="spot-stage">
+          <div class="left-col">
+            
+        <div class="polaroid-stack">
+          <div class="pol-card pol-top" style="transform: rotate(-3deg);">
+            <div class="pol-cap pol-cap-top">NAPIER MUSEUM (1880)</div>
+            <img src="assets/photos/napier_museum.jpg" alt="" />
+          </div>
+          <div class="pol-card pol-bot" style="transform: rotate(3deg);">
+            <img src="assets/photos/kuthiramalika.jpg" alt="" />
+            <div class="pol-cap">122 WOODEN HORSES</div>
+          </div>
+        </div>
+        
+            <div class="chips-col">
+              
+        <div class="info-chip" style="border-left: 6px solid #FFB800;">
+          <span class="chip-k" style="color:#FFB800;">HIGHLIGHT</span>
+          <span class="chip-v">രാജാ രവിവർമ്മയുടെ ഒറിജിനൽ ചിത്രങ്ങൾ!</span>
+        </div>
+        
+
+        <div class="info-chip" style="border-left: 6px solid #FF3B30;">
+          <span class="chip-k" style="color:#FF3B30;">ALERT</span>
+          <span class="chip-v">ശ്രദ്ധിക്കണേ: തിങ്കളാഴ്ച മ്യൂസിയം CLOSED!</span>
+        </div>
+        
+            </div>
+          </div>
+          <div class="right-col">
+            <div class="raja-rig spot-raja">
+              <img class="raja-head" src="assets/images/raja_head.png" alt="Bellari Raja" />
+              <svg class="raja-body-svg" viewBox="0 0 420 475">
+      <g id="legs">
+        <path d="M 180 236 L 164 345 L 156 440" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <ellipse cx="140" cy="446" rx="32" ry="13" fill="#111111"/>
+        <path d="M 240 236 L 258 345 L 266 440" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <ellipse cx="282" cy="446" rx="32" ry="13" fill="#111111"/>
+      </g>
+    
+          <path d="M 134 114 L 68 82 L 38 36" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="36" cy="34" r="21" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+        
+      <g id="torso">
+        <path d="M 135 50 Q 150 28 180 24 Q 210 44 240 24 Q 270 28 285 50 L 310 110 L 272 124 L 266 238 Q 210 250 154 238 L 148 124 L 110 110 Z"
+              fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M 174 34 Q 210 92 246 34" stroke="#F2A51C" stroke-width="8" fill="none" stroke-linecap="round"/>
+      </g>
+    
+          <path d="M 286 114 L 330 144 L 266 36" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="262" cy="30" r="20" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+        </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="speech-box">
+          <div class="speech-tail"></div>
+          <div class="speech-tag">BELLARI RAJA GUIDE</div>
+          <div class="speech-txt">ചാല വഴി നേരെ കുതിരമാളികയും നേപ്പിയറും! 122 തടിയിലുണ്ടാക്കിയ കുതിരകളും രവിവർമ്മ പെയിന്റിംഗുകളും മിസ്സാക്കല്ലേ!</div>
+        </div>
+        <div class="bottom-pill"><span style="color:#00E5FF;">ART & PALACE</span><span class="b-dot">•</span><span style="color:#FF3B30;">MON CLOSED</span><span class="b-dot">•</span><span style="color:#30D158;">SWIPE 04/10 →</span></div>
+        
+    </div>
+    
+
+    <div id="slide-05" class="slide" style="background: radial-gradient(circle at 52% 44%, rgba(255, 184, 0, 0.26) 0%, #141208 68%), #0B0E14;">
+      <div class="grid-overlay"></div>
+      <div class="vignette"></div>
+      
+    <div class="top-bar">
+      <div class="brand-pill">
+        <img src="assets/images/insta_dp.png" alt="@keralainframes" />
+        <span>@<span class="hl">keralainframes</span></span>
+      </div>
+      <div class="time-pill">
+        <span>12:30 PM – 02:00 PM</span>
+        <span class="slide-badge">05/10</span>
+      </div>
+    </div>
+    
+      
+        <div class="spot-header">
+          <div class="kicker" style="color:#FFB800; border-color:#FFB80066; background:#FFB8001F;">STOP 04 • ICONIC TVM FOOD</div>
+          <div class="spot-title-ml">
+            <div class="spot-l1">തിരുവനന്തപുരം സദ്യ:</div>
+            <div class="spot-box">ബോളി + പാൽപ്പായസം</div>
+          </div>
+          <div class="en-sub">TRAVANCORE SADYA • THE LEGENDARY MIX</div>
+        </div>
+
+        <div class="spot-stage">
+          <div class="left-col">
+            
+        <div class="polaroid-stack">
+          <div class="pol-card pol-top" style="transform: rotate(-3.2deg);">
+            <div class="pol-cap pol-cap-top">BOLI + PAALPAYASAM MIX!</div>
+            <img src="assets/photos/boli_payasam.jpg" alt="" />
+          </div>
+          <div class="pol-card pol-bot" style="transform: rotate(2.8deg);">
+            <img src="assets/photos/sadya_full.jpg" alt="" />
+            <div class="pol-cap">24+ ITEM BANANA LEAF</div>
+          </div>
+        </div>
+        
+            <div class="chips-col">
+              
+        <div class="info-chip" style="border-left: 6px solid #FFB800;">
+          <span class="chip-k" style="color:#FFB800;">THE MAGIC</span>
+          <span class="chip-v">ചൂട് പാൽപ്പായസത്തിൽ മധുരമുള്ള ബോളി!</span>
+        </div>
+        
+
+        <div class="info-chip" style="border-left: 6px solid #30D158;">
+          <span class="chip-k" style="color:#30D158;">PRO TIP</span>
+          <span class="chip-v">1:00 PM-ന് മുന്നേ എത്തുക, ഇല്ലേൽ നീണ്ട ക്യൂ!</span>
+        </div>
+        
+            </div>
+          </div>
+          <div class="right-col">
+            <div class="raja-rig spot-raja">
+              <img class="raja-head" src="assets/images/raja_head.png" alt="Bellari Raja" />
+              <svg class="raja-body-svg" viewBox="0 0 420 475">
+      <g id="legs">
+        <path d="M 182 236 L 146 340 L 122 436" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <ellipse cx="106" cy="442" rx="32" ry="13" fill="#111111"/>
+        <path d="M 238 236 L 274 338 L 294 438" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <ellipse cx="312" cy="444" rx="32" ry="13" fill="#111111"/>
+      </g>
+    
+          <path d="M 134 114 L 74 90 L 42 36" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="40" cy="32" r="22" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          <path d="M 286 114 L 346 90 L 378 36" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="380" cy="32" r="22" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+        
+      <g id="torso">
+        <path d="M 135 50 Q 150 28 180 24 Q 210 44 240 24 Q 270 28 285 50 L 310 110 L 272 124 L 266 238 Q 210 250 154 238 L 148 124 L 110 110 Z"
+              fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M 174 34 Q 210 92 246 34" stroke="#F2A51C" stroke-width="8" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="speech-box">
+          <div class="speech-tail"></div>
+          <div class="speech-tag">BELLARI RAJA GUIDE</div>
+          <div class="speech-txt">ബാക്കി കേരളക്കാർക്ക് ഇതൊരു ഷോക്ക് ആവും — പക്ഷേ പാൽപ്പായസവും ബോളിയും മിക്സ് ആക്കാത്ത TVM ട്രിപ്പ് ഇല്ല മച്ചാനെ!</div>
+        </div>
+        <div class="bottom-pill"><span style="color:#FFB800;">LUNCH TIME</span><span class="b-dot">•</span><span style="color:#00E5FF;">MUST TRY COMBO</span><span class="b-dot">•</span><span style="color:#30D158;">SWIPE 05/10 →</span></div>
+        
+    </div>
+    
+
+    <div id="slide-06" class="slide" style="background: radial-gradient(circle at 52% 44%, rgba(0, 229, 255, 0.24) 0%, #061420 68%), #0B0E14;">
+      <div class="grid-overlay"></div>
+      <div class="vignette"></div>
+      
+    <div class="top-bar">
+      <div class="brand-pill">
+        <img src="assets/images/insta_dp.png" alt="@keralainframes" />
+        <span>@<span class="hl">keralainframes</span></span>
+      </div>
+      <div class="time-pill">
+        <span>02:30 PM – 04:30 PM</span>
+        <span class="slide-badge">06/10</span>
+      </div>
+    </div>
+    
+      
+        <div class="spot-header">
+          <div class="kicker" style="color:#00E5FF; border-color:#00E5FF66; background:#00E5FF1F;">STOP 05 • ICONIC COASTAL VIEW</div>
+          <div class="spot-title-ml">
+            <div class="spot-l1">കടൽക്കരയിലെ വിസ്മയം</div>
+            <div class="spot-box">ആഴിമല ശിവ പ്രതിമ</div>
+          </div>
+          <div class="en-sub">AZHIMALA CLIFF SHIVA STATUE • 58 FT TALL</div>
+        </div>
+
+        <div class="spot-stage">
+          <div class="left-col">
+            
+        <div class="polaroid-single" style="transform: rotate(-2.2deg);">
+          <img src="assets/photos/azhimala_shiva.jpg" style="object-position:center 18%;" alt="" />
+          <div class="pol-cap">58-FT GANGADHARESHWARA</div>
+        </div>
+        
+            <div class="chips-col">
+              
+        <div class="info-chip" style="border-left: 6px solid #00E5FF;">
+          <span class="chip-k" style="color:#00E5FF;">ICONIC</span>
+          <span class="chip-v">അറബിക്കടലിന് അഭിമുഖമായി 58 അടി പ്രതിമ</span>
+        </div>
+        
+
+        <div class="info-chip" style="border-left: 6px solid #FFB800;">
+          <span class="chip-k" style="color:#FFB800;">COASTAL ROUTE</span>
+          <span class="chip-v">വിഴിഞ്ഞം വഴി കോവളത്തേക്ക് കിടിലൻ ഡ്രൈവ്</span>
+        </div>
+        
+
+        <div class="info-chip" style="border-left: 6px solid #30D158;">
+          <span class="chip-k" style="color:#30D158;">CAMERA TIP</span>
+          <span class="chip-v">തിരമാല അടിക്കുന്ന പാറക്കെട്ട് ഫ്രെയിം!</span>
+        </div>
+        
+            </div>
+          </div>
+          <div class="right-col">
+            <div class="raja-rig spot-raja">
+              <img class="raja-head" src="assets/images/raja_head.png" alt="Bellari Raja" />
+              <svg class="raja-body-svg" viewBox="0 0 420 475">
+      <g id="legs">
+        <path d="M 182 236 L 146 340 L 122 436" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <ellipse cx="106" cy="442" rx="32" ry="13" fill="#111111"/>
+        <path d="M 238 236 L 274 338 L 294 438" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <ellipse cx="312" cy="444" rx="32" ry="13" fill="#111111"/>
+      </g>
+    
+          <path d="M 134 114 L 64 116 L 24 96" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="24" cy="94" r="21" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+        
+      <g id="torso">
+        <path d="M 135 50 Q 150 28 180 24 Q 210 44 240 24 Q 270 28 285 50 L 310 110 L 272 124 L 266 238 Q 210 250 154 238 L 148 124 L 110 110 Z"
+              fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M 174 34 Q 210 92 246 34" stroke="#F2A51C" stroke-width="8" fill="none" stroke-linecap="round"/>
+      </g>
+    
+          <path d="M 286 114 L 332 162 L 284 214" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="280" cy="216" r="20" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+        </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="speech-box">
+          <div class="speech-tail"></div>
+          <div class="speech-tag">BELLARI RAJA GUIDE</div>
+          <div class="speech-txt">ലഞ്ച് കഴിഞ്ഞ് സൗത്തിലേക്ക് വിട്ടാൽ കടലിന് മേലെ തലയുയർത്തി നിൽക്കുന്ന ആഴിമല ശിവൻ! കാറ്റും തിരയും കിളി പോവുന്ന വ്യൂ!</div>
+        </div>
+        <div class="bottom-pill"><span style="color:#00E5FF;">SOUTH COAST</span><span class="b-dot">•</span><span style="color:#FFB800;">58 FT STATUE</span><span class="b-dot">•</span><span style="color:#30D158;">SWIPE 06/10 →</span></div>
+        
+    </div>
+    
+
+    <div id="slide-07" class="slide" style="background: radial-gradient(circle at 52% 44%, rgba(255, 107, 53, 0.30) 0%, #1C0F0B 68%), #0B0E14;">
+      <div class="grid-overlay"></div>
+      <div class="vignette"></div>
+      
+    <div class="top-bar">
+      <div class="brand-pill">
+        <img src="assets/images/insta_dp.png" alt="@keralainframes" />
+        <span>@<span class="hl">keralainframes</span></span>
+      </div>
+      <div class="time-pill">
+        <span>05:00 PM – 06:30 PM</span>
+        <span class="slide-badge">07/10</span>
+      </div>
+    </div>
+    
+      
+        <div class="spot-header">
+          <div class="kicker" style="color:#FFB800; border-color:#FFB80066; background:#FFB8001F;">STOP 06 • SUNSET & EMOTION</div>
+          <div class="spot-title-ml">
+            <div class="spot-l1">ഗോൾഡൻ അവർ വൈബ്:</div>
+            <div class="spot-box">കോവളം ലൈറ്റ്‌ഹൗസ്</div>
+          </div>
+          <div class="en-sub">KOVALAM LIGHTHOUSE BEACH • ARABIAN SEA</div>
+        </div>
+
+        <div class="spot-stage">
+          <div class="left-col">
+            
+        <div class="polaroid-single" style="transform: rotate(-2.5deg);">
+          <img src="assets/photos/kovalam_sunset.jpg" style="object-position:center center;" alt="" />
+          <div class="pol-cap">GOLDEN HOUR AT KOVALAM</div>
+        </div>
+        
+            <div class="chips-col">
+              
+        <div class="info-chip" style="border-left: 6px solid #FFB800;">
+          <span class="chip-k" style="color:#FFB800;">VIEWPOINT</span>
+          <span class="chip-v">ചുവപ്പും വെളുപ്പും ലൈറ്റ്‌ഹൗസ് ടോപ്പ് വ്യൂ</span>
+        </div>
+        
+
+        <div class="info-chip" style="border-left: 6px solid #FF6B35;">
+          <span class="chip-k" style="color:#FF6B35;">SUNSET</span>
+          <span class="chip-v">05:30 PM – 06:20 PM (ഗോൾഡൻ അവർ!)</span>
+        </div>
+        
+
+        <div class="info-chip" style="border-left: 6px solid #00E5FF;">
+          <span class="chip-k" style="color:#00E5FF;">VIBE</span>
+          <span class="chip-v">കടൽക്കാറ്റും തിരമാലയും — പ്യുവർ റിലാക്സ്</span>
+        </div>
+        
+            </div>
+          </div>
+          <div class="right-col">
+            <div class="raja-rig spot-raja">
+              <img class="raja-head" src="assets/images/raja_head.png" alt="Bellari Raja" />
+              <svg class="raja-body-svg" viewBox="0 0 420 475">
+      <g id="legs">
+        <path d="M 180 236 L 164 345 L 156 440" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <ellipse cx="140" cy="446" rx="32" ry="13" fill="#111111"/>
+        <path d="M 240 236 L 258 345 L 266 440" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <ellipse cx="282" cy="446" rx="32" ry="13" fill="#111111"/>
+      </g>
+    
+      <g id="torso">
+        <path d="M 135 50 Q 150 28 180 24 Q 210 44 240 24 Q 270 28 285 50 L 310 110 L 272 124 L 266 238 Q 210 250 154 238 L 148 124 L 110 110 Z"
+              fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M 174 34 Q 210 92 246 34" stroke="#F2A51C" stroke-width="8" fill="none" stroke-linecap="round"/>
+      </g>
+    
+          <!-- Holding retro camera in front of chest -->
+          <path d="M 134 114 L 78 148 L 136 132" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M 286 114 L 332 148 L 274 132" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <rect x="148" y="96" width="124" height="76" rx="14" fill="#1E293B" stroke="#F2A51C" stroke-width="5"/>
+          <rect x="184" y="84" width="44" height="14" rx="5" fill="#F2A51C"/>
+          <circle cx="210" cy="134" r="24" fill="#0B0E14" stroke="#00E5FF" stroke-width="5"/>
+          <circle cx="210" cy="134" r="10" fill="#00E5FF"/>
+          <circle cx="142" cy="134" r="19" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          <circle cx="278" cy="134" r="19" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+        </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="speech-box">
+          <div class="speech-tail"></div>
+          <div class="speech-tag">BELLARI RAJA GUIDE</div>
+          <div class="speech-txt">സന്ധ്യയ്ക്ക് നേരെ കോവളത്തേക്ക്! ലൈറ്റ്‌ഹൗസിന് മുകളിലത്തെ ആ 360° സൺസെറ്റ് കണ്ടാൽ മച്ചാനെ, തിരിച്ചു പോവാൻ തോന്നില്ല!</div>
+        </div>
+        <div class="bottom-pill"><span style="color:#FFB800;">GOLDEN HOUR</span><span class="b-dot">•</span><span style="color:#00E5FF;">360° VIEW</span><span class="b-dot">•</span><span style="color:#30D158;">SWIPE 07/10 →</span></div>
+        
+    </div>
+    
+
+    <div id="slide-08" class="slide" style="background: radial-gradient(circle at 52% 44%, rgba(108, 92, 231, 0.28) 0%, #0B0E18 68%), #0B0E14;">
+      <div class="grid-overlay"></div>
+      <div class="vignette"></div>
+      
+    <div class="top-bar">
+      <div class="brand-pill">
+        <img src="assets/images/insta_dp.png" alt="@keralainframes" />
+        <span>@<span class="hl">keralainframes</span></span>
+      </div>
+      <div class="time-pill">
+        <span>07:00 PM – 08:30 PM</span>
+        <span class="slide-badge">08/10</span>
+      </div>
+    </div>
+    
+      
+        <div class="spot-header">
+          <div class="kicker" style="color:#00E5FF; border-color:#00E5FF66; background:#00E5FF1F;">STOP 07 • NIGHT CULTURE & ART</div>
+          <div class="spot-title-ml">
+            <div class="spot-l1">ശംഖുമുഖം &</div>
+            <div class="spot-box">മാനവീയം വീഥി</div>
+          </div>
+          <div class="en-sub">SHANGUMUGHAM BEACH • MANAVEEYAM NIGHTLIFE</div>
+        </div>
+
+        <div class="spot-stage">
+          <div class="left-col">
+            
+        <div class="polaroid-stack">
+          <div class="pol-card pol-top" style="transform: rotate(-3deg);">
+            <div class="pol-cap pol-cap-top">MANAVEEYAM CULTURAL STREET</div>
+            <img src="assets/photos/manaveeyam.jpg" alt="" />
+          </div>
+          <div class="pol-card pol-bot" style="transform: rotate(2.8deg);">
+            <img src="assets/photos/shangumugham.jpg" alt="" />
+            <div class="pol-cap">SHANGUMUGHAM EVENING</div>
+          </div>
+        </div>
+        
+            <div class="chips-col">
+              
+        <div class="info-chip" style="border-left: 6px solid #00E5FF;">
+          <span class="chip-k" style="color:#00E5FF;">CULTURE</span>
+          <span class="chip-v">പാട്ടും വരയും തെരുവ് കലയും — 24×7 വൈബ്!</span>
+        </div>
+        
+
+        <div class="info-chip" style="border-left: 6px solid #FFB800;">
+          <span class="chip-k" style="color:#FFB800;">CHILL</span>
+          <span class="chip-v">വെള്ളയമ്പലം സ്ട്രീറ്റ് ലൈറ്റ്സ് & സുലൈമാനി</span>
+        </div>
+        
+            </div>
+          </div>
+          <div class="right-col">
+            <div class="raja-rig spot-raja">
+              <img class="raja-head" src="assets/images/raja_head.png" alt="Bellari Raja" />
+              <svg class="raja-body-svg" viewBox="0 0 420 475">
+      <g id="legs">
+        <path d="M 182 236 L 146 340 L 122 436" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <ellipse cx="106" cy="442" rx="32" ry="13" fill="#111111"/>
+        <path d="M 238 236 L 274 338 L 294 438" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <ellipse cx="312" cy="444" rx="32" ry="13" fill="#111111"/>
+      </g>
+    
+          <path d="M 134 114 L 78 66 L 104 20" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="106" cy="18" r="21" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          <path d="M 286 114 L 348 80 L 382 32" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="384" cy="28" r="21" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          <text x="26" y="42" fill="#00E5FF" font-size="42" font-weight="900">♪</text>
+          <text x="348" y="96" fill="#FFB800" font-size="38" font-weight="900">♫</text>
+        
+      <g id="torso">
+        <path d="M 135 50 Q 150 28 180 24 Q 210 44 240 24 Q 270 28 285 50 L 310 110 L 272 124 L 266 238 Q 210 250 154 238 L 148 124 L 110 110 Z"
+              fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M 174 34 Q 210 92 246 34" stroke="#F2A51C" stroke-width="8" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="speech-box">
+          <div class="speech-tail"></div>
+          <div class="speech-tag">BELLARI RAJA GUIDE</div>
+          <div class="speech-txt">രാത്രിയായാൽ തിരുവനന്തപുരം ഉറങ്ങില്ല! ശംഖുമുഖം കാറ്റും കഴിഞ്ഞ് നേരെ മാനവീയം വീഥിയിലേക്ക് — ലൈവ് മ്യൂസിക്കും സ്ട്രീറ്റ് ആർട്ടും!</div>
+        </div>
+        <div class="bottom-pill"><span style="color:#00E5FF;">NIGHT CULTURE</span><span class="b-dot">•</span><span style="color:#FFB800;">LIVE MUSIC</span><span class="b-dot">•</span><span style="color:#30D158;">SWIPE 08/10 →</span></div>
+        
+    </div>
+    
+
+    <div id="slide-09" class="slide" style="background: radial-gradient(circle at 52% 44%, rgba(48, 209, 88, 0.24) 0%, #071A12 68%), #0B0E14;">
+      <div class="grid-overlay"></div>
+      <div class="vignette"></div>
+      
+    <div class="top-bar">
+      <div class="brand-pill">
+        <img src="assets/images/insta_dp.png" alt="@keralainframes" />
+        <span>@<span class="hl">keralainframes</span></span>
+      </div>
+      <div class="time-pill">
+        <span>08:45 PM – 10:30 PM</span>
+        <span class="slide-badge">09/10</span>
+      </div>
+    </div>
+    
+      
+        <div class="spot-header">
+          <div class="kicker" style="color:#30D158; border-color:#30D15866; background:#30D1581F;">STOP 08 • NIGHT FOOD FINALE</div>
+          <div class="spot-title-ml">
+            <div class="spot-l1">നൈറ്റ് തട്ടുകട വൈബ്:</div>
+            <div class="spot-box">പൊറോട്ട & പെരട്ട്</div>
+          </div>
+          <div class="en-sub">LATE-NIGHT TVM • THATTUKADA & KATTAN CHAYA</div>
+        </div>
+
+        <div class="spot-stage">
+          <div class="left-col">
+            
+        <div class="polaroid-single" style="transform: rotate(-2.5deg);">
+          <img src="assets/photos/parotta_beef.jpg" style="object-position:center center;" alt="" />
+          <div class="pol-cap">CRISPY PAROTTA & SPICY FRY</div>
+        </div>
+        
+            <div class="chips-col">
+              
+        <div class="info-chip" style="border-left: 6px solid #FFB800;">
+          <span class="chip-k" style="color:#FFB800;">MUST EAT</span>
+          <span class="chip-v">മൊരിഞ്ഞ പൊറോട്ട + ചിക്കൻ പെരട്ട് / ബീഫ്</span>
+        </div>
+        
+
+        <div class="info-chip" style="border-left: 6px solid #00E5FF;">
+          <span class="chip-k" style="color:#00E5FF;">NIGHT SPOT</span>
+          <span class="chip-v">ചാല / വഴുതക്കാട് / പഴവങ്ങാടി സ്ട്രീറ്റ്</span>
+        </div>
+        
+
+        <div class="info-chip" style="border-left: 6px solid #30D158;">
+          <span class="chip-k" style="color:#30D158;">FINISHER</span>
+          <span class="chip-v">അവസാനം ചൂടൻ കട്ടൻ ചായ — ഫുൾ തൃപ്തി!</span>
+        </div>
+        
+            </div>
+          </div>
+          <div class="right-col">
+            <div class="raja-rig spot-raja">
+              <img class="raja-head" src="assets/images/raja_head.png" alt="Bellari Raja" />
+              <svg class="raja-body-svg" viewBox="0 0 420 475">
+      <g id="legs">
+        <path d="M 180 236 L 164 345 L 156 440" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <ellipse cx="140" cy="446" rx="32" ry="13" fill="#111111"/>
+        <path d="M 240 236 L 258 345 L 266 440" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <ellipse cx="282" cy="446" rx="32" ry="13" fill="#111111"/>
+      </g>
+    
+          <path d="M 134 114 L 68 122 L 42 74" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="40" cy="68" r="22" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+        
+      <g id="torso">
+        <path d="M 135 50 Q 150 28 180 24 Q 210 44 240 24 Q 270 28 285 50 L 310 110 L 272 124 L 266 238 Q 210 250 154 238 L 148 124 L 110 110 Z"
+              fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M 174 34 Q 210 92 246 34" stroke="#F2A51C" stroke-width="8" fill="none" stroke-linecap="round"/>
+      </g>
+    
+          <path d="M 286 114 L 340 156 L 302 214" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="298" cy="216" r="20" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+        </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="speech-box">
+          <div class="speech-tail"></div>
+          <div class="speech-tag">BELLARI RAJA GUIDE</div>
+          <div class="speech-txt">ഈ ട്രിപ്പ് തീരണമെങ്കിൽ രാത്രിയിലെ ആ പൊറോട്ടയും സ്പൈസി പെരട്ടും, പഴവങ്ങാടിയിലെ കട്ടനും അടിക്കണം — മോനേ സീൻ!</div>
+        </div>
+        <div class="bottom-pill"><span style="color:#30D158;">NIGHT FOOD</span><span class="b-dot">•</span><span style="color:#FFB800;">MUST EAT</span><span class="b-dot">•</span><span style="color:#00E5FF;">SWIPE 09/10 →</span></div>
+        
+    </div>
+    
+
+    <div id="slide-10" class="slide" style="background: radial-gradient(circle at 52% 44%, rgba(242, 165, 28, 0.28) 0%, #041E16 68%), #0B0E14;">
+      <div class="grid-overlay"></div>
+      <div class="vignette"></div>
+      
+    <div class="top-bar">
+      <div class="brand-pill">
+        <img src="assets/images/insta_dp.png" alt="@keralainframes" />
+        <span>@<span class="hl">keralainframes</span></span>
+      </div>
+      <div class="time-pill">
+        <span>FULL 1-DAY CHEAT SHEET</span>
+        <span class="slide-badge">10/10</span>
+      </div>
+    </div>
+    
+      
+        <div class="spot-header summary-header">
+          <div class="kicker" style="color:#00E5FF; border-color:rgba(0,229,255,0.45); background:rgba(0,229,255,0.14);">SAVE THIS ROUTE • SHARE WITH YOUR GANG</div>
+          <div class="spot-title-row">
+            <span class="spot-l1">തിരുവനന്തപുരം</span>
+            <span class="spot-box"><span style="font-family:Montserrat,sans-serif;font-weight:900;letter-spacing:0.03em;">1-DAY ROUTE MAP</span></span>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="tl-card">
+            <div class="tl-spine"></div>
+            
+            <div class="tl-row">
+              <div class="tl-time" style="color:#FFB800; border-color:#FFB800;">05:30 AM</div>
+              <div class="tl-dot" style="background:#FFB800; box-shadow: 0 0 14px #FFB800;"></div>
+              <div class="tl-place">പത്മനാഭസ്വാമി ക്ഷേത്രം & പത്മതീർത്ഥം</div>
+            </div>
+            
+            <div class="tl-row">
+              <div class="tl-time" style="color:#30D158; border-color:#30D158;">07:45 AM</div>
+              <div class="tl-dot" style="background:#30D158; box-shadow: 0 0 14px #30D158;"></div>
+              <div class="tl-place">ഫോർട്ട് സ്ട്രീറ്റ് പുട്ട് + ഫിൽറ്റർ കോഫി & ചാല</div>
+            </div>
+            
+            <div class="tl-row">
+              <div class="tl-time" style="color:#00E5FF; border-color:#00E5FF;">09:30 AM</div>
+              <div class="tl-dot" style="background:#00E5FF; box-shadow: 0 0 14px #00E5FF;"></div>
+              <div class="tl-place">കുതിരമാളിക & നേപ്പിയർ മ്യൂസിയം</div>
+            </div>
+            
+            <div class="tl-row">
+              <div class="tl-time" style="color:#FFB800; border-color:#FFB800;">12:30 PM</div>
+              <div class="tl-dot" style="background:#FFB800; box-shadow: 0 0 14px #FFB800;"></div>
+              <div class="tl-place">TVM സദ്യ + ബോളി & പാൽപ്പായസം</div>
+            </div>
+            
+            <div class="tl-row">
+              <div class="tl-time" style="color:#00E5FF; border-color:#00E5FF;">02:30 PM</div>
+              <div class="tl-dot" style="background:#00E5FF; box-shadow: 0 0 14px #00E5FF;"></div>
+              <div class="tl-place">ആഴിമല ശിവ പ്രതിമ & കോസ്റ്റൽ ഡ്രൈവ്</div>
+            </div>
+            
+            <div class="tl-row">
+              <div class="tl-time" style="color:#FF6B35; border-color:#FF6B35;">05:00 PM</div>
+              <div class="tl-dot" style="background:#FF6B35; box-shadow: 0 0 14px #FF6B35;"></div>
+              <div class="tl-place">കോവളം ലൈറ്റ്‌ഹൗസ് സൺസെറ്റ്</div>
+            </div>
+            
+            <div class="tl-row">
+              <div class="tl-time" style="color:#00E5FF; border-color:#00E5FF;">07:00 PM</div>
+              <div class="tl-dot" style="background:#00E5FF; box-shadow: 0 0 14px #00E5FF;"></div>
+              <div class="tl-place">ശംഖുമുഖം & മാനവീയം വീഥി നൈറ്റ് വൈബ്</div>
+            </div>
+            
+            <div class="tl-row">
+              <div class="tl-time" style="color:#30D158; border-color:#30D158;">08:45 PM</div>
+              <div class="tl-dot" style="background:#30D158; box-shadow: 0 0 14px #30D158;"></div>
+              <div class="tl-place">നൈറ്റ് പൊറോട്ട + പെരട്ട് & കട്ടൻ ചായ</div>
+            </div>
+            
+          </div>
+          <div class="summary-right">
+            <div class="budget-card">
+              <div class="bk">EST. BUDGET / PERSON</div>
+              <div class="bv">₹1,200 – ₹1,800</div>
+              <div class="bn">Food + Auto/Bus + Entry</div>
+            </div>
+            <div class="alert-card">
+              <div class="ak">⚠️ PRO ALERT</div>
+              <div class="av">തിങ്കളാഴ്ച മ്യൂസിയം &<br/>കുതിരമാളിക CLOSED!</div>
+            </div>
+            <div class="raja-rig summary-raja">
+              <img class="raja-head" src="assets/images/raja_head.png" alt="Bellari Raja" />
+              <svg class="raja-body-svg" viewBox="0 0 420 475">
+      <g id="legs">
+        <path d="M 182 236 L 146 340 L 122 436" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <ellipse cx="106" cy="442" rx="32" ry="13" fill="#111111"/>
+        <path d="M 238 236 L 274 338 L 294 438" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <ellipse cx="312" cy="444" rx="32" ry="13" fill="#111111"/>
+      </g>
+    
+          <path d="M 134 114 L 68 106 L 30 96" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="28" cy="96" r="21" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          <path d="M 286 114 L 354 78 L 386 24" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="388" cy="22" r="22" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+        
+      <g id="torso">
+        <path d="M 135 50 Q 150 28 180 24 Q 210 44 240 24 Q 270 28 285 50 L 310 110 L 272 124 L 266 238 Q 210 250 154 238 L 148 124 L 110 110 Z"
+              fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M 174 34 Q 210 92 246 34" stroke="#F2A51C" stroke-width="8" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="speech-box">
+          <div class="speech-tag">BELLARI RAJA SAYS</div>
+          <div class="speech-txt">സേവ് ആക്കി വെച്ചോ മച്ചാനെ! അടുത്ത വീക്കെൻഡ് ഗ്യാങ്ങുമായി തിരുവനന്തപുരം പിടിക്കാം! 🔥</div>
+        </div>
+        <div class="bottom-pill"><span style="color:#FFB800;">@keralainframes</span><span class="b-dot">•</span><span style="color:#00E5FF;">SAVE THIS POST</span><span class="b-dot">•</span><span style="color:#30D158;">FOLLOW FOR MORE</span></div>
+        
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "fps": 60,
+  "seams": [
+    {
+      "id": "hook→iyob",
+      "cut": 11.35,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-01", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-02", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "iyob→cia",
+      "cut": 21.22,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-02", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-03", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "cia→varathan",
+      "cut": 34.97,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-03", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-04", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "varathan→bheeshma",
+      "cut": 45.45,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-04", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-05", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "bheeshma→bougainvillea",
+      "cut": 57.06,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-05", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-06", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "bougainvillea→bachelor",
+      "cut": 67.18,
+      "technique": "inverse zoom-through",
+      "blur": 14,
+      "exit": { "selector": "#wrap-06", "axis": "z", "dir": -1, "dur": 0.21 },
+      "entry": { "selector": "#wrap-07", "axis": "z", "dir": -1, "dur": 0.48, "scanRoot": "#wrap-07" }
+    },
+    {
+      "id": "bachelor→scorecard",
+      "cut": 83.66,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-07", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-08", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    }
+  ]
+}

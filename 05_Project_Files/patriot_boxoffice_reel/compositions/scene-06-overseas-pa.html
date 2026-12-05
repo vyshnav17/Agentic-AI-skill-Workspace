@@ -1,0 +1,128 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px; height: 1920px; background: #F4F1EA; position: relative; overflow: hidden;
+      font-family: 'Montserrat', sans-serif; color: #111111;
+    }
+    #cam { position: absolute; inset: 0; width: 1080px; height: 1920px; transform-origin: 50% 48%; }
+    .paper-grid {
+      position: absolute; inset: -120px;
+      background-image: linear-gradient(rgba(17,17,17,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(17,17,17,0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark {
+      position: absolute; top: 430px; left: -60px; font-size: 200px; font-weight: 900;
+      color: rgba(217,43,43,0.055); white-space: nowrap; pointer-events: none;
+    }
+    .top-pill {
+      position: absolute; top: 196px; left: 112px; background: #064E3B; color: #F2A51C;
+      font-family: 'JetBrainsMono', monospace; font-weight: 800; font-size: 28px;
+      padding: 10px 22px; border: 4px solid #111111; border-radius: 12px; box-shadow: 6px 6px 0 #111111;
+    }
+    .jet-card {
+      position: absolute; top: 285px; left: 112px; width: 415px;
+      background: #042F2E; border: 5px solid #111111; border-radius: 18px; padding: 12px;
+      box-shadow: 10px 10px 0 #111111;
+    }
+    .jet-card img { width: 100%; height: 480px; object-fit: cover; border-radius: 10px; border: 3px solid #111111; display: block; }
+    .os-card {
+      position: absolute; top: 285px; left: 555px; width: 413px;
+      background: #F2A51C; border: 4px solid #111111; border-radius: 16px;
+      padding: 20px 22px; box-shadow: 8px 8px 0 #111111; opacity: 0;
+    }
+    .os-card .lbl { font-family: 'JetBrainsMono', monospace; font-size: 22px; font-weight: 800; }
+    .os-card .val { font-size: 54px; font-weight: 900; margin-top: 6px; }
+    .os-card .sub { font-family: 'JetBrainsMono', monospace; font-size: 20px; font-weight: 700; color: #064E3B; margin-top: 4px; }
+
+    .pa-card {
+      position: absolute; top: 530px; left: 555px; width: 413px;
+      background: #D92B2B; color: #FFFFFF; border: 4px solid #111111; border-radius: 16px;
+      padding: 20px 22px; box-shadow: 8px 8px 0 #111111; opacity: 0;
+    }
+    .pa-card .lbl { font-family: 'JetBrainsMono', monospace; font-size: 22px; font-weight: 800; color: #F2A51C; }
+    .pa-card .val { font-size: 40px; font-weight: 900; margin-top: 6px; line-height: 1.05; }
+
+    .ajp-rig { position: absolute; left: 120px; top: 760px; width: 440px; height: 700px; z-index: 6; transform-origin: 50% 85%; }
+    .ajp-head-wrap { position: absolute; left: 110px; top: 0px; width: 215px; height: 265px; transform-origin: 50% 86%; z-index: 4; }
+    .ajp-head-wrap img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0,0,0,0.22)); }
+    .ajp-body-svg { position: absolute; left: 0; top: 215px; width: 440px; height: 500px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-06-overseas-pa" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm1" class="watermark" data-layout-ignore="true">OVERSEAS + P&amp;A</div>
+
+      <div class="top-pill">OVERSEAS &amp; MARKETING COSTS</div>
+
+      <div class="jet-card">
+        <img src="assets/images/poster_jet.jpg" alt="Patriot Jet Poster" />
+      </div>
+
+      <div id="os-card" class="os-card">
+        <div class="lbl">OVERSEAS GROSS</div>
+        <div class="val">₹43.25 CR</div>
+        <div class="sub">50%+ TO OVERSEAS DISTRIBUTORS</div>
+      </div>
+
+      <div id="pa-card" class="pa-card">
+        <div class="lbl">EXTRA PRODUCER BILL</div>
+        <div class="val">PRINT &amp; P&amp;A COSTS!</div>
+      </div>
+
+      <div id="ajp" class="ajp-rig">
+        <div id="ajp-head" class="ajp-head-wrap">
+          <img src="assets/images/ajp_head.png" alt="AJP" />
+        </div>
+        <svg class="ajp-body-svg" viewBox="0 0 480 575">
+          <g id="leg-l">
+            <path d="M 205 250 L 185 375 L 175 490" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="158" cy="496" rx="34" ry="14" fill="#111111"/>
+          </g>
+          <g id="leg-r">
+            <path d="M 275 250 L 298 375 L 308 490" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="326" cy="496" rx="34" ry="14" fill="#111111"/>
+          </g>
+          <g id="arm-l">
+            <path d="M 156 116 L 96 146 L 66 76" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="63" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="arm-r">
+            <path d="M 324 116 L 386 146 L 414 76" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="417" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="torso">
+            <path d="M 155 55 Q 170 35 205 32 Q 240 48 275 32 Q 310 35 325 55 L 348 118 L 310 132 L 304 260 Q 240 272 176 260 L 170 132 L 132 118 Z"
+                  fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M 206 38 Q 240 82 274 38" stroke="#F2A51C" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const AL = "152 124", AR = "328 124";
+
+      tl.to("#wm1", { x: -160, duration: 8.57, ease: "none" }, 0);
+      tl.fromTo("#cam", { scale: 1.04, x: 12, y: 0 }, { scale: 1.0, x: 0, y: 0, duration: 0.60, ease: "power3.out" }, 0);
+
+      tl.fromTo("#os-card", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)" }, 0.45);
+      tl.to("#arm-r", { rotation: -26, svgOrigin: AR, duration: 0.18 }, 0.50);
+
+      tl.fromTo("#pa-card", { opacity: 0, x: 40, scale: 0.9 }, { opacity: 1, x: 0, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 5.60);
+      tl.to("#ajp", { y: -20, duration: 0.14 }, 5.65);
+      tl.to("#ajp", { y: 0, duration: 0.16 }, 5.79);
+      tl.to("#arm-l", { rotation: 22, svgOrigin: AL, duration: 0.18 }, 5.65);
+
+      window.__timelines["scene-06-overseas-pa"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

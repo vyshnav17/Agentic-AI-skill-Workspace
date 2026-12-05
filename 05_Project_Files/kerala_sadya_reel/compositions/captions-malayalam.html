@@ -1,0 +1,103 @@
+<template>
+  <style>
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      background: transparent;
+      overflow: visible;
+    }
+    .cap-group {
+      position: absolute;
+      top: 1475px;
+      left: 70px;
+      width: 940px;
+      text-align: center;
+      font-family: 'Manjari', 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 38px;
+      line-height: 1.35;
+      color: #FFFFFF;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 0, 0, 0.9);
+      background: rgba(11, 14, 20, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 14px 26px;
+      opacity: 0;
+      visibility: hidden;
+      overflow: visible;
+    }
+    .hl { color: #FFB800; }
+  </style>
+
+  <div id="root" data-composition-id="captions-malayalam" data-width="1080" data-height="1920"></div>
+
+  <script>
+    (function () {
+      const cues = [
+        // Scene 1: Hook (0.00 - 10.60)
+        { s: 0.05, e: 2.15, html: 'കേരളത്തിലെ <span class="hl">എല്ലാ ജില്ലക്കാരും</span> പറയും' },
+        { s: 2.25, e: 3.90, html: 'അവരുടെ <span class="hl">സദ്യയാണ് ബെസ്റ്റ്</span> എന്ന്.' },
+        { s: 4.30, e: 8.10, html: 'പക്ഷേ <span class="hl">കാസർഗോഡ് നിന്ന് തിരുവനന്തപുരത്തേക്ക്</span> ഡ്രൈവ് ചെയ്യുമ്പോൾ' },
+        { s: 8.25, e: 10.75, html: 'ആ <span class="hl">വാഴയിലയുടെ മാപ്പ്</span> തന്നെ മാറുന്നുണ്ട്.' },
+
+        // Scene 2: Pre-1956 History (11.20 - 28.65)
+        { s: 11.20, e: 15.60, html: 'നമ്മുടെ സദ്യയുടെ കഥ തുടങ്ങുന്നത് <span class="hl">1956-ന് മുമ്പാണ്.</span>' },
+        { s: 15.90, e: 18.45, html: 'അന്ന് കേരളം <span class="hl">ഒറ്റ സംസ്ഥാനം</span> ആയിരുന്നില്ല.' },
+        { s: 18.70, e: 21.25, html: 'മദ്രാസ് പ്രവിശ്യയുടെ കീഴിലുള്ള <span class="hl">മലബാറും</span>,' },
+        { s: 21.35, e: 22.40, html: '<span class="hl">കൊച്ചി രാജ്യവും</span>,' },
+        { s: 22.65, e: 23.95, html: 'തെക്ക് <span class="hl">തിരുവിതാംകൂർ രാജ്യവും.</span>' },
+        { s: 24.30, e: 28.65, html: 'ഈ <span class="hl">പഴയ രാജ്യാതിർത്തികൾ</span> ഇപ്പോഴും നമ്മുടെ ഓണസദ്യയിൽ കാണാം.' },
+
+        // Scene 3: Malabar Belt (29.00 - 45.20)
+        { s: 29.00, e: 32.55, html: 'വടക്ക് <span class="hl">കാസർഗോഡ് മുതൽ കോഴിക്കോട് വരെ</span>യുള്ള മലബാർ ബെൽറ്റിൽ,' },
+        { s: 32.70, e: 36.55, html: 'സദ്യക്ക് നല്ല <span class="hl">തേങ്ങാപ്പാലിന്റെയും വെളിച്ചെണ്ണയുടെയും</span> കട്ടിയാണ്.' },
+        { s: 36.85, e: 39.85, html: '<span class="hl">ഇഞ്ചിക്കറിയും</span> കടല ചേർത്ത <span class="hl">കൂട്ടുകറിയും പച്ചടിയും.</span>' },
+        { s: 40.10, e: 45.20, html: 'ചില കണ്ണൂർ തലശ്ശേരി കല്യാണ സദ്യകളിൽ <span class="hl">നോൺവെജ് വിഭവങ്ങൾ</span> വരെ വരാറുണ്ട്.' },
+
+        // Scene 4: Bharathapuzha -> Thrissur-Kochi (45.55 - 59.75)
+        { s: 45.55, e: 49.85, html: 'പക്ഷേ <span class="hl">ഭാരതപ്പുഴ കടന്ന്</span> തൃശ്ശൂർ കൊച്ചി ബെൽറ്റിൽ എത്തുമ്പോൾ കളി മാറും.' },
+        { s: 50.15, e: 53.20, html: 'ഇവിടെ കുമ്പളങ്ങയും വൻപയറും ചേർത്ത <span class="hl">ഓലനും</span>,' },
+        { s: 53.35, e: 54.85, html: 'കുറുക്കിയ <span class="hl">കാളനും</span>,' },
+        { s: 54.90, e: 55.65, html: '<span class="hl">ശർക്കര വരട്ടിയും</span>,' },
+        { s: 55.85, e: 59.75, html: 'പിന്നെ സദ്യയുടെ രാജാവായ <span class="hl">പാലട പ്രഥമനും</span> സെന്റർ സ്റ്റേജ് എടുക്കും.' },
+
+        // Scene 5: Travancore Belt (60.15 - 78.25)
+        { s: 60.15, e: 63.35, html: 'ഇനി <span class="hl">കൊല്ലം കടന്ന് തിരുവനന്തപുരം വരെ</span> തെക്കോട്ട് പോയാലോ?' },
+        { s: 63.60, e: 68.00, html: 'അവിടെ <span class="hl">തിരുവിതാംകൂർ കൊട്ടാരങ്ങളുടെയും</span> ക്ഷേത്ര സദ്യകളുടെയും റോയൽ ടച്ച് ആണ്.' },
+        { s: 68.30, e: 73.00, html: 'പരിപ്പ്, അട, ചക്കപ്രഥമൻ തുടങ്ങി <span class="hl">മൂന്നും നാലും പായസം.</span>' },
+        { s: 73.30, e: 78.25, html: 'പിന്നെ പപ്പടവും പഴവും കുഴച്ചു കഴിക്കുന്ന <span class="hl">ബോളിയും പാൽപ്പായസവും.</span>' },
+
+        // Scene 6: Payoff (78.60 - 105.60)
+        { s: 78.60, e: 80.50, html: '<span class="hl">എന്തുകൊണ്ടാണ്</span> ഇത്രയും വ്യത്യാസം?' },
+        { s: 80.75, e: 87.95, html: 'തിരുവിതാംകൂറിലെ <span class="hl">കൊട്ടാര അടുക്കളകളും കുട്ടനാട്ടിലെ നെല്ലും</span> സദ്യയെ ഗ്രാൻഡ് ആക്കി.' },
+        { s: 88.25, e: 94.15, html: 'നേരെ മറിച്ച് മലബാറിലെ <span class="hl">അറബ് കച്ചവടവും സുഗന്ധവ്യഞ്ജനങ്ങളും</span> രുചി വേറിട്ടതാക്കി.' },
+        { s: 94.45, e: 99.15, html: 'അതുകൊണ്ട് അടുത്ത ഓണത്തിന് <span class="hl">ഏത് സദ്യയാണ് റിയൽ</span> എന്ന് തർക്കിക്കുമ്പോൾ ഓർക്കണം —' },
+        { s: 99.45, e: 105.60, html: 'നിങ്ങൾ തർക്കിക്കുന്നത് കേരളത്തിന്റെ <span class="hl">200 വർഷത്തെ ഭൂമിശാസ്ത്രത്തെ</span>പ്പറ്റിയാണ്.' }
+      ];
+
+      const root = document.getElementById("root");
+      const tl = gsap.timeline({ paused: true });
+
+      cues.forEach(function (c, i) {
+        const el = document.createElement("div");
+        el.id = "cap-" + i;
+        el.className = "cap-group";
+        el.innerHTML = c.html;
+        root.appendChild(el);
+
+        tl.set(el, { visibility: "visible", opacity: 0, y: 12 }, c.s);
+        tl.to(el, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, c.s);
+        tl.to(el, { opacity: 0, duration: 0.12, ease: "power2.in" }, c.e - 0.12);
+        tl.set(el, { opacity: 0, visibility: "hidden" }, c.e);
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["captions-malayalam"] = tl;
+    })();
+  </script>
+</template>

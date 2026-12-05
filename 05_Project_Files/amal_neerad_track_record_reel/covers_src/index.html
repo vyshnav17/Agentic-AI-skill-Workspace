@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ml">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+      @font-face { font-family: 'NotoMal'; src: url('assets/fonts/NotoSansMalayalam-ExtraBold.ttf') format('truetype'); font-weight: 800; }
+      @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #041E16; }
+      #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; font-family: 'Montserrat', 'NotoMal', sans-serif; }
+      .variant { position: absolute; inset: 0; width: 1080px; height: 1920px; opacity: 0; }
+
+      .bg-a {
+        background:
+          radial-gradient(circle at 50% 54%, rgba(242, 165, 28, 0.28) 0%, rgba(4, 30, 22, 0.96) 60%),
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          #041E16;
+        background-size: 100% 100%, 60px 60px, 60px 60px, 100% 100%;
+      }
+      .bg-b {
+        background:
+          radial-gradient(circle at 50% 54%, rgba(217, 43, 43, 0.34) 0%, rgba(18, 8, 10, 0.97) 60%),
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          #12080A;
+        background-size: 100% 100%, 60px 60px, 60px 60px, 100% 100%;
+      }
+      .bg-c {
+        background-color: #F4F1EA;
+        background-image:
+          linear-gradient(rgba(17, 17, 17, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(17, 17, 17, 0.05) 1px, transparent 1px);
+        background-size: 56px 56px;
+      }
+
+      /* Headline inside 3:4 profile grid crop (Y: 240..1680) */
+      .hl { position: absolute; left: 48px; right: 48px; text-align: center; font-weight: 900; line-height: 1.02; letter-spacing: -0.02em; text-shadow: 0 8px 30px rgba(0,0,0,0.65); }
+      .l1 { top: 270px; font-size: 86px; color: #FFFFFF; }
+      .box {
+        position: absolute; left: 50%; transform: translateX(-50%); top: 378px;
+        background: #F2A51C; color: #111111; border-radius: 24px; padding: 12px 38px 16px;
+        font-size: 94px; font-weight: 900; white-space: nowrap;
+        box-shadow: 0 0 60px rgba(242, 165, 28, 0.55), 0 18px 44px rgba(0,0,0,0.5);
+      }
+      .l3 { top: 538px; font-size: 78px; color: #FFFFFF; }
+      .bg-b .box { background: #D92B2B; color: #FFFFFF; box-shadow: 0 0 60px rgba(217, 43, 43, 0.55), 0 18px 44px rgba(0,0,0,0.5); }
+      .bg-c .l1 { color: #111111; text-shadow: none; }
+      .bg-c .box { background: #F2A51C; color: #111111; border: 6px solid #111111; box-shadow: 10px 10px 0 #111111; }
+      .bg-c .l3 { color: #D92B2B; text-shadow: none; }
+
+      /* Dual Hero Stage (Y: 675..1470 inside 3:4 crop) */
+      .amal-hero {
+        position: absolute;
+        left: 64px;
+        top: 685px;
+        width: 470px;
+        height: 650px;
+        border-radius: 28px;
+        background: #0B0F14;
+        border: 5px solid #F2A51C;
+        box-shadow: 0 26px 60px rgba(0, 0, 0, 0.65);
+        overflow: hidden;
+        transform: rotate(-2.5deg);
+        z-index: 3;
+      }
+      .amal-hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+        display: block;
+      }
+      .amal-hero.bottom-crop img {
+        object-position: center 82%;
+      }
+      .bg-b .amal-hero { border-color: #D92B2B; }
+      .bg-b .amal-hero .badge { background: #D92B2B; color: #FFFFFF; }
+      .bg-c .amal-hero { border: 6px solid #111111; box-shadow: 12px 12px 0 #111111; }
+
+      /* Vakkachan on Right beside Amal Neerad */
+      .hero-vak {
+        position: absolute;
+        left: 485px;
+        top: 720px;
+        width: 560px;
+        height: 820px;
+        z-index: 5;
+      }
+      .hero-vak img.head {
+        position: absolute;
+        left: 88px;
+        top: 0;
+        width: 380px;
+        height: 470px;
+        object-fit: contain;
+        filter: drop-shadow(0 20px 38px rgba(0,0,0,0.65));
+        z-index: 6;
+      }
+      .hero-vak svg.body {
+        position: absolute;
+        left: 38px;
+        top: 390px;
+        width: 480px;
+        height: 420px;
+        overflow: visible;
+        z-index: 4;
+      }
+
+      /* Corner Accent Chip */
+      .mini-chip {
+        position: absolute;
+        left: 72px;
+        top: 1328px;
+        background: #042F2E;
+        color: #FFFFFF;
+        border: 4px solid #F2A51C;
+        border-radius: 18px;
+        padding: 12px 24px;
+        font-family: 'JetBrainsMono', monospace;
+        font-size: 30px;
+        font-weight: 900;
+        box-shadow: 0 14px 32px rgba(0,0,0,0.55);
+        transform: rotate(-2deg);
+        z-index: 7;
+      }
+      .mini-chip span { color: #F2A51C; }
+      .bg-b .mini-chip { background: #1E0B0E; border-color: #D92B2B; }
+      .bg-b .mini-chip span { color: #FCA5A5; }
+      .bg-c .mini-chip { background: #FFFFFF; color: #111111; border: 4px solid #111111; box-shadow: 7px 7px 0 #111111; }
+      .bg-c .mini-chip span { color: #D92B2B; }
+
+      .pill {
+        position: absolute;
+        left: 50%; transform: translateX(-50%);
+        top: 1525px;
+        padding: 16px 38px;
+        border-radius: 20px;
+        background: #0B0F14;
+        border: 3px solid rgba(242, 165, 28, 0.85);
+        box-shadow: 0 18px 40px rgba(0,0,0,0.6);
+        font-family: 'JetBrainsMono', monospace;
+        font-size: 40px;
+        font-weight: 800;
+        color: #FFFFFF;
+        white-space: nowrap;
+        z-index: 8;
+      }
+      .pill .acc { color: #F2A51C; }
+      .bg-b .pill { border-color: rgba(217, 43, 43, 0.9); }
+      .bg-c .pill { background: #042F2E; border: 4px solid #111111; box-shadow: 8px 8px 0 #111111; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="covers" data-start="0" data-duration="3" data-width="1080" data-height="1920">
+      <!-- VARIANT A (Recommended): Emerald-Gold Dual Portrait -->
+      <div id="var-a" class="variant bg-a">
+        <div class="hl l1">AMAL NEERAD</div>
+        <div class="box">5 / 6 HIT RATE</div>
+        <div class="hl l3">REAL RECEIPTS</div>
+
+        <div class="amal-hero bottom-crop">
+          <img src="assets/images/amal_portrait_red.jpg" alt="Amal Neerad" />
+        </div>
+
+        <div class="hero-vak">
+          <img class="head" src="assets/images/vakkachan_head.png" alt="Lahel Vakkachan" />
+          <svg class="body" viewBox="0 0 480 420">
+            <path d="M 105 32 Q 150 6 240 2 Q 330 6 375 32 L 415 140 L 352 162 L 344 405 L 136 405 L 128 162 L 65 140 Z" fill="#FFFFFF" stroke="#111111" stroke-width="10" stroke-linejoin="round"/>
+            <path d="M 185 10 Q 240 78 295 10" stroke="#F2A51C" stroke-width="11" fill="none" stroke-linecap="round"/>
+            <path d="M 96 146 Q 42 142 -6 102" stroke="#111111" stroke-width="18" fill="none" stroke-linecap="round"/>
+            <circle cx="-10" cy="98" r="24" fill="#E8B89A" stroke="#111111" stroke-width="6"/>
+          </svg>
+        </div>
+
+        <div class="mini-chip">5 HITS &middot; <span>1 FLOP</span></div>
+        <div class="pill"><span class="acc">@keralainframe</span> &middot; PURE NUMBERS</div>
+      </div>
+
+      <!-- VARIANT B: Crimson B&W Director Portrait + Flop Hook -->
+      <div id="var-b" class="variant bg-b">
+        <div class="hl l1">ONLY HYPE?!</div>
+        <div class="box">1 FLOP &middot; 5 HITS</div>
+        <div class="hl l3">HONEST AUDIT</div>
+
+        <div class="amal-hero">
+          <img src="assets/images/amal_portrait_bw.jpg" alt="Amal Neerad" />
+        </div>
+
+        <div class="hero-vak">
+          <img class="head" src="assets/images/vakkachan_head.png" alt="Lahel Vakkachan" />
+          <svg class="body" viewBox="0 0 480 420">
+            <path d="M 105 32 Q 150 6 240 2 Q 330 6 375 32 L 415 140 L 352 162 L 344 405 L 136 405 L 128 162 L 65 140 Z" fill="#FFFFFF" stroke="#111111" stroke-width="10" stroke-linejoin="round"/>
+            <path d="M 185 10 Q 240 78 295 10" stroke="#F2A51C" stroke-width="11" fill="none" stroke-linecap="round"/>
+            <path d="M 96 146 Q 42 142 -6 102" stroke="#111111" stroke-width="18" fill="none" stroke-linecap="round"/>
+            <circle cx="-10" cy="98" r="24" fill="#E8B89A" stroke="#111111" stroke-width="6"/>
+          </svg>
+        </div>
+
+        <div class="mini-chip">83% <span>STRIKE RATE</span></div>
+        <div class="pill"><span class="acc">@keralainframe</span> &middot; TRACK RECORD</div>
+      </div>
+
+      <!-- VARIANT C: Editorial Paper Dual Portrait -->
+      <div id="var-c" class="variant bg-c">
+        <div class="hl l1">AMAL NEERAD</div>
+        <div class="box">83% STRIKE RATE</div>
+        <div class="hl l3">5/6 BOX OFFICE</div>
+
+        <div class="amal-hero">
+          <img src="assets/images/amal_portrait_bw.jpg" alt="Amal Neerad" />
+        </div>
+
+        <div class="hero-vak">
+          <img class="head" src="assets/images/vakkachan_head.png" alt="Lahel Vakkachan" />
+          <svg class="body" viewBox="0 0 480 420">
+            <path d="M 105 32 Q 150 6 240 2 Q 330 6 375 32 L 415 140 L 352 162 L 344 405 L 136 405 L 128 162 L 65 140 Z" fill="#FFFFFF" stroke="#111111" stroke-width="10" stroke-linejoin="round"/>
+            <path d="M 185 10 Q 240 78 295 10" stroke="#F2A51C" stroke-width="11" fill="none" stroke-linecap="round"/>
+            <path d="M 96 146 Q 42 142 -6 102" stroke="#111111" stroke-width="18" fill="none" stroke-linecap="round"/>
+            <circle cx="-10" cy="98" r="24" fill="#E8B89A" stroke="#111111" stroke-width="6"/>
+          </svg>
+        </div>
+
+        <div class="mini-chip">ZERO PR &middot; <span>FACTS</span></div>
+        <div class="pill"><span class="acc">@keralainframe</span> &middot; VERIFIED</div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#var-a", { opacity: 1 }, 0);
+      tl.set("#var-a", { opacity: 0 }, 1);
+      tl.set("#var-b", { opacity: 1 }, 1);
+      tl.set("#var-b", { opacity: 0 }, 2);
+      tl.set("#var-c", { opacity: 1 }, 2);
+      tl.to({}, { duration: 3 }, 0);
+      window.__timelines["covers"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

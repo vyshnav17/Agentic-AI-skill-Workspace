@@ -1,0 +1,171 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      background: linear-gradient(160deg, #BDEBDE 0%, #D2E6FF 48%, #FDDBC2 100%);
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .ui-card {
+      position: absolute;
+      top: 165px;
+      left: 64px;
+      width: 952px;
+      height: 885px;
+      background: #FFFFFF;
+      border: 5px solid #16161d;
+      border-radius: 34px;
+      padding: 32px;
+      box-shadow: 0 18px 0 rgba(22, 22, 29, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .header { display: flex; justify-content: space-between; align-items: center; }
+    .date-pill {
+      background: #16161d;
+      color: #FFB800;
+      font-size: 24px;
+      font-weight: 900;
+      padding: 12px 24px;
+      border-radius: 999px;
+    }
+    .sub-pill {
+      background: #FEE2E2;
+      color: #DC2626;
+      border: 3px solid #16161d;
+      font-size: 20px;
+      font-weight: 900;
+      padding: 10px 18px;
+      border-radius: 999px;
+    }
+    .duel { display: flex; flex-direction: column; gap: 18px; }
+    .titan {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: #0F172A;
+      color: #FFFFFF;
+      border: 4px solid #16161d;
+      border-radius: 24px;
+      padding: 14px;
+      height: 270px;
+    }
+    .t-img {
+      position: relative;
+      width: 380px;
+      height: 236px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #020617;
+      flex-shrink: 0;
+    }
+    .t-img img.bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(12px) brightness(0.5);
+      transform: scale(1.15);
+    }
+    .t-img img.fg {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      z-index: 2;
+    }
+    .titan .num { font-size: 18px; font-weight: 900; color: #4ADE80; letter-spacing: 0.08em; }
+    .titan .name { font-size: 34px; font-weight: 900; margin-top: 4px; line-height: 1.1; }
+    .titan .fmt {
+      display: inline-block;
+      margin-top: 12px;
+      background: #6C5CE7;
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+    .titan.av .fmt { background: #FF6B35; }
+    .timeline-bar {
+      background: #F1F5F9;
+      border: 3px solid #16161d;
+      border-radius: 20px;
+      padding: 18px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 22px;
+      font-weight: 900;
+      color: #16161d;
+    }
+    .timeline-bar span.b {
+      background: #16161d;
+      color: #4ADE80;
+      padding: 8px 18px;
+      border-radius: 12px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-dunesday" data-width="1080" data-height="1920">
+    <div class="ui-card" id="dune-card">
+      <div class="header">
+        <div class="date-pill">DEC 16–18 • "DUNESDAY"</div>
+        <div class="sub-pill">0 OTHER RELEASES</div>
+      </div>
+
+      <div class="duel">
+        <div class="titan" id="t-dune">
+          <div class="t-img">
+            <img class="bg" src="assets/posters/15_dune_part_three.jpg" alt="" />
+            <img class="fg" src="assets/posters/15_dune_part_three.jpg" alt="Dune 3" />
+          </div>
+          <div>
+            <div class="num">TITAN 01</div>
+            <div class="name">DUNE:<br/>PART THREE</div>
+            <span class="fmt">IMAX EXCLUSIVE SWEEP</span>
+          </div>
+        </div>
+
+        <div class="titan av" id="t-av">
+          <div class="t-img">
+            <img class="bg" src="assets/posters/16_avengers_doomsday.jpg" alt="" />
+            <img class="fg" src="assets/posters/16_avengers_doomsday.jpg" alt="Avengers Doomsday" />
+          </div>
+          <div>
+            <div class="num">TITAN 02</div>
+            <div class="name">AVENGERS:<br/>DOOMSDAY</div>
+            <span class="fmt">INFINITY VISION FORMAT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-bar" id="dune-tl">
+        <span>DEC 16–17 PREMIERES</span>
+        <span class="b">DEC 18 WORLDWIDE</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.from('#dune-card', { scale: 0.92, y: 30, opacity: 0, duration: 0.35, ease: 'back.out(1.4)' }, 0.05)
+        .to('#t-dune', { scale: 1.04, borderColor: '#FFB800', duration: 0.3, ease: 'back.out(1.4)' }, 7.0)
+        .to('#t-dune', { scale: 1.0, borderColor: '#16161d', duration: 0.25 }, 10.6)
+        .to('#t-av', { scale: 1.04, borderColor: '#4ADE80', duration: 0.3, ease: 'back.out(1.4)' }, 10.8)
+        .to('#t-av', { scale: 1.0, borderColor: '#16161d', duration: 0.25 }, 14.5)
+        .to('#dune-tl', { scale: 1.03, backgroundColor: '#EEF2FF', duration: 0.3, ease: 'back.out(1.4)' }, 14.7)
+        .to('#dune-card', { scale: 0.96, opacity: 0, y: -24, duration: 0.25, ease: 'power2.in' }, 26.35);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene-dunesday'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,78 @@
+{
+  "south_india": {
+    "width": 1536,
+    "height": 1536,
+    "points": {
+      "mahe": [
+        438.91,
+        670.94
+      ],
+      "kozhikode": [
+        483.4,
+        753.08
+      ],
+      "kannur": [
+        408.76,
+        638.67
+      ],
+      "kochi": [
+        572.04,
+        998.96
+      ],
+      "thiruvananthapuram": [
+        693.88,
+        1258.48
+      ],
+      "puducherry": [
+        1216.66,
+        626.19
+      ],
+      "karaikal": [
+        1222.06,
+        814.93
+      ],
+      "chennai": [
+        1300.83,
+        413.4
+      ],
+      "bengaluru": [
+        813.67,
+        434.16
+      ]
+    }
+  },
+  "mahe_corridor": {
+    "width": 1536,
+    "height": 1536,
+    "points": {
+      "azhiyoor": [
+        1052.14,
+        1327.93
+      ],
+      "mahe_bridge": [
+        926.31,
+        1056.67
+      ],
+      "mahe_town": [
+        884.37,
+        887.71
+      ],
+      "mahe_north_border": [
+        795.83,
+        668.79
+      ],
+      "new_mahe_kannur": [
+        686.31,
+        471.27
+      ],
+      "river_mouth": [
+        756.21,
+        1025.73
+      ],
+      "river_east": [
+        1350.41,
+        1078.08
+      ]
+    }
+  }
+}

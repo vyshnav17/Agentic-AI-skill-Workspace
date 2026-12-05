@@ -1,0 +1,210 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'AnekMal'; src: url('assets/fonts/AnekMalayalam.ttf') format('truetype'); font-weight: 100 800; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root { perspective: 1100px; width: 1080px; height: 1920px; background: #F4F1EA; position: relative; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #111111; }
+    #cam { transform-style: preserve-3d; position: absolute; inset: 0; width: 1080px; height: 1920px; transform-origin: 50% 48%; }
+    .paper-grid {
+      position: absolute; inset: -120px;
+      background-image: linear-gradient(rgba(17,17,17,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(17,17,17,0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .top-pill {
+      position: absolute; top: 185px; left: 72px;
+      background: #D92B2B; color: #FFFFFF;
+      font-family: 'JetBrainsMono', monospace; font-weight: 800; font-size: 28px;
+      padding: 10px 22px; border: 4px solid #111111; border-radius: 12px; box-shadow: 6px 6px 0 #111111;
+    }
+    .cost-card {
+      position: absolute; top: 265px; left: 72px; width: 936px;
+      background: #FFFFFF; border: 5px solid #111111; border-radius: 22px;
+      padding: 24px 32px; box-shadow: 12px 12px 0 #111111;
+    }
+    .cost-card .lbl { font-family: 'JetBrainsMono', monospace; font-size: 28px; font-weight: 800; color: #D92B2B; }
+    .cost-card .val { font-size: 72px; font-weight: 900; color: #111111; margin: 6px 0; }
+    .bar-bg { width: 100%; height: 32px; background: #E5E7EB; border: 4px solid #111111; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .bar-fill { width: 0%; height: 100%; background: #D92B2B; }
+
+    /* Left Zone: X 72 -> 572 */
+    .ing-stack { position: absolute; top: 600px; left: 72px; width: 500px; display: flex; flex-direction: column; gap: 14px; }
+    .ing-chip {
+      background: #FFFBEB; border: 4px solid #111111; border-radius: 16px; padding: 14px 18px;
+      box-shadow: 8px 8px 0 #111111; opacity: 0; display: flex; justify-content: space-between; align-items: center;
+    }
+    .ing-chip .title { font-family: 'AnekMal', sans-serif; font-size: 30px; font-weight: 800; color: #111111; }
+    .ing-chip .tag { background: #D92B2B; color: #FFFFFF; font-family: 'JetBrainsMono', monospace; font-weight: 800; font-size: 24px; padding: 4px 10px; border-radius: 8px; }
+
+    .burn-badge {
+      position: absolute; top: 1045px; left: 72px; width: 500px;
+      background: #041E16; color: #F2A51C; border: 5px solid #111111; border-radius: 18px;
+      padding: 18px 22px; box-shadow: 10px 10px 0 #111111; opacity: 0;
+      font-family: 'AnekMal', sans-serif; font-size: 34px; font-weight: 800; text-align: center; line-height: 1.25;
+    }
+
+    .raja-rig { position: absolute; left: 590px; top: 615px; width: 480px; height: 820px; z-index: 8; transform-origin: 50% 85%; transform: scale(0.80); }
+    .raja-head-wrap { position: absolute; left: 115px; top: 0px; width: 250px; height: 308px; transform-origin: 50% 86%; z-index: 4; }
+    .raja-head-wrap img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 20px rgba(26,16,37,0.34)); }
+    .raja-body-svg { position: absolute; left: 0; top: 245px; width: 480px; height: 575px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-03-raw-materials" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div class="top-pill">EXPENSE 01 · RAW MATERIALS (FOOD COST)</div>
+
+      <div class="cost-card">
+        <div class="lbl">MONTHLY KITCHEN BURN (40–45%)</div>
+        <div class="val">-₹2.5L TO ₹3.0L</div>
+        <div style="font-family:'JetBrainsMono',monospace; font-weight:800; font-size:28px; color:#555;">DAILY: ₹6,000 – ₹10,000 CASH</div>
+        <div class="bar-bg"><div id="burn-bar" class="bar-fill"></div></div>
+      </div>
+
+      <div class="ing-stack">
+        <div id="i1" class="ing-chip"><span style="display:flex;align-items:center;gap:12px;"><img src="assets/images/thattukada.jpg" alt="Chicken Fry" style="width:48px;height:48px;border-radius:10px;object-fit:cover;border:2px solid #111111;"/><span class="title">ബീഫ് &amp; ചിക്കൻ</span></span><span class="tag">HIGH</span></div>
+        <div id="i2" class="ing-chip"><span class="title">🌾 മൈദ &amp; ഓയിൽ</span><span class="tag">TIN/DAY</span></div>
+        <div id="i3" class="ing-chip"><span class="title">🧅 ഉള്ളി &amp; മസാല</span><span class="tag">PRICE UP</span></div>
+        <div id="i4" class="ing-chip"><span style="display:flex;align-items:center;gap:12px;"><img src="assets/images/chaya.jpg" alt="Chaya" style="width:48px;height:48px;border-radius:10px;object-fit:cover;border:2px solid #111111;"/><span class="title">ചായപ്പൊടി &amp; പാൽ</span></span><span class="tag">300 CUPS</span></div>
+      </div>
+
+      <div id="burn-badge" class="burn-badge">
+        മാസം 3 ലക്ഷം രൂപാ നേരെ അടുപ്പിലോട്ടങ്ങ് എരിഞ്ഞു തീരും!
+      </div>
+
+      <div id="raja" class="raja-rig">
+        <div id="raja-head" class="raja-head-wrap"><img src="assets/images/raja_head.png" alt="Bellari Raja" /></div>
+        <svg class="raja-body-svg" viewBox="0 0 480 575">
+          <defs>
+            <radialGradient id="handGrad" cx="35%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#FAD7B8"/>
+              <stop offset="65%" stop-color="#E0A076"/>
+              <stop offset="100%" stop-color="#A8653E"/>
+            </radialGradient>
+          </defs>
+          <ellipse id="raja-shadow" cx="240" cy="506" rx="115" ry="18" fill="rgba(17,17,17,0.22)"/>
+          <g id="leg-l"><path d="M 205 250 L 185 375 L 175 490" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/><ellipse cx="158" cy="496" rx="34" ry="14" fill="#111111"/></g>
+          <g id="leg-r"><path d="M 275 250 L 298 375 L 308 490" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/><ellipse cx="326" cy="496" rx="34" ry="14" fill="#111111"/></g>
+          <g id="arm-l">
+            <path d="M 156 116 L 130 185" stroke="#1A1025" stroke-width="18" stroke-linecap="round" fill="none"/>
+            <path d="M 156 116 L 130 185" stroke="#475569" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <g id="forearm-l">
+              <path d="M 130 185 L 116 254" stroke="#1A1025" stroke-width="17" stroke-linecap="round" fill="none"/>
+              <path d="M 130 185 L 116 254" stroke="#475569" stroke-width="6" stroke-linecap="round" fill="none"/>
+              <g id="hand-l-rest">
+                <circle cx="114" cy="264" r="24" fill="url(#handGrad)" stroke="#1A1025" stroke-width="6"/>
+              </g>
+              <g id="hand-l-point" opacity="0" style="transform-origin: 114px 260px;">
+                <!-- Pointing 1-Finger Hand (pointing outward along forearm) -->
+                <path d="M 128 248 L 128 282 Q 114 294 98 286 L 94 316 Q 82 324 76 312 L 82 276 Q 74 260 90 246 Q 108 238 128 248 Z"
+                      fill="url(#handGrad)" stroke="#1A1025" stroke-width="5" stroke-linejoin="round"/>
+                <!-- Extended Index Finger pointing outward/down-left -->
+                <path d="M 88 264 L 46 292 Q 38 298 44 306 Q 52 312 62 304 L 96 280"
+                      fill="url(#handGrad)" stroke="#1A1025" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </g>
+          </g>
+          <g id="arm-r">
+            <path d="M 324 116 L 350 185" stroke="#1A1025" stroke-width="18" stroke-linecap="round" fill="none"/>
+            <path d="M 324 116 L 350 185" stroke="#475569" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <g id="forearm-r">
+              <path d="M 350 185 L 364 254" stroke="#1A1025" stroke-width="17" stroke-linecap="round" fill="none"/>
+              <path d="M 350 185 L 364 254" stroke="#475569" stroke-width="6" stroke-linecap="round" fill="none"/>
+              <g id="hand-r-rest">
+                <circle cx="366" cy="264" r="24" fill="url(#handGrad)" stroke="#1A1025" stroke-width="6"/>
+              </g>
+              <g id="hand-r-point" opacity="0" style="transform-origin: 366px 260px;">
+                <path d="M 352 248 L 352 282 Q 366 294 382 286 L 386 316 Q 398 324 404 312 L 398 276 Q 406 260 390 246 Q 372 238 352 248 Z"
+                      fill="url(#handGrad)" stroke="#1A1025" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M 392 264 L 434 292 Q 442 298 436 306 Q 428 312 418 304 L 384 280"
+                      fill="url(#handGrad)" stroke="#1A1025" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </g>
+          </g>
+          <g id="torso">
+            <path d="M 155 55 Q 170 35 205 32 Q 240 48 275 32 Q 310 35 325 55 L 348 118 L 310 132 L 304 260 Q 240 272 176 260 L 170 132 L 132 118 Z"
+                  fill="#064E3B" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M 206 38 Q 240 92 274 38" stroke="#F2A51C" stroke-width="9" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const AL = "152 124", AR = "328 124", LL = "205 252", LR = "275 252";
+      const EL = "130 185", ER = "350 185";
+      function pointLeft(t, shoulderRot, elbowRot) {
+        tl.set("#hand-l-rest", { opacity: 0 }, t);
+        tl.set("#hand-l-point", { opacity: 1 }, t);
+        tl.to("#arm-l", { rotation: shoulderRot, svgOrigin: AL, duration: 0.22, ease: "back.out(1.7)" }, t);
+        tl.to("#forearm-l", { rotation: elbowRot, svgOrigin: EL, duration: 0.22, ease: "back.out(1.7)" }, t);
+        // Animated finger jab
+        tl.to("#hand-l-point", { x: -8, y: 4, duration: 0.12, ease: "power2.out" }, t + 0.22);
+        tl.to("#hand-l-point", { x: 0, y: 0, duration: 0.14, ease: "power2.inOut" }, t + 0.34);
+      }
+      function relaxLeft(t) {
+        tl.set("#hand-l-point", { opacity: 0 }, t);
+        tl.set("#hand-l-rest", { opacity: 1 }, t);
+        tl.to("#arm-l", { rotation: 0, svgOrigin: AL, duration: 0.22, ease: "power2.out" }, t);
+        tl.to("#forearm-l", { rotation: 0, svgOrigin: EL, duration: 0.22, ease: "power2.out" }, t);
+      }
+
+      function starJump(t, peakY) {
+        tl.to("#raja", { scaleY: 0.74, scaleX: 0.85, y: 12, duration: 0.07, ease: "power2.in" }, t);
+        tl.to("#raja-shadow", { scaleX: 1.15, opacity: 0.3, transformOrigin: "50% 50%", duration: 0.07 }, t);
+        tl.to("#raja", { y: peakY, scaleY: 0.86, scaleX: 0.76, duration: 0.17, ease: "power2.out" }, t + 0.07);
+        tl.to("#raja-shadow", { scaleX: 0.45, opacity: 0.08, duration: 0.17 }, t + 0.07);
+        tl.to("#leg-l", { rotation: 40, svgOrigin: LL, duration: 0.17, ease: "power2.out" }, t + 0.07);
+        tl.to("#leg-r", { rotation: -40, svgOrigin: LR, duration: 0.17, ease: "power2.out" }, t + 0.07);
+        tl.to("#arm-l", { rotation: 58, svgOrigin: AL, duration: 0.17, ease: "power2.out" }, t + 0.07);
+        tl.to("#arm-r", { rotation: -58, svgOrigin: AR, duration: 0.17, ease: "power2.out" }, t + 0.07);
+        tl.to("#raja", { y: 8, scaleY: 0.73, scaleX: 0.86, duration: 0.16, ease: "power2.in" }, t + 0.24);
+        tl.to("#raja-shadow", { scaleX: 1.18, opacity: 0.32, duration: 0.16 }, t + 0.24);
+        tl.to(["#leg-l", "#leg-r"], { rotation: 0, duration: 0.15, ease: "power2.out" }, t + 0.24);
+        tl.to("#raja", { y: 0, scaleY: 0.80, scaleX: 0.80, duration: 0.14, ease: "back.out(2)" }, t + 0.40);
+        tl.to("#raja-shadow", { scaleX: 1.0, opacity: 0.22, duration: 0.14 }, t + 0.40);
+      }
+
+      // Continuous subtle camera push-in
+      tl.fromTo("#cam", { scale: 1.0, rotation: 0, rotateY: 0 }, { scale: 1.055, rotation: 0.5, rotateY: 2.2, duration: 19.0, ease: "none" }, 0);
+
+      // Points UP at the -45% burn bar as it fills + leans back in shock!
+      pointLeft(1.1, 104.0, -18);
+      tl.to("#burn-bar", { width: "45%", duration: 2.2, ease: "power3.out" }, 1.2);
+      tl.to("#raja-head", { rotation: -12, duration: 0.2 }, 2.6);
+      tl.to("#raja-head", { rotation: 0, duration: 0.22 }, 3.2);
+
+      // Leans & points at each falling ingredient chip (i1 -> i4)
+      tl.fromTo("#i1", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.5)" }, 4.2);
+      tl.to("#raja", { rotation: -6, duration: 0.2 }, 4.25);
+      pointLeft(4.25, 72.0, -18);
+
+      tl.fromTo("#i2", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.5)" }, 5.6);
+      pointLeft(5.65, 58.0, -18);
+      tl.to("#arm-r", { rotation: -28, svgOrigin: AR, duration: 0.2 }, 5.7);
+
+      tl.fromTo("#i3", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.5)" }, 7.0);
+      pointLeft(7.05, 46.0, -18);
+
+      tl.fromTo("#i4", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.5)" }, 8.4);
+      pointLeft(8.45, 34.0, -18);
+      tl.to("#raja", { rotation: 0, duration: 0.22 }, 9.2);
+      tl.to("#raja-head", { rotation: 10, duration: 0.18 }, 9.2);
+      tl.to("#raja-head", { rotation: 0, duration: 0.2 }, 9.7);
+
+      // Final burn badge slam at 13.5s: Star-Jump + points down at stove burn badge!
+      tl.fromTo("#burn-badge", { opacity: 0, scale: 0.85, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(1.7)" }, 13.5);
+      starJump(13.52, -68);
+      pointLeft(13.92, 26.0, -18);
+      tl.to("#arm-r", { rotation: -24, svgOrigin: AR, duration: 0.2 }, 13.92);
+      tl.to("#cam", { scale: 1.04, duration: 0.3 }, 13.5);
+
+      window.__timelines["scene-03-raw-materials"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

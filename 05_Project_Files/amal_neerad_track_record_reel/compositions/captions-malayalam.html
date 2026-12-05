@@ -1,0 +1,118 @@
+<template>
+  <style>
+    @font-face { font-family: 'NotoMal'; src: url('assets/fonts/NotoSansMalayalam-ExtraBold.ttf') format('truetype'); font-weight: 800; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      background: transparent;
+      overflow: visible;
+    }
+    .cap-group {
+      position: absolute;
+      top: 1475px;
+      left: 112px;
+      width: 856px;
+      text-align: center;
+      background: rgba(244, 241, 234, 0.94);
+      border: 3px solid #111111;
+      border-radius: 14px;
+      padding: 12px 20px;
+      box-shadow: 6px 6px 0 #111111;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .cap-ml {
+      font-family: 'NotoMal', 'Manjari', sans-serif;
+      font-weight: 800;
+      font-size: 38px;
+      line-height: 1.28;
+      color: #D92B2B;
+    }
+    .cap-ml .dk { color: #111111; }
+    .cap-en {
+      margin-top: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #064E3B;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions-malayalam" data-width="1080" data-height="1920"></div>
+
+  <script>
+    (function () {
+      const cues = [
+        // Scene 01 — Hook (0.00 - 11.35)
+        { s: 0.00, e: 1.75, ml: 'ഒരു മിനിറ്റ്... <span class="dk">കേട്ടോടാ!</span>', en: 'HOLD ON · LISTEN UP' },
+        { s: 1.92, e: 6.52, ml: 'അമൽ നീരദ് പടങ്ങൾ <span class="dk">വെറും സ്ലോ മോഷൻ മാത്രമാണോ?</span>', en: 'ALL HYPE & SLOW-MO?' },
+        { s: 6.65, e: 11.20, ml: 'ചുമ്മാ തള്ളണ്ട... <span class="dk">Theatrical കണക്കെടുക്കാം!</span>', en: 'REAL BOX-OFFICE RECEIPTS' },
+
+        // Scene 02 — Iyobinte Pusthakam (11.35 - 21.22)
+        { s: 11.50, e: 15.80, ml: '<span class="dk">2014</span> · ഇയ്യോബിന്റെ പുസ്തകം · ഫഹദും ലാലും', en: 'IYOBINTE PUSTHAKAM (2014)' },
+        { s: 15.95, e: 19.35, ml: '<span class="dk">100+ ദിവസം</span> തിയേറ്ററിൽ ഓടിയ പടം, മോനേ!', en: '100+ DAYS IN THEATRES' },
+        { s: 19.45, e: 21.12, ml: 'Verdict: <span class="dk">SUPER HIT!</span>', en: '1 / 6 · CLEAN WINNER' },
+
+        // Scene 03 — CIA (21.22 - 34.97)
+        { s: 21.35, e: 26.48, ml: '<span class="dk">2017</span> · CIA — നമ്മുടെ ദുൽഖർ സൽമാൻ!', en: 'COMRADE IN AMERICA (2017)' },
+        { s: 26.60, e: 30.15, ml: 'എതിരെ <span class="dk">ബാഹുബലി 2</span> വന്ന് നിന്നിട്ടും...', en: 'CLASHED WITH BAAHUBALI 2' },
+        { s: 30.22, e: 33.08, ml: 'Day 1 തന്നെ <span class="dk">3 കോടി+ ഓപ്പണിങ്ങ്</span> അടിച്ചതാടാ!', en: '₹3 CR+ KERALA DAY 1 OPENING' },
+        { s: 33.18, e: 34.86, ml: 'Verdict: <span class="dk">SUPER HIT!</span>', en: '2 / 6 · BACK TO BACK' },
+
+        // Scene 04 — Varathan (34.97 - 45.45)
+        { s: 35.10, e: 38.70, ml: '<span class="dk">2018</span> · വരത്തൻ · വീണ്ടും ഫഹദ് ഫാസിൽ!', en: 'VARATHAN (2018) · FAHADH' },
+        { s: 38.80, e: 41.82, ml: '<span class="dk">33 കോടി+</span> വേൾഡ് വൈഡ് കളക്ഷൻ!', en: '₹33+ CR WORLDWIDE GROSS' },
+        { s: 41.92, e: 45.34, ml: 'തിയേറ്ററിൽ പൂരം! <span class="dk">Verdict: SUPER HIT!</span>', en: '3 / 6 · HAT-TRICK SUPER HIT' },
+
+        // Scene 05 — Bheeshma Parvam (45.45 - 57.06)
+        { s: 45.58, e: 50.14, ml: '<span class="dk">2022</span> · ഭീഷ്മപർവ്വം · മമ്മൂക്കയുടെ വിളയാട്ടം!', en: 'BHEESHMA PARVAM (2022)' },
+        { s: 50.24, e: 52.65, ml: '<span class="dk">88 കോടി+</span> വേൾഡ് വൈഡ് ഗ്രോസ്സ്!', en: '~₹88.1 CR WORLDWIDE GROSS' },
+        { s: 52.72, e: 56.96, ml: 'തിയേറ്റർ ഇളകി മറിഞ്ഞു! <span class="dk">BLOCKBUSTER!</span>', en: '4 / 6 · ALL-TIME RECORD' },
+
+        // Scene 06 — Bougainvillea (57.06 - 67.18)
+        { s: 57.20, e: 62.24, ml: '<span class="dk">2024</span> · ബോഗയ്ൻവില്ല · ചാക്കോച്ചൻ &amp; ഫഹദ്', en: 'BOUGAINVILLEA (2024)' },
+        { s: 62.34, e: 65.76, ml: '<span class="dk">36 കോടി+ കളക്ഷൻ</span> · സംഗതി ക്ലീൻ!', en: '~₹36–36.7 CR WORLDWIDE GROSS' },
+        { s: 65.86, e: 67.08, ml: 'Verdict: <span class="dk">HIT!</span>', en: '5 / 6 · CLEAN WINNER' },
+
+        // Scene 07 — Bachelor Party Deux (67.18 - 83.66)
+        { s: 67.28, e: 72.44, ml: 'ആടാ, ഇനി <span class="dk">മുഖത്ത് നോക്കി നേരെ പറയും!</span>', en: 'RAW TRUTH · HONEST CALL' },
+        { s: 72.60, e: 76.98, ml: '<span class="dk">2026</span> · ബാച്ചിലർ പാർട്ടി ഡ്യൂ · വലിയ ഹൈപ്പ്!', en: 'BACHELOR PARTY DEUX (2026)' },
+        { s: 77.10, e: 79.58, ml: 'പക്ഷേ തിയേറ്ററിൽ <span class="dk">പടം മൂക്കും കുത്തി വീണു!</span>', en: 'FAILED AT THE BOX OFFICE' },
+        { s: 79.68, e: 83.56, ml: '6–7 കോടി റേഞ്ചിൽ ഒതുങ്ങി · <span class="dk">Verdict: FLOP!</span>', en: '₹6.5–6.8 CR · HONEST FLOP CALL' },
+
+        // Scene 08 — 5/6 Scorecard & CTA (83.66 - 103.65)
+        { s: 83.76, e: 87.74, ml: 'മൊത്തം Track Record: <span class="dk">ആറിൽ അഞ്ചും HIT!</span>', en: '5 / 6 THEATRICAL HIT RATE' },
+        { s: 87.84, e: 90.38, ml: 'Strike Rate: <span class="dk">83 PERCENT!</span>', en: '83% STRIKE RATE' },
+        { s: 90.48, e: 95.24, ml: 'ഒരെണ്ണം പാളിയാലും <span class="dk">5 തവണ ബോക്സ് ഓഫീസ് തൂക്കി!</span>', en: '5 BIG THEATRICAL WINS' },
+        { s: 95.34, e: 99.16, ml: 'നിങ്ങളുടെ <span class="dk">Favourite അമൽ നീരദ് പടം</span> കമന്റ് ചെയ്യ്!', en: 'COMMENT YOUR FAVOURITE FILM' },
+        { s: 99.26, e: 103.55, ml: 'പച്ചയായ കണക്കുകൾക്ക് <span class="dk">@keralainframe ഫോളോ ചെയ്യ്!</span>', en: 'FOLLOW @KERALAINFRAME' }
+      ];
+
+      const root = document.getElementById("root");
+      const tl = gsap.timeline({ paused: true });
+
+      cues.forEach(function (c, i) {
+        const el = document.createElement("div");
+        el.id = "cap-" + i;
+        el.className = "cap-group";
+        el.innerHTML = '<div class="cap-ml">' + c.ml + '</div><div class="cap-en">' + c.en + '</div>';
+        root.appendChild(el);
+
+        tl.set(el, { visibility: "visible", opacity: 0 }, c.s);
+        tl.to(el, { opacity: 1, y: 0, duration: 0.10, ease: "power2.out" }, c.s);
+        tl.to(el, { opacity: 0, duration: 0.10, ease: "power2.in" }, Math.max(c.s + 0.14, c.e - 0.10));
+        tl.set(el, { opacity: 0, visibility: "hidden" }, c.e);
+      });
+
+      window.__timelines["captions-malayalam"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

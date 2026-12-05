@@ -1,0 +1,235 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      background: #F4F1EA;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+      color: #111111;
+    }
+    #cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 45%;
+    }
+    .paper-grid {
+      position: absolute;
+      inset: -120px;
+      background-image:
+        linear-gradient(rgba(17, 17, 17, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark {
+      position: absolute;
+      top: 410px;
+      left: -40px;
+      font-size: 205px;
+      font-weight: 900;
+      color: rgba(6, 78, 59, 0.055);
+      white-space: nowrap;
+    }
+    .step-chip {
+      position: absolute;
+      top: 196px;
+      left: 112px;
+      background: #064E3B;
+      color: #F2A51C;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 28px;
+      font-weight: 800;
+      padding: 10px 22px;
+      border: 4px solid #111111;
+      border-radius: 12px;
+      box-shadow: 6px 6px 0 #111111;
+    }
+    .title {
+      position: absolute;
+      top: 278px;
+      left: 112px;
+      width: 856px;
+      font-size: 60px;
+      font-weight: 900;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+    .title span { color: #D92B2B; }
+    .os-card {
+      position: absolute;
+      top: 430px;
+      left: 112px;
+      width: 856px;
+      background: #FFFFFF;
+      border: 5px solid #111111;
+      border-radius: 22px;
+      padding: 28px 30px;
+      box-shadow: 12px 12px 0 #111111;
+    }
+    .os-head { display: flex; justify-content: space-between; align-items: center; }
+    .os-head .k { font-family: 'JetBrainsMono', monospace; font-size: 28px; font-weight: 800; color: #064E3B; }
+    .os-head .v { font-size: 56px; font-weight: 900; color: #111111; }
+    .os-bar {
+      margin-top: 20px;
+      width: 100%;
+      height: 74px;
+      background: #042F2E;
+      border: 4px solid #111111;
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .os-cut {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 58%;
+      height: 100%;
+      background: #D92B2B;
+      border-left: 5px dashed #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 28px;
+      font-weight: 800;
+      opacity: 0;
+    }
+    .pa-stack { position: absolute; top: 725px; left: 112px; width: 455px; display: flex; flex-direction: column; gap: 16px; }
+    .pa-chip {
+      background: #F2A51C;
+      color: #111111;
+      border: 4px solid #111111;
+      border-radius: 14px;
+      padding: 18px 24px;
+      box-shadow: 8px 8px 0 #111111;
+      font-size: 30px;
+      font-weight: 900;
+      opacity: 0;
+    }
+    .pa-chip span { display: block; font-family: 'JetBrainsMono', monospace; font-size: 28px; font-weight: 800; }
+    .raja-rig {
+      position: absolute;
+      left: 545px;
+      top: 700px;
+      width: 460px;
+      height: 760px;
+      z-index: 7;
+      transform-origin: 50% 85%;
+    }
+    .raja-head-wrap {
+      position: absolute;
+      left: 110px;
+      top: 0;
+      width: 240px;
+      height: 295px;
+      transform-origin: 50% 86%;
+      z-index: 4;
+    }
+    .raja-head-wrap img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0,0,0,0.22)); }
+    .raja-body-svg { position: absolute; left: 0; top: 235px; width: 460px; height: 525px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-05-overseas-pa" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm" class="watermark" data-layout-ignore="true">OVERSEAS + P&amp;A</div>
+
+      <div class="step-chip">STEP 03 · OVERSEAS &amp; P&amp;A</div>
+      <div class="title">OVERSEAS CUT + <span>PROMO BILLS!</span></div>
+
+      <div class="os-card">
+        <div class="os-head">
+          <div class="k">OVERSEAS GROSS</div>
+          <div class="v">₹19.90 CR</div>
+        </div>
+        <div class="os-bar">
+          <div id="os-cut" class="os-cut">FOREIGN EXHIBITOR &gt;50%</div>
+        </div>
+      </div>
+
+      <div class="pa-stack">
+        <div id="pa1" class="pa-chip"><span>EXTRA COST #1</span>P&amp;A · POSTERS &amp; TRAILERS</div>
+        <div id="pa2" class="pa-chip"><span>EXTRA COST #2</span>DIGITAL ADS &amp; PROMOTIONS</div>
+        <div id="pa3" class="pa-chip" style="background:#D92B2B; color:#FFFFFF;"><span>DEDUCTED FROM</span>PRODUCER'S POCKET!</div>
+      </div>
+
+      <div id="raja" class="raja-rig">
+        <div id="raja-head" class="raja-head-wrap">
+          <img src="assets/images/raja_head.png" alt="Bellari Raja" />
+        </div>
+        <svg class="raja-body-svg" viewBox="0 0 460 525">
+          <g id="leg-l">
+            <path d="M 195 244 L 175 360 L 165 470" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <ellipse cx="148" cy="476" rx="32" ry="13" fill="#111111"/>
+          </g>
+          <g id="leg-r">
+            <path d="M 265 244 L 288 360 L 296 470" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <ellipse cx="314" cy="476" rx="32" ry="13" fill="#111111"/>
+          </g>
+          <g id="arm-l">
+            <path d="M 150 112 L 88 140 L 58 72" stroke="#111111" stroke-width="13" stroke-linecap="round" fill="none"/>
+            <circle cx="55" cy="63" r="23" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="arm-r">
+            <path d="M 310 112 L 372 140 L 400 72" stroke="#111111" stroke-width="13" stroke-linecap="round" fill="none"/>
+            <circle cx="403" cy="63" r="23" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="torso">
+            <path d="M 148 52 Q 163 32 197 30 Q 230 45 263 30 Q 297 32 312 52 L 334 114 L 298 128 L 292 250 Q 230 262 168 250 L 162 128 L 126 114 Z"
+                  fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M 198 36 Q 230 78 262 36" stroke="#F2A51C" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const AL = "146 120", AR = "314 120";
+
+      tl.to("#wm", { x: -140, duration: 8.90, ease: "none" }, 0);
+      tl.fromTo("#cam", { scale: 1.0, x: -16 }, { scale: 1.05, x: 14, duration: 2.0, ease: "power2.out" }, 0);
+      tl.to("#raja-head", { rotation: 9, duration: 0.20 }, 0.25);
+      tl.to("#raja", { y: -20, duration: 0.14 }, 0.45);
+      tl.to("#raja", { y: 0, duration: 0.16 }, 0.59);
+
+      // 2.13s: Foreign cut slices >50% + camera shake!
+      tl.fromTo("#os-cut", { opacity: 0, x: 160 }, { opacity: 1, x: 0, duration: 0.30, ease: "power4.out" }, 2.13);
+      tl.to("#cam", { x: -14, y: 8, scale: 1.08, duration: 0.05 }, 2.15);
+      tl.to("#cam", { x: 12, y: -6, duration: 0.05 }, 2.20);
+      tl.to("#cam", { x: 0, y: 0, scale: 1.03, duration: 0.20 }, 2.25);
+      tl.to("#arm-l", { rotation: -28, svgOrigin: AL, duration: 0.20 }, 2.20);
+      tl.to("#arm-r", { rotation: 28, svgOrigin: AR, duration: 0.20 }, 2.20);
+      tl.to("#raja-head", { rotation: -10, duration: 0.18 }, 2.30);
+      tl.to("#raja-head", { rotation: 8, duration: 0.18 }, 2.55);
+
+      // 5.00s: P&A stack slams down one by one + camera pushes left-down!
+      tl.to("#cam", { scale: 1.07, x: 22, y: -20, duration: 0.45, ease: "power3.out" }, 5.00);
+      tl.fromTo("#pa1", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 5.00);
+      tl.fromTo("#pa2", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 5.75);
+      tl.fromTo("#pa3", { opacity: 0, y: -40, scale: 1.1 }, { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: "power4.out" }, 6.80);
+      tl.to("#raja", { y: 20, duration: 0.12 }, 6.82);
+      tl.to("#raja", { y: -18, duration: 0.14 }, 6.94);
+      tl.to("#raja", { y: 0, duration: 0.16 }, 7.08);
+      tl.to("#arm-l", { rotation: 30, svgOrigin: AL, duration: 0.18 }, 6.82);
+      tl.to("#arm-r", { rotation: -30, svgOrigin: AR, duration: 0.18 }, 6.82);
+      tl.to("#raja-head", { rotation: 9, duration: 0.18 }, 7.05);
+      tl.to("#raja-head", { rotation: -8, duration: 0.20 }, 7.45);
+
+      window.__timelines["scene-05-overseas-pa"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

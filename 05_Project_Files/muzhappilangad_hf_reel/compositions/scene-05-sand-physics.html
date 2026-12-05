@@ -1,0 +1,133 @@
+﻿<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root { width: 1080px; height: 1920px; background: #F4F1EA; position: relative; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #111111; }
+    #cam { position: absolute; inset: 0; width: 1080px; height: 1920px; transform-origin: 50% 48%; }
+    .paper-grid {
+      position: absolute; inset: -120px;
+      background-image: linear-gradient(rgba(17,17,17,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(17,17,17,0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark { position: absolute; top: 340px; left: -30px; font-size: 190px; font-weight: 900; color: rgba(6,78,59,0.055); white-space: nowrap; pointer-events: none; }
+    .top-pill {
+      position: absolute; top: 190px; left: 96px;
+      background: #064E3B; color: #F2A51C; font-family: 'JetBrainsMono', monospace; font-weight: 800; font-size: 26px;
+      padding: 10px 22px; border: 4px solid #111111; border-radius: 12px; box-shadow: 6px 6px 0 #111111;
+    }
+    .grid-cards { position: absolute; top: 285px; left: 96px; width: 888px; display: flex; gap: 28px; }
+    .ph-card {
+      flex: 1; background: #041E16; border: 5px solid #111111; border-radius: 18px; padding: 14px;
+      box-shadow: 10px 10px 0 #111111; color: #FFFFFF;
+    }
+    .ph-card canvas { width: 100%; height: 420px; border-radius: 10px; border: 3px solid #111111; display: block; background: #0f172a; }
+    .ph-title { margin-top: 12px; font-size: 26px; font-weight: 900; }
+    .ph-sub { margin-top: 4px; font-family: 'JetBrainsMono', monospace; font-size: 20px; color: #F2A51C; }
+    .ph-card.bad .ph-sub { color: #fca5a5; }
+
+    .raja-rig { position: absolute; left: 540px; top: 870px; width: 450px; height: 740px; z-index: 6; transform-origin: 50% 85%; }
+    .raja-head-wrap { position: absolute; left: 105px; top: 0px; width: 240px; height: 295px; transform-origin: 50% 86%; z-index: 4; }
+    .raja-head-wrap img { width: 100%; height: 100%; object-fit: contain; }
+    .raja-body-svg { position: absolute; left: 0; top: 235px; width: 480px; height: 575px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-05-sand-physics" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm1" class="watermark" data-layout-ignore="true">VOID RATIO</div>
+      <div class="top-pill">SOIL MECHANICS · MACRO CUTAWAY</div>
+
+      <div class="grid-cards">
+        <div id="card-bad" class="ph-card bad">
+          <canvas id="cv-bad" width="400" height="420"></canvas>
+          <div class="ph-title">NORMAL BEACH</div>
+          <div class="ph-sub">UNIFORM · HIGH GAPS</div>
+        </div>
+        <div id="card-good" class="ph-card">
+          <canvas id="cv-good" width="400" height="420"></canvas>
+          <div class="ph-title">MUZHAPPILANGAD</div>
+          <div class="ph-sub">MIXED + SHELL LOCK</div>
+        </div>
+      </div>
+
+      <div id="raja" class="raja-rig">
+        <div id="raja-head" class="raja-head-wrap">
+          <img src="assets/images/honey_bhasi_head.png" alt="Honey Bhasi" />
+        </div>
+        <svg class="raja-body-svg" viewBox="0 0 480 575">
+          <g id="leg-l"><path d="M 205 250 L 185 375 L 175 490" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/><ellipse cx="158" cy="496" rx="34" ry="14" fill="#111111"/></g>
+          <g id="leg-r"><path d="M 275 250 L 298 375 L 308 490" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/><ellipse cx="326" cy="496" rx="34" ry="14" fill="#111111"/></g>
+          <g id="arm-l"><path d="M 156 116 L 96 146 L 66 76" stroke="#111111" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="63" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/></g>
+          <g id="arm-r"><path d="M 324 116 L 386 146 L 414 76" stroke="#111111" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="417" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/></g>
+          <g id="torso">
+            <path d="M 155 55 Q 170 35 205 32 Q 240 48 275 32 Q 310 35 325 55 L 348 118 L 310 132 L 304 260 Q 240 272 176 260 L 170 132 L 132 118 Z" fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M 206 38 Q 240 82 274 38" stroke="#064E3B" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const cBad = document.getElementById("cv-bad").getContext("2d");
+      const cGood = document.getElementById("cv-good").getContext("2d");
+      const state = { t: 0 };
+
+      function drawGrains() {
+        const t = state.t;
+        // Uniform loose sand collapsing
+        cBad.fillStyle = "#16202a"; cBad.fillRect(0, 0, 400, 420);
+        const drop = Math.sin(t * 2.2) * 8;
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 4; c++) {
+            const x = 65 + c * 90, y = 70 + r * 78 + (r < 2 ? drop : 0);
+            cBad.fillStyle = "#e2c48e"; cBad.strokeStyle = "#111"; cBad.lineWidth = 4;
+            cBad.beginPath(); cBad.arc(x, y, 28, 0, Math.PI * 2); cBad.fill(); cBad.stroke();
+          }
+        }
+        // Highlight red void gaps
+        cBad.fillStyle = "rgba(217,43,43,0.45)";
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 3; c++) {
+            cBad.beginPath(); cBad.arc(110 + c * 90, 108 + r * 78, 12, 0, Math.PI * 2); cBad.fill();
+          }
+        }
+
+        // Well-graded Muzhappilangad sand + shell fragments tightly locked
+        cGood.fillStyle = "#0b2922"; cGood.fillRect(0, 0, 400, 420);
+        for (let i = 0; i < 65; i++) {
+          const gx = ((i * 59) % 360) + 20;
+          const gy = ((i * 83) % 380) + 20;
+          const rad = i % 3 === 0 ? 24 : i % 3 === 1 ? 14 : 9;
+          cGood.fillStyle = i % 5 === 0 ? "#f8fafc" : i % 2 === 0 ? "#c9a05e" : "#9b7946";
+          cGood.strokeStyle = "#111"; cGood.lineWidth = 3;
+          cGood.beginPath(); cGood.arc(gx, gy, rad, 0, Math.PI * 2); cGood.fill(); cGood.stroke();
+        }
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const AL = "152 124", AR = "328 124";
+      tl.to(state, { t: 16.67, duration: 16.67, ease: "none", onUpdate: drawGrains }, 0);
+      tl.to("#wm1", { x: -160, duration: 16.67, ease: "none" }, 0);
+      tl.fromTo("#cam", { scale: 1.04 }, { scale: 1.0, duration: 0.8, ease: "power2.out" }, 0);
+
+      tl.fromTo("#card-bad", { y: 24, opacity: 1 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(1.6)" }, 3.8);
+      tl.fromTo("#card-good", { y: 24, opacity: 1 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(1.6)" }, 9.7);
+      tl.to("#cam", { scale: 1.05, x: -12, duration: 0.5, ease: "power2.out" }, 9.7);
+
+      tl.to("#arm-l", { rotation: -34, svgOrigin: AL, duration: 0.22 }, 3.8);
+      tl.to("#raja-head", { rotation: -9, duration: 0.2 }, 4.0);
+      tl.to("#raja", { y: -22, duration: 0.15 }, 9.7);
+      tl.to("#raja", { y: 0, duration: 0.16 }, 9.85);
+      tl.to("#arm-r", { rotation: -26, svgOrigin: AR, duration: 0.22 }, 9.7);
+      tl.to("#raja-head", { rotation: 8, duration: 0.2 }, 10.0);
+
+      drawGrains();
+      window.__timelines["scene-05-sand-physics"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

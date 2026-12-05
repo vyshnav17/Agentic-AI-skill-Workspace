@@ -1,0 +1,244 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'JetBrains Mono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 700; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      overflow: hidden;
+      background: #0B0E14;
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    #map-stage {
+      position: absolute;
+      width: 1536px;
+      height: 1536px;
+      left: -228px;
+      top: 192px;
+      transform-origin: 960px 820px;
+    }
+    #map-stage img {
+      width: 1536px;
+      height: 1536px;
+      display: block;
+      opacity: 0.72;
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(11,14,20,0.22) 20%, rgba(11,14,20,0.9) 90%);
+      pointer-events: none;
+    }
+
+    .header-banner {
+      position: absolute;
+      top: 130px;
+      left: 60px;
+      right: 60px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 46px;
+      line-height: 1.12;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow: 0 4px 18px rgba(0,0,0,0.92);
+    }
+    .header-banner .hl { color: #FFB800; }
+
+    .shared-pill {
+      position: absolute;
+      top: 268px;
+      left: 140px;
+      width: 800px;
+      background: rgba(15, 20, 25, 0.9);
+      border: 1.5px solid rgba(0, 229, 255, 0.45);
+      border-radius: 14px;
+      padding: 16px 28px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: 0.08em;
+      color: #00E5FF;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.65);
+    }
+
+    .cards-stack {
+      position: absolute;
+      top: 440px;
+      left: 110px;
+      width: 860px;
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+    .diff-card {
+      background: rgba(15, 20, 25, 0.92);
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 24px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 18px 42px rgba(0,0,0,0.72);
+      opacity: 0;
+    }
+    .diff-label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 32px;
+      letter-spacing: 0.06em;
+    }
+    .diff-vals {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .plate-kl {
+      background: #FFFFFF;
+      color: #0B0E14;
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: 2px solid #B0B7C3;
+    }
+    .plate-py {
+      background: #FFB800;
+      color: #0B0E14;
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: 2px solid #FFFFFF;
+    }
+
+    .outro-card {
+      position: absolute;
+      top: 620px;
+      left: 110px;
+      width: 860px;
+      background: rgba(15, 20, 25, 0.95);
+      border: 3px solid #FFB800;
+      border-radius: 22px;
+      padding: 44px 36px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.85);
+      opacity: 0;
+    }
+    .outro-kicker {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      color: #00E5FF;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .outro-handle {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 52px;
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+    }
+    .outro-handle span { color: #FFB800; }
+    .outro-cta {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      color: #B0B7C3;
+      letter-spacing: 0.08em;
+    }
+
+    .esri-credit {
+      position: absolute;
+      right: 36px;
+      top: 1580px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      background: rgba(11,14,20,0.55);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-contrast" data-width="1080" data-height="1920">
+    <div id="map-stage">
+      <img src="assets/maps/sat_mahe_corridor.jpg" alt="Mahe Bridge Satellite" />
+    </div>
+
+    <div class="vignette" data-layout-ignore="true"></div>
+
+    <div class="header-banner">
+      ONE BRIDGE • <span class="hl">TWO WORLDS</span>
+    </div>
+
+    <div class="shared-pill" id="shared-pill">
+      SAME LANGUAGE (MALAYALAM) • SAME CULTURE
+    </div>
+
+    <div class="cards-stack" id="cards-stack">
+      <div class="diff-card" id="card-laws">
+        <div class="diff-label">LAWS</div>
+        <div class="diff-vals"><span style="color:#5fb6f2;">KL STATE</span> → <span style="color:#FFB800;">PY UT</span></div>
+      </div>
+
+      <div class="diff-card" id="card-taxes" style="border-color:#30D158;">
+        <div class="diff-label">TAXES &amp; FUEL</div>
+        <div class="diff-vals" style="color:#30D158;">LOWER UT RATES</div>
+      </div>
+
+      <div class="diff-card" id="card-plates" style="border-color:#FFB800;">
+        <div class="diff-label">NUMBER PLATES</div>
+        <div class="diff-vals"><span class="plate-kl">KL-13</span> → <span class="plate-py">PY-03</span></div>
+      </div>
+    </div>
+
+    <div class="outro-card" id="outro-card">
+      <div class="outro-kicker">9 SQ. KM • BIGGEST BORDER WONDER</div>
+      <div class="outro-handle">@kerala<span>inframes</span></div>
+      <div class="outro-cta">FOLLOW • SAVE • SHARE</div>
+    </div>
+
+    <div class="esri-credit" data-layout-ignore="true">Esri, Maxar, Earthstar Geographics</div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // Composed opening frame (per inverse zoom-through Z-sign rule)
+      gsap.set("#map-stage", { scale: 1.32, x: -40, y: 10 });
+      gsap.set(".diff-card", { y: 36, opacity: 0 });
+      gsap.set("#outro-card", { scale: 1.12, opacity: 0 });
+
+      // Continuous slow camera drift across the Mahe bridge
+      tl.to("#map-stage", { scale: 1.18, x: 20, y: -20, duration: 12.5, ease: "power1.inOut" }, 0);
+
+      // 3 comparison cards land on spoken beats (65.5s -> 67.2s master = 4.5s -> 6.2s local)
+      tl.to("#card-laws", { y: 0, opacity: 1, duration: 0.3, ease: "power4.out" }, 4.2);
+      tl.to("#card-taxes", { y: 0, opacity: 1, duration: 0.3, ease: "power4.out" }, 4.85);
+      tl.to("#card-plates", { y: 0, opacity: 1, duration: 0.3, ease: "power4.out" }, 5.5);
+
+      // Cards exit cleanly before payoff/outro (8.3s local = 69.3s master)
+      tl.to("#cards-stack", { y: -30, opacity: 0, duration: 0.3, ease: "power3.in" }, 8.1);
+      tl.to("#shared-pill", { opacity: 0, duration: 0.25 }, 8.1);
+
+      // @keralainframes outro card settles cleanly (8.5s -> 12.5s)
+      tl.to("#outro-card", { scale: 1.0, opacity: 1, duration: 0.45, ease: "power4.out" }, 8.5);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-contrast"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ml">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #F4F1EA;
+      }
+      #root {
+        width: 1080px;
+        height: 1920px;
+        position: relative;
+        background: #F4F1EA;
+      }
+      .scene-wrap, .scene-host {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="91.00"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- Graphics Scenes (Track 0) -->
+      <div id="wrap-01" class="scene-wrap" style="z-index: 1;">
+        <div id="host-01" class="clip scene-host"
+          data-composition-src="compositions/scene-01-hook.html"
+          data-composition-id="scene-01-hook"
+          data-start="0" data-duration="10.00"
+          data-track-index="0" data-track-kind="graphics"></div>
+      </div>
+
+      <div id="wrap-02" class="scene-wrap" style="z-index: 2;">
+        <div id="host-02" class="clip scene-host"
+          data-composition-src="compositions/scene-02-turnover.html"
+          data-composition-id="scene-02-turnover"
+          data-start="10.00" data-duration="15.00"
+          data-track-index="0" data-track-kind="graphics"></div>
+      </div>
+
+      <div id="wrap-03" class="scene-wrap" style="z-index: 3;">
+        <div id="host-03" class="clip scene-host"
+          data-composition-src="compositions/scene-03-raw-materials.html"
+          data-composition-id="scene-03-raw-materials"
+          data-start="25.00" data-duration="19.00"
+          data-track-index="0" data-track-kind="graphics"></div>
+      </div>
+
+      <div id="wrap-04" class="scene-wrap" style="z-index: 4;">
+        <div id="host-04" class="clip scene-host"
+          data-composition-src="compositions/scene-04-porotta-master.html"
+          data-composition-id="scene-04-porotta-master"
+          data-start="44.00" data-duration="16.00"
+          data-track-index="0" data-track-kind="graphics"></div>
+      </div>
+
+      <div id="wrap-05" class="scene-wrap" style="z-index: 5;">
+        <div id="host-05" class="clip scene-host"
+          data-composition-src="compositions/scene-05-monsoon-risks.html"
+          data-composition-id="scene-05-monsoon-risks"
+          data-start="60.00" data-duration="14.00"
+          data-track-index="0" data-track-kind="graphics"></div>
+      </div>
+
+      <div id="wrap-06" class="scene-wrap" style="z-index: 6;">
+        <div id="host-06" class="clip scene-host"
+          data-composition-src="compositions/scene-06-net-profit.html"
+          data-composition-id="scene-06-net-profit"
+          data-start="74.00" data-duration="10.00"
+          data-track-index="0" data-track-kind="graphics"></div>
+      </div>
+
+      <div id="wrap-07" class="scene-wrap" style="z-index: 7;">
+        <div id="host-07" class="clip scene-host"
+          data-composition-src="compositions/scene-07-cta.html"
+          data-composition-id="scene-07-cta"
+          data-start="84.00" data-duration="7.00"
+          data-track-index="0" data-track-kind="graphics"></div>
+      </div>
+
+      <!-- Kinetic Malayalam Captions Overlay (Track 1) -->
+      <div id="host-captions" class="clip scene-host" style="z-index: 20;"
+        data-composition-src="compositions/captions-malayalam.html"
+        data-composition-id="captions-malayalam"
+        data-start="0" data-duration="91.00"
+        data-track-index="1" data-track-kind="captions"
+        data-layout-allow-overlap="true"></div>
+
+      <!-- Persistent @keralainframe Watermark (Track 6) -->
+      <div id="host-watermark" class="clip scene-host" style="z-index: 25;"
+        data-composition-src="compositions/watermark-overlay.html"
+        data-composition-id="watermark-overlay"
+        data-start="0" data-duration="91.00"
+        data-track-index="6" data-track-kind="graphics"
+        data-layout-allow-overlap="true"></div>
+
+      <!-- Voiceover Master (Track 2 — Crystal Clear Bellary Raja Narration) -->
+      <audio id="vo" class="clip"
+        src="assets/audio/voiceover.wav"
+        data-start="0" data-duration="91.01"
+        data-track-index="2" data-track-kind="audio"
+        volume="1.0"></audio>
+
+      <!-- Swagger BGM (Track 3 — Ducked clean under VO) -->
+      <audio id="bgm" class="clip"
+        src="assets/audio/bgm_swagger.wav"
+        data-start="0" data-duration="91.00"
+        data-track-index="3" data-track-kind="audio"
+        volume="0.14" data-fade-in="0.5" data-fade-out="1.5"></audio>
+
+      <!-- Synced SFX Hits (Track 4 & 5) -->
+      <audio id="sfx-stamp-1" class="clip" src="assets/audio/sfx/stamp_hit.wav" data-start="7.50" data-duration="0.80" data-track-index="4" data-track-kind="audio" volume="0.7"></audio>
+      <audio id="sfx-whoosh-1" class="clip" src="assets/audio/sfx/whoosh_1.wav" data-start="9.85" data-duration="0.60" data-track-index="4" data-track-kind="audio" volume="0.55"></audio>
+      <audio id="sfx-counter" class="clip" src="assets/audio/sfx/counter_tick.wav" data-start="10.40" data-duration="2.50" data-track-index="5" data-track-kind="audio" volume="0.45"></audio>
+      <audio id="sfx-banner" class="clip" src="assets/audio/sfx/bass_drop.wav" data-start="20.20" data-duration="1.20" data-track-index="4" data-track-kind="audio" volume="0.7"></audio>
+      <audio id="sfx-whoosh-2" class="clip" src="assets/audio/sfx/whoosh_2.wav" data-start="24.85" data-duration="0.60" data-track-index="4" data-track-kind="audio" volume="0.55"></audio>
+      <audio id="sfx-card-1" class="clip" src="assets/audio/sfx/card_drop.wav" data-start="29.20" data-duration="0.50" data-track-index="5" data-track-kind="audio" volume="0.6"></audio>
+      <audio id="sfx-whoosh-3" class="clip" src="assets/audio/sfx/whoosh_1.wav" data-start="43.85" data-duration="0.60" data-track-index="4" data-track-kind="audio" volume="0.55"></audio>
+      <audio id="sfx-alert" class="clip" src="assets/audio/sfx/stamp_hit.wav" data-start="55.20" data-duration="0.80" data-track-index="4" data-track-kind="audio" volume="0.7"></audio>
+      <audio id="sfx-whoosh-4" class="clip" src="assets/audio/sfx/whoosh_2.wav" data-start="59.85" data-duration="0.60" data-track-index="4" data-track-kind="audio" volume="0.55"></audio>
+      <audio id="sfx-thunder" class="clip" src="assets/audio/sfx/bass_drop.wav" data-start="64.80" data-duration="1.20" data-track-index="5" data-track-kind="audio" volume="0.75"></audio>
+      <audio id="sfx-profit" class="clip" src="assets/audio/sfx/kick_thud.wav" data-start="75.60" data-duration="1.00" data-track-index="4" data-track-kind="audio" volume="0.8"></audio>
+      <audio id="sfx-pop-cta" class="clip" src="assets/audio/sfx/pop.wav" data-start="85.60" data-duration="0.50" data-track-index="5" data-track-kind="audio" volume="0.65"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+
+      // <seams:auto> — generated by seam-stamp.mjs from ledger.json; do not hand-edit.
+      // Regenerate: node <motion-doctrine>/scripts/seam-stamp.mjs --ledger ledger.json --write index.html
+      gsap.set("#wrap-01", { autoAlpha: 1, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set(["#wrap-02","#wrap-03","#wrap-04","#wrap-05","#wrap-07"], { autoAlpha: 0, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set("#wrap-06", { autoAlpha: 0, scale: 1.25, filter: "blur(14px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      
+      // SEAM — hook→turnover : cut-the-curve LEFT (cut @10)
+      tl.to("#wrap-01", { xPercent: -12, autoAlpha: 0, duration: 0.3, ease: "power3.in" }, 9.7);
+      tl.set("#wrap-01", { autoAlpha: 0 }, 10);
+      tl.fromTo("#wrap-02", { xPercent: 12, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.38, ease: "power4.out", immediateRender: false }, 10);
+      
+      // SEAM — turnover→raw : cut-the-curve LEFT (cut @25)
+      tl.to("#wrap-02", { xPercent: -12, autoAlpha: 0, duration: 0.3, ease: "power3.in" }, 24.7);
+      tl.set("#wrap-02", { autoAlpha: 0 }, 25);
+      tl.fromTo("#wrap-03", { xPercent: 12, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.38, ease: "power4.out", immediateRender: false }, 25);
+      
+      // SEAM — raw→master : cut-the-curve LEFT (cut @44)
+      tl.to("#wrap-03", { xPercent: -12, autoAlpha: 0, duration: 0.3, ease: "power3.in" }, 43.7);
+      tl.set("#wrap-03", { autoAlpha: 0 }, 44);
+      tl.fromTo("#wrap-04", { xPercent: 12, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.38, ease: "power4.out", immediateRender: false }, 44);
+      
+      // SEAM — master→monsoon : cut-the-curve LEFT (cut @60)
+      tl.to("#wrap-04", { xPercent: -12, autoAlpha: 0, duration: 0.3, ease: "power3.in" }, 59.7);
+      tl.set("#wrap-04", { autoAlpha: 0 }, 60);
+      tl.fromTo("#wrap-05", { xPercent: 12, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.38, ease: "power4.out", immediateRender: false }, 60);
+      
+      // SEAM — monsoon→profit : inverse zoom-through (cut @74)
+      tl.to("#wrap-05", { scale: 0.8, filter: "blur(14px)", duration: 0.21, ease: "power3.in" }, 73.79);
+      tl.to("#wrap-05", { autoAlpha: 0, duration: 0.21, ease: "none" }, 73.79);
+      tl.set("#wrap-05", { autoAlpha: 0 }, 74);
+      tl.fromTo("#wrap-06", { autoAlpha: 0.15, scale: 1.25, filter: "blur(14px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.48, ease: "expo.out", immediateRender: false }, 74);
+      
+      // SEAM — profit→cta : cut-the-curve LEFT (cut @84)
+      tl.to("#wrap-06", { xPercent: -12, autoAlpha: 0, duration: 0.3, ease: "power3.in" }, 83.7);
+      tl.set("#wrap-06", { autoAlpha: 0 }, 84);
+      tl.fromTo("#wrap-07", { xPercent: 12, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.38, ease: "power4.out", immediateRender: false }, 84);
+      
+      // </seams:auto>
+
+      tl.to({}, { duration: 90.00 }, 0);
+      tl.seek(0);
+    </script>
+  </body>
+</html>

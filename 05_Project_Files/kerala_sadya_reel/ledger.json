@@ -1,0 +1,42 @@
+{
+  "fps": 60,
+  "seams": [
+    {
+      "id": "hook->history",
+      "cut": 11.0,
+      "technique": "zoom-through",
+      "blur": 18,
+      "exit": { "selector": "#host-hook", "axis": "z", "dir": 1, "dur": 0.2 },
+      "entry": { "selector": "#host-history", "axis": "z", "dir": 1, "dur": 0.5, "scanRoot": "#host-history" }
+    },
+    {
+      "id": "history->malabar",
+      "cut": 28.8,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#host-history", "axis": "x", "dir": -1, "dur": 0.3 },
+      "entry": { "selector": "#host-malabar", "axis": "x", "dir": -1, "dur": 0.35, "travel": 10 }
+    },
+    {
+      "id": "malabar->central",
+      "cut": 45.35,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#host-malabar", "axis": "x", "dir": -1, "dur": 0.3 },
+      "entry": { "selector": "#host-central", "axis": "x", "dir": -1, "dur": 0.35, "travel": 10 }
+    },
+    {
+      "id": "central->travancore",
+      "cut": 59.9,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#host-central", "axis": "x", "dir": -1, "dur": 0.3 },
+      "entry": { "selector": "#host-travancore", "axis": "x", "dir": -1, "dur": 0.35, "travel": 10 }
+    },
+    {
+      "id": "travancore->payoff",
+      "cut": 78.4,
+      "technique": "inverse zoom-through",
+      "blur": 18,
+      "exit": { "selector": "#host-travancore", "axis": "z", "dir": -1, "dur": 0.2 },
+      "entry": { "selector": "#host-payoff", "axis": "z", "dir": -1, "dur": 0.5, "scanRoot": "#host-payoff" }
+    }
+  ]
+}

@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>THEYYAM — Cinematic 3D Map News Documentary | @keralainframes</title>
+<style>
+  @font-face { font-family: 'Cinzel'; src: url('vendor/fonts/Cinzel.ttf') format('truetype'); font-weight: 100 900; }
+  @font-face { font-family: 'Montserrat'; src: url('vendor/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+  @font-face { font-family: 'Manjari'; src: url('vendor/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0B0708; }
+  canvas#stage { display: block; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1080" height="1920"></canvas>
+<script src="vendor/three.min.js"></script>
+<script src="data.js"></script>
+<script src="gis_engine.js"></script>
+<script>
+(function () {
+  const W = 1080, H = 1920;
+  const DATA = window.DOC_DATA;
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  // Deterministic PRNG
+  function mulberry32(a) {
+    return function () {
+      let t = a += 0x6D2B79F5;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // Precompute deterministic embers (65) and film grain tile
+  const rng = mulberry32(12012026);
+  const EMBERS = Array.from({ length: 65 }, () => ({
+    x: rng() * W,
+    y: rng() * H,
+    r: 1.5 + rng() * 3.5,
+    vy: 60 + rng() * 140,
+    vx: (rng() - 0.5) * 45,
+    phase: rng() * Math.PI * 2,
+    alpha: 0.35 + rng() * 0.55,
+  }));
+
+  // Palm-leaf subtle texture offscreen canvas
+  const palmTex = document.createElement('canvas');
+  palmTex.width = 512; palmTex.height = 512;
+  const pctx = palmTex.getContext('2d');
+  pctx.fillStyle = 'rgba(0,0,0,0)';
+  pctx.fillRect(0, 0, 512, 512);
+  for (let y = 0; y < 512; y += 3) {
+    pctx.fillStyle = y % 6 === 0 ? 'rgba(230,184,77,0.025)' : 'rgba(0,0,0,0.04)';
+    pctx.fillRect(0, y, 512, 1);
+  }
+  for (let i = 0; i < 600; i++) {
+    pctx.fillStyle = rng() > 0.5 ? 'rgba(255,220,170,0.018)' : 'rgba(0,0,0,0.03)';
+    pctx.fillRect(rng() * 512, rng() * 512, 2, 2);
+  }
+
+  // Image assets map
+  const IMG_FILES = {
+    kk_fire: 'assets/kk_fire_entry.jpg',
+    kk_payyannur: 'assets/kk_payyannur.jpg',
+    kk_perf: 'assets/kk_performance.jpg',
+    kk_pit: 'assets/kk_fire_pit.jpg',
+    wk_main: 'assets/wk_main.jpg',
+    wk_25: 'assets/wk_25.jpg',
+    wk_vellattam: 'assets/wk_vellattam.jpg',
+    wk_neeliyath: 'assets/wk_neeliyath.jpg',
+    gulikan_21: 'assets/gulikan_21.jpg',
+    gulikan_kannur: 'assets/gulikan_kannur.jpg',
+    gulikan_wayanad: 'assets/gulikan_wayanad.jpg',
+    makeup_face: 'assets/makeup_face.jpg',
+    makeup_01: 'assets/makeup_01.jpg',
+    chenda_perf: 'assets/chenda_performer.jpg',
+    chenda_melam: 'assets/chenda_melam.jpg',
+    nilavilakku: 'assets/nilavilakku_brass.jpg',
+    insta_dp: 'assets/insta_dp.png',
+    poster: 'assets/poster.jpg',
+  };
+  const IMGS = {};
+
+  function loadImage(src) {
+    return new Promise((res, rej) => {
+      const im = new Image();
+      im.onload = () => res(im);
+      im.onerror = rej;
+      im.src = src;
+    });
+  }
+
+  // Easing & math helpers
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  const lerp = (a, b, t) => a + (b - a) * clamp01(t);
+  const easeOutCubic = x => 1 - Math.pow(1 - clamp01(x), 3);
+  const easeInOutCubic = x => {
+    const t = clamp01(x);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  };
+  const springOut = x => {
+    const t = clamp01(x);
+    return t === 0 ? 0 : t === 1 ? 1 : 1 - Math.pow(2, -10 * t) * Math.cos((t * 10 - 0.75) * (2 * Math.PI / 3));
+  };
+
+  function drawCoverImage(im, x, y, w, h, zoom = 1.0, panX = 0, panY = 0, focusY = 0.35) {
+    if (!im) return;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.clip();
+    const scale = Math.max(w / im.width, h / im.height) * zoom;
+    const dw = im.width * scale;
+    const dh = im.height * scale;
+    const dx = x + (w - dw) * 0.5 + panX;
+    const dy = y + (h - dh) * focusY + panY;
+    ctx.drawImage(im, dx, dy, dw, dh);
+    ctx.restore();
+  }
+
+  function drawOrnamentFrame(x, y, w, h, alpha = 1.0, glowColor = '#E6B84D') {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = glowColor;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x, y, w, h);
+    ctx.strokeStyle = 'rgba(230, 184, 77, 0.38)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x + 8, y + 8, w - 16, h - 16);
+    // Corner temple brackets
+    const c = 22;
+    ctx.strokeStyle = '#FFB800';
+    ctx.lineWidth = 3.5;
+    const corners = [
+      [x, y, 1, 1], [x + w, y, -1, 1],
+      [x, y + h, 1, -1], [x + w, y + h, -1, -1]
+    ];
+    for (const [cx, cy, sx, sy] of corners) {
+      ctx.beginPath();
+      ctx.moveTo(cx + sx * c, cy);
+      ctx.lineTo(cx, cy);
+      ctx.lineTo(cx, cy + sy * c);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawPhotoCard(im, cx, cy, w, h, tiltDeg, zoom, alpha, label, sublabel, focusY = 0.32) {
+    if (alpha <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(cx, cy);
+    ctx.rotate(tiltDeg * Math.PI / 180);
+    // Drop shadow
+    ctx.shadowColor = 'rgba(0,0,0,0.82)';
+    ctx.shadowBlur = 42;
+    ctx.shadowOffsetY = 18;
+    ctx.fillStyle = '#180B0D';
+    ctx.fillRect(-w / 2 - 10, -h / 2 - 10, w + 20, h + (label ? 76 : 20));
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
+
+    drawCoverImage(im, -w / 2, -h / 2, w, h, zoom, 0, 0, focusY);
+    drawOrnamentFrame(-w / 2 - 10, -h / 2 - 10, w + 20, h + (label ? 76 : 20), 0.9, '#E6B84D');
+
+    if (label) {
+      ctx.fillStyle = '#F5E6D3';
+      ctx.font = '800 24px Montserrat, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(label.toUpperCase(), 0, h / 2 + 28);
+      if (sublabel) {
+        ctx.fillStyle = '#E6B84D';
+        ctx.font = '600 17px Montserrat, sans-serif';
+        ctx.fillText(sublabel, 0, h / 2 + 54);
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawEmbers(t, intensity = 0.5) {
+    if (intensity <= 0.01) return;
+    ctx.save();
+    for (const em of EMBERS) {
+      const yy = ((em.y - t * em.vy) % H + H) % H;
+      const xx = em.x + Math.sin(t * 2.1 + em.phase) * 28 + t * em.vx * 0.25;
+      const wx = ((xx % W) + W) % W;
+      const flicker = 0.55 + 0.45 * Math.sin(t * 9.0 + em.phase);
+      ctx.globalAlpha = em.alpha * intensity * flicker;
+      const grad = ctx.createRadialGradient(wx, yy, 0, wx, yy, em.r * 3.2);
+      grad.addColorStop(0, '#FFF3B0');
+      grad.addColorStop(0.4, '#FF6B1A');
+      grad.addColorStop(1, 'rgba(217,43,43,0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(wx, yy, em.r * 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawBackground(t, warmth = 0.5) {
+    const grad = ctx.createRadialGradient(W * 0.5, H * 0.42, 80, W * 0.5, H * 0.5, H * 0.72);
+    const rCenter = Math.round(38 + 38 * warmth);
+    const gCenter = Math.round(8 + 10 * warmth);
+    grad.addColorStop(0, `rgb(${rCenter}, ${gCenter}, 12)`);
+    grad.addColorStop(0.6, '#140608');
+    grad.addColorStop(1, '#070405');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+    // Palm-leaf subtle texture
+    ctx.save();
+    const pat = ctx.createPattern(palmTex, 'repeat');
+    ctx.fillStyle = pat;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+
+  function drawVignette() {
+    const vg = ctx.createRadialGradient(W / 2, H * 0.46, W * 0.28, W / 2, H * 0.5, H * 0.68);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, 'rgba(5,2,3,0.78)');
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  // Vector Symbolism: Karinelli tree silhouette + twin serpents (Kandanar Kelan)
+  function drawKarinelliAndSerpents(cx, cy, t, treeAlpha, serpentAlpha) {
+    if (treeAlpha > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = treeAlpha;
+      ctx.translate(cx, cy);
+      ctx.fillStyle = '#0D0506';
+      ctx.strokeStyle = '#FF6B1A';
+      ctx.lineWidth = 2;
+      // Trunk and gnarled branches
+      ctx.beginPath();
+      ctx.moveTo(-26, 260);
+      ctx.quadraticCurveTo(-14, 100, -18, -40);
+      ctx.lineTo(-95, -150);
+      ctx.lineTo(-82, -162);
+      ctx.lineTo(-10, -70);
+      ctx.lineTo(0, -190);
+      ctx.lineTo(14, -190);
+      ctx.lineTo(18, -75);
+      ctx.lineTo(96, -155);
+      ctx.lineTo(108, -142);
+      ctx.lineTo(22, -35);
+      ctx.quadraticCurveTo(18, 100, 30, 260);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    if (serpentAlpha > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = serpentAlpha;
+      const sway = Math.sin(t * 2.2) * 8;
+      for (const side of [-1, 1]) {
+        ctx.save();
+        ctx.translate(cx + side * 165, cy - 20);
+        ctx.scale(side, 1);
+        ctx.strokeStyle = '#E6B84D';
+        ctx.lineWidth = 6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, 140);
+        ctx.bezierCurveTo(45 + sway, 80, -40 - sway, 15, 22, -55);
+        ctx.bezierCurveTo(40, -85, 5, -110, -12, -95);
+        ctx.stroke();
+        // Hooded head glow
+        ctx.fillStyle = '#FFB800';
+        ctx.beginPath();
+        ctx.ellipse(-6, -98, 14, 9, -0.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+  }
+
+  // Vector Symbolism: Traditional Bow & Arrow (Wayanattu Kulavan)
+  function drawBowAndArrow(cx, cy, t, alpha) {
+    if (alpha <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(cx, cy);
+    const drawBack = 0.5 + 0.5 * Math.sin(t * 1.4);
+    ctx.strokeStyle = '#E6B84D';
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.arc(-40, 0, 130, -Math.PI * 0.42, Math.PI * 0.42);
+    ctx.stroke();
+    // Bowstring
+    ctx.strokeStyle = '#F5E6D3';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(-40 + Math.cos(-Math.PI * 0.42) * 130, Math.sin(-Math.PI * 0.42) * 130);
+    ctx.lineTo(-10 - drawBack * 28, 0);
+    ctx.lineTo(-40 + Math.cos(Math.PI * 0.42) * 130, Math.sin(Math.PI * 0.42) * 130);
+    ctx.stroke();
+    // Arrow
+    ctx.strokeStyle = '#FFB800';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(-10 - drawBack * 28, 0);
+    ctx.lineTo(135 - drawBack * 18, 0);
+    ctx.stroke();
+    ctx.fillStyle = '#FFB800';
+    ctx.beginPath();
+    ctx.moveTo(152 - drawBack * 18, 0);
+    ctx.lineTo(128 - drawBack * 18, -12);
+    ctx.lineTo(128 - drawBack * 18, 12);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Persistent Top Branding & Safe Header
+  function drawPersistentHeader(t, chapterText) {
+    ctx.save();
+    // Subtle top gradient bar
+    const tg = ctx.createLinearGradient(0, 0, 0, 175);
+    tg.addColorStop(0, 'rgba(8,4,5,0.88)');
+    tg.addColorStop(1, 'rgba(8,4,5,0)');
+    ctx.fillStyle = tg;
+    ctx.fillRect(0, 0, W, 175);
+
+    // Avatar + Instagram Glyph + @keralainframes
+    const bx = 56, by = 60;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(bx + 26, by + 26, 26, 0, Math.PI * 2);
+    ctx.clip();
+    if (IMGS.insta_dp) ctx.drawImage(IMGS.insta_dp, bx, by, 52, 52);
+    ctx.restore();
+    ctx.strokeStyle = '#E6B84D';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(bx + 26, by + 26, 27, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Instagram icon vector
+    const ix = bx + 68, iy = by + 13;
+    ctx.strokeStyle = '#F5E6D3';
+    ctx.lineWidth = 2.2;
+    ctx.strokeRect(ix, iy, 24, 24);
+    ctx.beginPath();
+    ctx.arc(ix + 12, iy + 12, 5.5, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = '#F5E6D3';
+    ctx.beginPath();
+    ctx.arc(ix + 18.5, iy + 5.5, 1.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 24px Montserrat, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('@keralainframes', ix + 34, by + 33);
+
+    // Right status pill
+    if (chapterText) {
+      ctx.font = '700 18px Montserrat, sans-serif';
+      const tw = ctx.measureText(chapterText).width;
+      const pw = tw + 36, px = W - 56 - pw, py = by + 6;
+      ctx.fillStyle = 'rgba(110, 12, 18, 0.85)';
+      ctx.strokeStyle = 'rgba(230, 184, 77, 0.65)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(px, py, pw, 40, 20);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#FFB800';
+      ctx.textAlign = 'center';
+      ctx.fillText(chapterText, px + pw / 2, py + 26);
+    }
+    ctx.restore();
+  }
+
+  // Synchronized English Captions (strictly Y: 1455-1585, above Y=1630 Instagram dead zone)
+  function drawCaptions(t) {
+    const cap = DATA.captions.find(c => t >= c.start && t <= c.end);
+    if (!cap) return;
+    const fade = Math.min(clamp01((t - cap.start) / 0.14), clamp01((cap.end - t) / 0.14));
+    ctx.save();
+    ctx.globalAlpha = fade;
+    ctx.font = '700 33px Montserrat, sans-serif';
+    ctx.textAlign = 'center';
+
+    // Word-wrap into max 2 lines inside 900px width
+    const words = cap.text.split(' ');
+    const lines = [];
+    let cur = '';
+    for (const w of words) {
+      const test = cur ? cur + ' ' + w : w;
+      if (ctx.measureText(test).width > 880 && cur) {
+        lines.push(cur);
+        cur = w;
+      } else {
+        cur = test;
+      }
+    }
+    if (cur) lines.push(cur);
+
+    const lineH = 44;
+    const boxH = lines.length * lineH + 28;
+    const maxW = Math.max(...lines.map(l => ctx.measureText(l).width)) + 56;
+    const bx = (W - maxW) / 2;
+    const by = 1525 - boxH / 2;
+
+    ctx.fillStyle = 'rgba(11, 7, 8, 0.86)';
+    ctx.strokeStyle = 'rgba(230, 184, 77, 0.45)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(bx, by, maxW, boxH, 14);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.shadowColor = 'rgba(0,0,0,0.9)';
+    ctx.shadowBlur = 8;
+    lines.forEach((ln, i) => {
+      ctx.fillText(ln, W / 2, by + 42 + i * lineH);
+    });
+    ctx.restore();
+  }
+
+  // Main deterministic render function
+  function renderFrame(t) {
+    ctx.clearRect(0, 0, W, H);
+
+    let chapterLabel = 'KALIYATTA MAHOTSAVAM';
+    let emberLevel = 0.35;
+
+    // ---------------------------------------------------------
+    // ACT I: OPENING HOOK (0.00 - 14.00s)
+    // ---------------------------------------------------------
+    if (t < 14.0) {
+      drawBackground(t, 0.85);
+      emberLevel = t < 4.5 ? 0.9 : 0.45;
+      if (t < 4.5) {
+        const p = t / 4.5;
+        ctx.save();
+        ctx.globalAlpha = clamp01(t / 0.4) * (1 - clamp01((t - 4.1) / 0.4));
+        drawCoverImage(IMGS.kk_fire, 0, 0, W, H, 1.04 + p * 0.08, 0, 0, 0.30);
+        // Crimson-amber gradient overlay
+        const g = ctx.createLinearGradient(0, 200, 0, 1600);
+        g.addColorStop(0, 'rgba(11,7,8,0.72)');
+        g.addColorStop(0.45, 'rgba(110,12,18,0.22)');
+        g.addColorStop(1, 'rgba(11,7,8,0.88)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+
+        // Title reveal at 1.2s
+        const ta = easeOutCubic((t - 0.9) / 0.7);
+        ctx.globalAlpha *= ta;
+        ctx.textAlign = 'center';
+        ctx.shadowColor = 'rgba(0,0,0,0.92)';
+        ctx.shadowBlur = 18;
+        ctx.fillStyle = '#FFB800';
+        ctx.font = '800 22px Montserrat, sans-serif';
+        ctx.fillText('PAYYAN VALAPPU THARAVADU · OTHAYAMMADAM', W / 2, 1080);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '900 62px Cinzel, serif';
+        ctx.fillText('KALIYATTA', W / 2, 1165);
+        ctx.fillStyle = '#FFB800';
+        ctx.fillText('MAHOTSAVAM', W / 2, 1235);
+        ctx.fillStyle = '#F5E6D3';
+        ctx.font = '700 24px Montserrat, sans-serif';
+        ctx.fillText('NOV 30 – DEC 1, 2026  ·  CHERUKUNNU, KANNUR', W / 2, 1292);
+        ctx.shadowBlur = 0;
+        ctx.restore();
+      } else if (t < 9.75) {
+        const lt = t - 4.5;
+        const a = clamp01(lt / 0.45) * (1 - clamp01((t - 9.35) / 0.4));
+        drawPhotoCard(IMGS.wk_neeliyath, W / 2, 780, 760, 940, -1.2 + lt * 0.3, 1.02 + lt * 0.015, a, 'Sree Wayanattu Kulavan', 'Guardian Deity of North Malabar', 0.25);
+      } else {
+        const lt = t - 9.75;
+        const a = clamp01(lt / 0.4) * (1 - clamp01((t - 13.6) / 0.4));
+        drawPhotoCard(IMGS.chenda_perf, W * 0.38, 620, 560, 420, -3.5, 1.03 + lt * 0.02, a, 'Sacred Chenda', 'Ritual Percussion', 0.35);
+        drawPhotoCard(IMGS.makeup_01, W * 0.62, 1060, 560, 420, 3.0, 1.03 + lt * 0.02, a, 'Mukhathezhuthu', 'Traditional Face Art', 0.35);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // ACT II: 3D GIS GEOGRAPHIC DESCENT (14.00 - 36.35s)
+    // ---------------------------------------------------------
+    else if (t < 36.35) {
+      chapterLabel = 'GIS LOCATION · KANNUR';
+      emberLevel = 0.15;
+      const gisCanvas = window.GIS_ENGINE.renderGIS(t);
+      ctx.drawImage(gisCanvas, 0, 0, W, H);
+
+      // 3D-projected place-name pins
+      const pins = [
+        { name: 'KERALA', lon: 76.5120, lat: 10.3529, show: t < 24.0 },
+        { name: 'KANNUR', lon: 75.3738, lat: 11.8764, show: t >= 17.0 && t < 28.5 },
+        { name: 'CHERUKUNNU', lon: 75.2954, lat: 11.9973, show: t >= 23.0 && t < 31.5 },
+        { name: 'OTHAYAMMADAM', lon: 75.3038, lat: 11.9977, show: t >= 25.0 && t < 31.6 },
+      ];
+      for (const pin of pins) {
+        if (!pin.show) continue;
+        const sp = window.GIS_ENGINE.projectToScreen(pin.lon, pin.lat, 0.8);
+        if (sp.visible && sp.x > 60 && sp.x < W - 60 && sp.y > 280 && sp.y < 1200) {
+          ctx.save();
+          ctx.fillStyle = '#FFB800';
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, 7, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#D92B2B';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, 14, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.font = '800 20px Montserrat, sans-serif';
+          const tw = ctx.measureText(pin.name).width;
+          ctx.fillStyle = 'rgba(18, 6, 8, 0.86)';
+          ctx.beginPath();
+          ctx.roundRect(sp.x - tw / 2 - 14, sp.y - 48, tw + 28, 30, 8);
+          ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.textAlign = 'center';
+          ctx.fillText(pin.name, sp.x, sp.y - 26);
+          ctx.restore();
+        }
+      }
+
+      // Subtle dark top/bottom scrim for readability
+      const sc = ctx.createLinearGradient(0, 0, 0, H);
+      sc.addColorStop(0, 'rgba(11,7,8,0.65)');
+      sc.addColorStop(0.25, 'rgba(11,7,8,0)');
+      sc.addColorStop(0.75, 'rgba(11,7,8,0)');
+      sc.addColorStop(1, 'rgba(11,7,8,0.85)');
+      ctx.fillStyle = sc;
+      ctx.fillRect(0, 0, W, H);
+
+      // Animated GIS Telemetry HUD Pill (Top Center)
+      const p = clamp01((t - 14.0) / 17.5);
+      let locName = 'INDIA → KERALA';
+      let coordsTxt = '10.3529° N, 76.5120° E';
+      if (p > 0.32 && p <= 0.62) { locName = 'NORTH KERALA → KANNUR'; coordsTxt = '11.8764° N, 75.3738° E'; }
+      else if (p > 0.62 && p <= 0.80) { locName = 'KANNUR → CHERUKUNNU'; coordsTxt = '11.9973° N, 75.2954° E'; }
+      else if (p > 0.80) { locName = 'OTHAYAMMADAM · DEVASTHANAM'; coordsTxt = '11.9977° N, 75.3038° E'; }
+
+      ctx.save();
+      ctx.fillStyle = 'rgba(20, 8, 10, 0.88)';
+      ctx.strokeStyle = '#E6B84D';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.roundRect(120, 178, 840, 94, 16);
+      ctx.fill();
+      ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#FFB800';
+      ctx.font = '800 26px Montserrat, sans-serif';
+      ctx.fillText(locName, W / 2, 218);
+      ctx.fillStyle = '#F5E6D3';
+      ctx.font = '700 20px Montserrat, sans-serif';
+      ctx.fillText(coordsTxt, W / 2, 252);
+      ctx.restore();
+
+      // Destination marker callout (21.5s - 31.5s)
+      if (t >= 21.5 && t < 31.6) {
+        const da = clamp01((t - 21.5) / 0.5) * (1 - clamp01((t - 31.1) / 0.5));
+        ctx.save();
+        ctx.globalAlpha = da;
+        ctx.fillStyle = 'rgba(18, 6, 8, 0.90)';
+        ctx.strokeStyle = '#D92B2B';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(110, 1180, 860, 175, 18);
+        ctx.fill();
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#FFB800';
+        ctx.font = '800 22px Montserrat, sans-serif';
+        ctx.fillText('FESTIVAL VENUE', W / 2, 1222);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '900 29px Montserrat, sans-serif';
+        ctx.fillText('PAYYAN VALAPPU THARAVADU', W / 2, 1265);
+        ctx.fillStyle = '#F5E6D3';
+        ctx.font = '700 24px Montserrat, sans-serif';
+        ctx.fillText('Sree Wayanattu Kulavan Devasthanam', W / 2, 1303);
+        ctx.fillStyle = '#E6B84D';
+        ctx.font = '700 20px Montserrat, sans-serif';
+        ctx.fillText('Othayammadam, Cherukunnu, Kannur · Nov 30 – Dec 1, 2026', W / 2, 1338);
+        ctx.restore();
+      }
+
+      // Poster + Malayalam Calendar Overlay (31.6 - 36.35s)
+      if (t >= 31.5) {
+        const pa = clamp01((t - 31.5) / 0.45) * (1 - clamp01((t - 35.95) / 0.4));
+        drawPhotoCard(IMGS.poster, W / 2, 740, 620, 760, 0, 1.0, pa, 'Vrischikam 14 & 15 (1201)', 'Monday, Nov 30 – Tuesday, Dec 1, 2026', 0.5);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // ACT III: MAIN HIGHLIGHTS TEASE (36.35 - 44.85s)
+    // ---------------------------------------------------------
+    else if (t < 44.85) {
+      drawBackground(t, 0.75);
+      emberLevel = 0.65;
+      const lt = t - 36.35;
+      const a = clamp01(lt / 0.4) * (1 - clamp01((t - 44.45) / 0.4));
+      drawPhotoCard(IMGS.kk_pit, W * 0.5, 530, 740, 440, -1.5, 1.02 + lt * 0.015, a, 'Kandanar Kelan', 'Sacred Agnipravesham', 0.35);
+      drawPhotoCard(IMGS.wk_main, W * 0.5, 1080, 740, 460, 1.5, 1.02 + lt * 0.015, a, 'Wayanattu Kulavan', 'Thirumuttathe Purappad', 0.28);
+    }
+
+    // ---------------------------------------------------------
+    // ACT IV: KANDANAR KELAN — MAXIMUM INTENSITY (44.85 - 93.35s)
+    // ---------------------------------------------------------
+    else if (t < 93.35) {
+      chapterLabel = 'KANDANAR KELAN';
+      drawBackground(t, 0.95);
+      emberLevel = t > 52.0 ? 0.95 : 0.6;
+
+      if (t < 52.25) {
+        const lt = t - 44.85;
+        const a = clamp01(lt / 0.4) * (1 - clamp01((t - 51.85) / 0.4));
+        drawPhotoCard(IMGS.kk_perf, W / 2, 750, 740, 920, 0, 1.02 + lt * 0.015, a, 'Kandanar Kelan', 'Legend of Extraordinary Courage', 0.25);
+      } else if (t < 67.20) {
+        // Wildfire + Karinelli Tree + Twin Serpents
+        const lt = t - 52.25;
+        const a = clamp01(lt / 0.4) * (1 - clamp01((t - 66.80) / 0.4));
+        ctx.save();
+        ctx.globalAlpha = a * 0.45;
+        drawCoverImage(IMGS.kk_pit, 0, 180, W, 1220, 1.08 + lt * 0.01, 0, 0, 0.4);
+        ctx.restore();
+        const serpAlpha = clamp01((t - 60.5) / 0.7) * a;
+        drawKarinelliAndSerpents(W / 2, 760, t, a, serpAlpha);
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#FFB800';
+        ctx.font = '800 24px Montserrat, sans-serif';
+        ctx.fillText(t > 60.5 ? 'THE KARINELLI TREE & TWIN SERPENTS' : 'THE WILDFIRE LEGEND', W / 2, 1180);
+        ctx.restore();
+      } else if (t < 81.55) {
+        // Rebirth by Wayanattu Kulavan
+        const lt = t - 67.20;
+        const a = clamp01(lt / 0.45) * (1 - clamp01((t - 81.15) / 0.4));
+        drawPhotoCard(IMGS.wk_vellattam, W * 0.34, 620, 480, 600, -2.5, 1.03, a, 'Wayanattu Kulavan', 'Giver of Rebirth', 0.28);
+        drawPhotoCard(IMGS.kk_payyannur, W * 0.66, 940, 480, 620, 2.5, 1.03, a, 'Kandanar Kelan', 'Sacred Place at His Left', 0.25);
+      } else {
+        // Agnipravesham + Dec 1 4:00 AM timing emphasis
+        const lt = t - 81.55;
+        const a = clamp01(lt / 0.4) * (1 - clamp01((t - 92.95) / 0.4));
+        drawPhotoCard(IMGS.kk_fire, W / 2, 700, 740, 860, 0, 1.03 + lt * 0.015, a, 'Agnipravesham', 'Twin Serpents · Sacred Fire Entry', 0.28);
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.fillStyle = 'rgba(140, 15, 20, 0.92)';
+        ctx.strokeStyle = '#FFB800';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(170, 1235, 740, 88, 14);
+        ctx.fill();
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#FFB800';
+        ctx.font = '900 30px Montserrat, sans-serif';
+        ctx.fillText('DEC 1 · 4:00 AM — PURAPPAD', W / 2, 1290);
+        ctx.restore();
+      }
+    }
+
+    // ---------------------------------------------------------
+    // ACT V: WAYANATTU KULAVAN — DEVOTIONAL (93.35 - 130.70s)
+    // ---------------------------------------------------------
+    else if (t < 130.70) {
+      chapterLabel = 'WAYANATTU KULAVAN';
+      drawBackground(t, 0.55);
+      emberLevel = 0.25;
+
+      if (t < 98.70) {
+        const lt = t - 93.35;
+        const a = clamp01(lt / 0.45) * (1 - clamp01((t - 98.3) / 0.4));
+        drawPhotoCard(IMGS.nilavilakku, W / 2, 750, 780, 620, 0, 1.04 + lt * 0.02, a, 'Wayanattu Kulavan', 'Affectionately Called Thondachan', 0.45);
+      } else if (t < 113.70) {
+        const lt = t - 98.70;
+        const a = clamp01(lt / 0.45) * (1 - clamp01((t - 113.3) / 0.4));
+        drawPhotoCard(IMGS.wk_vellattam, W / 2, 650, 660, 740, 0, 1.02 + lt * 0.01, a, 'Traditional Origin Legend', 'Divine Form · Bow & Arrow', 0.28);
+        if (t > 105.0) {
+          drawBowAndArrow(W / 2, 1210, t, clamp01((t - 105.0) / 0.6) * a);
+        }
+      } else {
+        const lt = t - 113.70;
+        const a = clamp01(lt / 0.45) * (1 - clamp01((t - 130.3) / 0.4));
+        const im = t < 122.0 ? IMGS.wk_main : IMGS.wk_25;
+        drawPhotoCard(im, W / 2, 700, 720, 860, 0, 1.02 + lt * 0.01, a, 'Thondachan', 'Protector of Families & Devotees', 0.26);
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.fillStyle = 'rgba(28, 14, 8, 0.92)';
+        ctx.strokeStyle = '#E6B84D';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(170, 1235, 740, 88, 14);
+        ctx.fill();
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#FFB800';
+        ctx.font = '900 30px Montserrat, sans-serif';
+        ctx.fillText('DEC 1 · 6:00 AM — PURAPPAD', W / 2, 1290);
+        ctx.restore();
+      }
+    }
+
+    // ---------------------------------------------------------
+    // ACT VI: SCHEDULE CARDS & GULIKAN (130.70 - 152.60s)
+    // ---------------------------------------------------------
+    else if (t < 152.60) {
+      chapterLabel = t < 138.90 ? 'FESTIVAL SCHEDULE' : (t < 147.15 ? 'GULIKAN THEYYAM' : 'CONCLUDING RITUALS');
+      drawBackground(t, 0.45);
+      emberLevel = 0.2;
+
+      if (t < 138.90) {
+        const lt = t - 130.70;
+        const a = clamp01(lt / 0.35) * (1 - clamp01((t - 138.55) / 0.35));
+        ctx.save();
+        ctx.globalAlpha = a;
+        // Two schedule cards stacked cleanly
+        const drawSchedCard = (x, y, w, h, title, rows) => {
+          ctx.fillStyle = 'rgba(20, 8, 10, 0.92)';
+          ctx.strokeStyle = '#E6B84D';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(x, y, w, h, 16);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#8C0F14';
+          ctx.beginPath();
+          ctx.roundRect(x, y, w, 58, [16, 16, 0, 0]);
+          ctx.fill();
+          ctx.fillStyle = '#FFB800';
+          ctx.font = '900 26px Montserrat, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(title, x + w / 2, y + 38);
+
+          rows.forEach((r, idx) => {
+            const ry = y + 96 + idx * 72;
+            if (r.hi) {
+              ctx.fillStyle = 'rgba(255, 184, 0, 0.14)';
+              ctx.fillRect(x + 18, ry - 30, w - 36, 56);
+            }
+            ctx.textAlign = 'left';
+            ctx.fillStyle = r.hi ? '#FFB800' : '#E6B84D';
+            ctx.font = '800 22px Montserrat, sans-serif';
+            ctx.fillText(r.time, x + 32, ry);
+            ctx.fillStyle = r.hi ? '#FFFFFF' : '#F5E6D3';
+            ctx.font = r.hi ? '800 21px Montserrat, sans-serif' : '600 20px Montserrat, sans-serif';
+            ctx.fillText(r.name, x + 235, ry);
+          });
+        };
+
+        drawSchedCard(75, 220, 930, 445, 'NOVEMBER 30 · MONDAY', [
+          { time: '4:00 PM', name: 'Kaliyattam Begins' },
+          { time: '6:00 PM', name: 'Kandanar Kelan Vellattam', hi: true },
+          { time: '7:30 PM', name: 'Wayanattu Kulavan Vellattam', hi: true },
+          { time: '9:30 PM', name: 'Gulikan Thottam' },
+          { time: '8:00–10:00 PM', name: 'Annadanam' },
+        ]);
+
+        drawSchedCard(75, 710, 930, 445, 'DECEMBER 1 · TUESDAY', [
+          { time: '4:00 AM', name: 'Kandanar Kelan Purappad (Fire Entry)', hi: true },
+          { time: '6:00 AM', name: 'Wayanattu Kulavan Purappad', hi: true },
+          { time: '7:00 AM', name: 'Gulikan Purappad' },
+          { time: '12:00 PM', name: 'Aarattikkal Thottam · Paadikuttal · Kariyadi' },
+        ]);
+        ctx.restore();
+      } else if (t < 147.15) {
+        // Gulikan
+        const lt = t - 138.90;
+        const a = clamp01(lt / 0.4) * (1 - clamp01((t - 146.75) / 0.4));
+        drawPhotoCard(IMGS.gulikan_kannur, W / 2, 560, 780, 520, -1.0, 1.03 + lt * 0.015, a, 'Gulikan Theyyam', 'Traditional Belief: Time, Death & Divine Power', 0.35);
+        drawPhotoCard(IMGS.gulikan_wayanad, W / 2, 1080, 420, 460, 2.0, 1.02, a, '7:00 AM Purappad', 'December 1 · Tuesday', 0.25);
+      } else {
+        // 12:00 PM Concluding Rituals (exact verified Malayalam from poster)
+        const lt = t - 147.15;
+        const a = clamp01(lt / 0.35) * (1 - clamp01((t - 152.2) / 0.4));
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.fillStyle = 'rgba(24, 8, 10, 0.94)';
+        ctx.strokeStyle = '#FFB800';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(90, 480, 900, 460, 20);
+        ctx.fill();
+        ctx.stroke();
+        drawOrnamentFrame(106, 496, 868, 428, 0.8);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#FFB800';
+        ctx.font = '800 28px Montserrat, sans-serif';
+        ctx.fillText('DECEMBER 1 · 12:00 PM', W / 2, 575);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '900 40px Montserrat, sans-serif';
+        ctx.fillText('CONCLUDING RITUALS', W / 2, 645);
+        ctx.fillStyle = '#FFB800';
+        ctx.font = '700 44px Manjari, sans-serif';
+        ctx.fillText('ആറാട്ടിക്കൽ തോറ്റം, പാടികുട്ടൽ, കരിയടി', W / 2, 745);
+        ctx.fillStyle = '#F5E6D3';
+        ctx.font = '700 26px Montserrat, sans-serif';
+        ctx.fillText('Aarattikkal Thottam  ·  Paadikuttal  ·  Kariyadi', W / 2, 830);
+        ctx.restore();
+      }
+    }
+
+    // ---------------------------------------------------------
+    // ACT VII: PHOTOGRAPHY PROHIBITION (152.60 - 160.80s)
+    // ---------------------------------------------------------
+    else if (t < 160.80) {
+      chapterLabel = 'DEVASTHANAM NOTICE';
+      drawBackground(t, 0.3);
+      emberLevel = 0.15;
+      const lt = t - 152.60;
+      const a = clamp01(lt / 0.35) * (1 - clamp01((t - 160.4) / 0.4));
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.fillStyle = 'rgba(42, 8, 12, 0.95)';
+      ctx.strokeStyle = '#FF3B30';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(85, 460, 910, 520, 22);
+      ctx.fill();
+      ctx.stroke();
+
+      // Camera prohibited icon
+      ctx.strokeStyle = '#FF3B30';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(W / 2, 575, 52, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 36, 575 - 36);
+      ctx.lineTo(W / 2 + 36, 575 + 36);
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#FF3B30';
+      ctx.font = '900 38px Montserrat, sans-serif';
+      ctx.fillText('PHOTOGRAPHY STRICTLY', W / 2, 695);
+      ctx.fillText('PROHIBITED', W / 2, 742);
+      ctx.fillStyle = '#FFB800';
+      ctx.font = '700 34px Manjari, sans-serif';
+      ctx.fillText('ഫോട്ടോഗ്രാഫി കർശനമായി നിരോധിച്ചിരിക്കുന്നു', W / 2, 825);
+      ctx.fillStyle = '#F5E6D3';
+      ctx.font = '600 22px Montserrat, sans-serif';
+      ctx.fillText('Respect sacred rituals & Devasthanam guidelines.', W / 2, 905);
+      ctx.restore();
+    }
+
+    // ---------------------------------------------------------
+    // ACT VIII: HERITAGE FINALE & END CARD (160.80 - 182.64s)
+    // ---------------------------------------------------------
+    else {
+      chapterLabel = '@KERALAINFRAMES';
+      drawBackground(t, 0.8);
+      emberLevel = 0.7;
+
+      if (t < 176.95) {
+        const shots = [
+          { im: IMGS.makeup_01, title: 'NOT MERELY AN ART FORM', fy: 0.35 },
+          { im: IMGS.chenda_melam, title: 'LIVING HISTORY OF A LAND', fy: 0.35 },
+          { im: IMGS.kk_fire, title: 'MEMORY OF OUR ANCESTORS', fy: 0.25 },
+          { im: IMGS.wk_main, title: 'FAITH ACROSS GENERATIONS', fy: 0.25 },
+          { im: IMGS.nilavilakku, title: 'NOV 30 – DEC 1 · OTHAYAMMADAM', fy: 0.45 },
+        ];
+        const idx = Math.min(shots.length - 1, Math.floor((t - 160.80) / 3.23));
+        const st = (t - 160.80) - idx * 3.23;
+        const a = clamp01(st / 0.3) * (1 - clamp01((st - 2.93) / 0.3));
+        const sh = shots[idx];
+        drawPhotoCard(sh.im, W / 2, 730, 780, 900, 0, 1.03 + st * 0.015, a, sh.title, 'Payyan Valappu Tharavadu · Cherukunnu', sh.fy);
+      } else {
+        // Final End Card (176.95 - 182.64s)
+        const lt = t - 176.95;
+        const a = clamp01(lt / 0.45);
+        ctx.save();
+        ctx.globalAlpha = a;
+        // Center logo
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(W / 2, 610, 110, 0, Math.PI * 2);
+        ctx.clip();
+        if (IMGS.insta_dp) ctx.drawImage(IMGS.insta_dp, W / 2 - 110, 500, 220, 220);
+        ctx.restore();
+        ctx.strokeStyle = '#FFB800';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(W / 2, 610, 114, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#F5E6D3';
+        ctx.font = '700 28px Montserrat, sans-serif';
+        ctx.fillText('OUR LAND  ·  OUR HERITAGE  ·  OUR FAITH', W / 2, 795);
+        ctx.fillStyle = '#FFB800';
+        ctx.font = '900 54px Cinzel, serif';
+        ctx.fillText('@keralainframes', W / 2, 875);
+        ctx.fillStyle = '#E6B84D';
+        ctx.font = '700 22px Montserrat, sans-serif';
+        ctx.fillText('NOV 30 – DEC 1, 2026  ·  OTHAYAMMADAM, KANNUR', W / 2, 945);
+
+        ctx.fillStyle = 'rgba(245, 230, 211, 0.55)';
+        ctx.font = '500 15px Montserrat, sans-serif';
+        ctx.fillText('Archival Theyyam photography via Wikimedia Commons (CC BY-SA / CC0)', W / 2, 1340);
+        ctx.fillText('GIS Elevation & Satellite: Esri World Imagery / Mapzen Terrarium / OSM', W / 2, 1364);
+        ctx.restore();
+      }
+    }
+
+    drawEmbers(t, emberLevel);
+    drawVignette();
+    drawPersistentHeader(t, chapterLabel);
+    drawCaptions(t);
+  }
+
+  window.__seek = function (t) {
+    renderFrame(t);
+  };
+
+  window.__ready = (async function () {
+    await document.fonts.ready;
+    const entries = Object.entries(IMG_FILES);
+    const loaded = await Promise.all(entries.map(([, src]) => loadImage(src)));
+    entries.forEach(([k], i) => { IMGS[k] = loaded[i]; });
+    await window.GIS_ENGINE.initGIS();
+    renderFrame(0);
+    return true;
+  })();
+})();
+</script>
+</body>
+</html>

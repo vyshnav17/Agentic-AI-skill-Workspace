@@ -1,0 +1,58 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      background: transparent;
+      overflow: visible;
+    }
+    .wm-pill {
+      position: absolute;
+      top: 52px;
+      left: 52px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 18px 8px 10px;
+      background: rgba(11, 14, 20, 0.72);
+      border: 1px solid rgba(255, 184, 0, 0.35);
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+    .wm-pill img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .wm-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+    }
+    .wm-text span { color: #FFB800; }
+  </style>
+
+  <div id="root" data-composition-id="brand-watermark" data-width="1080" data-height="1920">
+    <div id="wm" class="wm-pill">
+      <img src="assets/logos/insta_dp.png" alt="@keralainframes" />
+      <div class="wm-text">@<span>keralainframes</span></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#wm", { opacity: 0, y: -12 }, { opacity: 0.92, y: 0, duration: 0.5, ease: "power3.out" }, 0.2);
+      tl.to("#wm", { opacity: 0, duration: 0.4, ease: "power2.in" }, 104.6);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["brand-watermark"] = tl;
+    })();
+  </script>
+</template>

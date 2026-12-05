@@ -1,0 +1,226 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'JetBrains Mono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 700; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      overflow: hidden;
+      background: #0B0E14;
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    #map-stage {
+      position: absolute;
+      width: 1536px;
+      height: 1536px;
+      left: -120px;
+      top: 192px;
+      transform-origin: 439px 671px;
+    }
+    #map-stage img {
+      width: 1536px;
+      height: 1536px;
+      display: block;
+    }
+    #map-svg {
+      position: absolute;
+      inset: 0;
+      width: 1536px;
+      height: 1536px;
+      overflow: visible;
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(11,14,20,0.06) 24%, rgba(11,14,20,0.82) 92%);
+      pointer-events: none;
+    }
+
+    .header-banner {
+      position: absolute;
+      top: 130px;
+      left: 60px;
+      right: 60px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 54px;
+      line-height: 1.12;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.92);
+    }
+    .header-banner .hl {
+      color: #FFB800;
+      text-shadow: 0 0 26px rgba(255,184,0,0.55);
+    }
+
+    .hud-pill {
+      position: absolute;
+      top: 268px;
+      left: 140px;
+      width: 800px;
+      background: rgba(15, 20, 25, 0.88);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.6);
+    }
+    .hud-tag { color: #B0B7C3; font-size: 18px; letter-spacing: 0.08em; }
+    .hud-val { color: #FFB800; font-size: 30px; font-weight: 700; }
+    .hud-cyan { color: #00E5FF; font-size: 28px; font-weight: 700; }
+
+    .beat-badge {
+      position: absolute;
+      left: 130px;
+      right: 130px;
+      top: 1110px;
+      text-align: center;
+      background: rgba(11, 14, 20, 0.9);
+      border: 2px solid #FFB800;
+      border-radius: 14px;
+      padding: 18px 28px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 36px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.75);
+      opacity: 0;
+    }
+    .beat-badge.cyan { border-color: #00E5FF; color: #00E5FF; }
+    .beat-badge.amber { border-color: #FFB800; color: #FFB800; }
+
+    .esri-credit {
+      position: absolute;
+      right: 36px;
+      top: 1580px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      background: rgba(11,14,20,0.55);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-hook" data-width="1080" data-height="1920">
+    <div id="map-stage">
+      <img src="assets/maps/sat_south_india.jpg" alt="South India Satellite" />
+      <svg id="map-svg" viewBox="0 0 1536 1536">
+        <defs>
+          <filter id="glow-amber" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="7" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <filter id="glow-cyan" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="6" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
+
+        <path id="kerala-tint"
+          d="M321.9,475.2L359.9,488.8L397.9,527.9L412.4,560.3L418.9,561.1L439.2,583.9L455.6,596.2L479.9,602.5L482.5,613.4L495.6,624.5L515.9,628.6L533.6,622.1L544.1,641.7L555.2,642L580.8,662.5L594.6,663L599.1,677.3L585.4,691.3L567,688.9L570.3,712.3L597.8,720.1L613.6,729.7L620.8,743L608.3,763L640.4,762.3L654.2,775.4L648.9,813.5L672.5,824.1L685.6,841.9L683,860.7L672.5,869.2L670.6,905.3L676.5,928.9L692.2,942.6L702.7,943.6L717.1,931.5L740,921.2L755.8,947.4L745.9,975.6L752.5,993.1L746.6,1012.3L748.6,1029.6L739.4,1057.7L753.1,1068.1L767.6,1063.8L778.1,1078.6L762.3,1115.4L751.8,1148.2L735.5,1170.5L742,1190.4L750.5,1196.9L748.6,1210.6L738.1,1226.9L742.7,1242.2L756.4,1258L735.5,1292.9L725.6,1302.5L717.1,1296.8L699.4,1280L635.8,1199.1L624,1188.8L611.6,1154L609,1141.3L605.7,1136L599.8,1132.4L596.5,1127.1L582.8,1087.5L576.9,1046L567.7,999.6L574.9,1003L586,1018.1L591.3,1040.2L591.9,1071.2L599.8,1074.8L607,1071.9L586.7,1000.6L568.3,983L563.7,981.8L559.2,970.3L558.5,956.1L559.8,949.1L546.1,925.8L540.8,911.8L509.4,841.2L494.9,790.3L473.3,734.1L458.9,714.3L436.6,670.5L418.3,650.2L398.6,623.1L382.9,611L377,604.7L331.1,510.2L321.9,475.2Z"
+          fill="rgba(95, 182, 242, 0.24)" stroke="#FFFFFF" stroke-width="2.5" opacity="0" />
+
+        <path id="hook-arc" d="M 468 708 Q 438 671 414 642" fill="none" stroke="#00E5FF" stroke-width="6" stroke-linecap="round"
+              stroke-dasharray="140 160" stroke-dashoffset="150" filter="url(#glow-cyan)" />
+
+        <circle id="mahe-ring" cx="438.9" cy="670.9" r="14" fill="none" stroke="#FFB800" stroke-width="3.5" filter="url(#glow-amber)" opacity="0" />
+        <circle id="mahe-dot" cx="438.9" cy="670.9" r="9" fill="#FFB800" stroke="#FFFFFF" stroke-width="2.5" />
+
+        <g id="mahe-label" opacity="0">
+          <rect x="464" y="644" width="184" height="44" rx="8" fill="rgba(11,14,20,0.92)" stroke="#FFB800" stroke-width="2" />
+          <text x="556" y="673" text-anchor="middle" fill="#FFB800" font-family="Montserrat, sans-serif" font-weight="900" font-size="21">MAHE (PY)</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="vignette" data-layout-ignore="true"></div>
+
+    <div class="header-banner" id="hook-title">
+      <span class="hl">2 MINUTES</span> • 3 BORDERS
+    </div>
+
+    <div class="hud-pill" id="hook-hud">
+      <div>
+        <div class="hud-tag">SONG TIMER</div>
+        <div class="hud-val" id="timer-val">00:00</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="hud-tag">INTERSTATE LOOP</div>
+        <div class="hud-cyan" id="route-val">KL → PY → KL</div>
+      </div>
+    </div>
+
+    <div class="beat-badge amber" id="badge-1">LEAVE KERALA IN 60 SEC</div>
+    <div class="beat-badge cyan" id="badge-2">RETURN TO KERALA IN 2 MIN</div>
+
+    <div class="esri-credit" data-layout-ignore="true">Esri, Maxar, Earthstar Geographics</div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // Frame 0 ready: Wide South India already visible, plunge starts immediately
+      gsap.set("#map-stage", { scale: 1.0, x: 0, y: 0 });
+      gsap.set("#badge-1", { y: 36, scale: 0.92, opacity: 0 });
+      gsap.set("#badge-2", { y: 36, scale: 0.92, opacity: 0 });
+
+      // Continuous 3D-feel plunge into North Kerala coast (0.0 -> 7.0s)
+      tl.to("#map-stage", {
+        scale: 2.35,
+        x: 210,
+        y: 80,
+        duration: 7.0,
+        ease: "power2.inOut"
+      }, 0);
+
+      // Kerala highlight flood at 1.2s ("കേരളം വിട്ട്...")
+      tl.to("#kerala-tint", { opacity: 1, duration: 0.65, ease: "power2.out" }, 1.2);
+
+      // Mahe beacon + label pop at 2.3s ("വേറൊരു സംസ്ഥാനത്ത് കയറി")
+      tl.fromTo("#mahe-ring", { attr: { r: 10 }, opacity: 0.95 }, { attr: { r: 42 }, opacity: 0, duration: 1.1, ease: "power2.out" }, 2.3);
+      tl.to("#mahe-label", { opacity: 1, duration: 0.3, ease: "power3.out" }, 2.3);
+
+      // Badge 1: 2.4s -> 4.5s
+      tl.to("#badge-1", { y: 0, scale: 1, opacity: 1, duration: 0.32, ease: "back.out(1.5)" }, 2.4);
+      tl.to("#badge-1", { y: -24, opacity: 0, duration: 0.25, ease: "power3.in" }, 4.55);
+
+      // Arc + Badge 2: 4.8s ("തിരിച്ച് കേരളത്തിലേക്ക് തന്നെ...")
+      tl.to("#hook-arc", { attr: { "stroke-dashoffset": 0 }, duration: 1.2, ease: "power2.inOut" }, 4.6);
+      tl.to("#badge-2", { y: 0, scale: 1, opacity: 1, duration: 0.32, ease: "back.out(1.5)" }, 4.8);
+
+      // Song timer count 00:00 -> 02:00
+      const timerObj = { sec: 0 };
+      const timerEl = document.getElementById("timer-val");
+      tl.to(timerObj, {
+        sec: 120,
+        duration: 6.2,
+        ease: "none",
+        onUpdate: function () {
+          const s = Math.round(timerObj.sec);
+          const m = Math.floor(s / 60);
+          const rem = s % 60;
+          timerEl.textContent = String(m).padStart(2, "0") + ":" + String(rem).padStart(2, "0");
+        }
+      }, 0.2);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-hook"] = tl;
+    })();
+  </script>
+</template>

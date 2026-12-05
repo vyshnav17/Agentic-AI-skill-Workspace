@@ -1,0 +1,89 @@
+{
+ "theme": null,
+ "format": "wav",
+ "formats": [
+  "wav"
+ ],
+ "sounds": [
+  {
+   "name": "whoosh_dive",
+   "file": "whoosh_dive.wav",
+   "files": [
+    "whoosh_dive.wav"
+   ],
+   "sound": "whoosh/sweep",
+   "dur_s": 0.424,
+   "lufs_max": -14.6,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 1,
+    "recording": "recording 1 of 1"
+   }
+  },
+  {
+   "name": "sub_impact",
+   "file": "sub_impact.wav",
+   "files": [
+    "sub_impact.wav"
+   ],
+   "sound": "bag/drop",
+   "dur_s": 0.538,
+   "lufs_max": -20.2,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 4,
+    "recording": "recording 2 of 4"
+   }
+  },
+  {
+   "name": "card_drop",
+   "file": "card_drop.wav",
+   "files": [
+    "card_drop.wav"
+   ],
+   "sound": "slide/panel",
+   "dur_s": 0.419,
+   "lufs_max": -20.9,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "tick",
+   "file": "tick.wav",
+   "files": [
+    "tick.wav"
+   ],
+   "sound": "tick/key",
+   "dur_s": 0.07,
+   "lufs_max": -20.3,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 2,
+    "recording": "recording 1 of 2"
+   }
+  },
+  {
+   "name": "swish",
+   "file": "swish.wav",
+   "files": [
+    "swish.wav"
+   ],
+   "sound": "flick/thin",
+   "dur_s": 0.249,
+   "lufs_max": -18.2,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 5,
+    "recording": "recording 1 of 5"
+   }
+  }
+ ]
+}

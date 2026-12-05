@@ -1,0 +1,364 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'JetBrains Mono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 700; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      overflow: hidden;
+      background: #0B0E14;
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    #map-stage {
+      position: absolute;
+      width: 1536px;
+      height: 1536px;
+      left: -228px;
+      top: 192px;
+      transform-origin: 960px 850px;
+    }
+    #map-stage img {
+      width: 1536px;
+      height: 1536px;
+      display: block;
+    }
+    #map-svg {
+      position: absolute;
+      inset: 0;
+      width: 1536px;
+      height: 1536px;
+      overflow: visible;
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(11,14,20,0.05) 30%, rgba(11,14,20,0.78) 95%);
+      pointer-events: none;
+    }
+
+    .header-banner {
+      position: absolute;
+      top: 130px;
+      left: 60px;
+      right: 60px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 48px;
+      line-height: 1.12;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow: 0 4px 18px rgba(0,0,0,0.92);
+    }
+    .header-banner .hl { color: #FFB800; }
+
+    .hud-pill {
+      position: absolute;
+      top: 256px;
+      left: 110px;
+      width: 860px;
+      background: rgba(15, 20, 25, 0.9);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 14px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.65);
+    }
+    .hud-col { display: flex; flex-direction: column; gap: 2px; }
+    .hud-tag { color: #B0B7C3; font-size: 17px; letter-spacing: 0.08em; }
+    .hud-val { color: #FFFFFF; font-size: 28px; font-weight: 700; }
+    .hud-state {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 22px;
+      font-weight: 700;
+      background: rgba(95, 182, 242, 0.22);
+      border: 1.5px solid #5fb6f2;
+      color: #5fb6f2;
+    }
+
+    .stat-card {
+      position: absolute;
+      left: 180px;
+      right: 180px;
+      top: 415px;
+      background: rgba(15, 20, 25, 0.94);
+      border: 2.5px solid #FFB800;
+      border-radius: 16px;
+      padding: 18px 26px;
+      text-align: center;
+      box-shadow: 0 18px 44px rgba(0,0,0,0.78);
+      opacity: 0;
+    }
+    .stat-big {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 56px;
+      color: #FFB800;
+      letter-spacing: 0.04em;
+    }
+    .stat-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: #B0B7C3;
+      letter-spacing: 0.1em;
+      margin-top: 4px;
+    }
+
+    .esri-credit {
+      position: absolute;
+      right: 36px;
+      top: 1580px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      background: rgba(11,14,20,0.55);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-corridor" data-width="1080" data-height="1920">
+    <div id="map-stage">
+      <img src="assets/maps/sat_mahe_corridor.jpg" alt="Mahe NH 66 Satellite Corridor" />
+      <svg id="map-svg" viewBox="0 0 1536 1536">
+        <defs>
+          <filter id="glow-amber" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="8" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <filter id="glow-cyan" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="7" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <linearGradient id="car-body-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#8E0000" />
+            <stop offset="35%" stop-color="#FF2E2E" />
+            <stop offset="65%" stop-color="#FF5247" />
+            <stop offset="100%" stop-color="#990000" />
+          </linearGradient>
+          <linearGradient id="car-roof-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FF6B61" />
+            <stop offset="100%" stop-color="#C90000" />
+          </linearGradient>
+          <radialGradient id="headlight-beam" cx="50%" cy="100%" r="100%">
+            <stop offset="0%" stop-color="rgba(255, 244, 178, 0.65)" />
+            <stop offset="100%" stop-color="rgba(255, 244, 178, 0)" />
+          </radialGradient>
+        </defs>
+
+        <!-- Mahe Enclave Boundary (South bank of Mayyazhi River) -->
+        <path id="mahe-zone"
+          d="M 760,842 L 805,785 L 860,725 L 915,692 L 985,705 L 1050,760 L 1118,796 L 1180,810 L 1225,865 L 1205,945 L 1130,1010 L 1030,1045 L 935,1030 L 855,975 L 805,905 Z"
+          fill="rgba(255, 184, 0, 0.0)" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="10 8" opacity="0.7" />
+
+        <!-- Mayyazhi River Glow -->
+        <path id="mayyazhi-river"
+          d="M 1490,1180 Q 1380,1010 1280,895 T 1118,796 Q 1030,785 960,720 Q 890,665 820,745 L 755,838"
+          fill="none" stroke="#00E5FF" stroke-width="10" stroke-linecap="round"
+          stroke-dasharray="900 950" stroke-dashoffset="920" filter="url(#glow-cyan)" />
+
+        <!-- NH 66 Route Track (Azhiyoor -> Mahe Bridge -> Mahe -> New Mahe Kannur) -->
+        <path id="nh66-track"
+          d="M 1215,1375 L 1165,1235 L 1135,1080 L 1118,796 L 1095,675 L 985,570 L 810,480 L 650,360"
+          fill="none" stroke="#FFB800" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"
+          stroke-dasharray="1200 1250" stroke-dashoffset="1220" filter="url(#glow-amber)" />
+
+        <!-- Animated 3D Top-Down Red Car -->
+        <g id="car-3d" transform="translate(1215, 1375) rotate(-18)">
+          <!-- Headlight glow cones -->
+          <polygon points="-10,-28 -24,-85 -2,-85" fill="url(#headlight-beam)" />
+          <polygon points="10,-28 2,-85 24,-85" fill="url(#headlight-beam)" />
+          <!-- Ground shadow -->
+          <rect x="-15" y="-27" width="34" height="62" rx="11" fill="rgba(0,0,0,0.55)" />
+          <!-- Side mirrors -->
+          <rect x="-19" y="-12" width="5" height="8" rx="2" fill="#B30000" />
+          <rect x="14" y="-12" width="5" height="8" rx="2" fill="#B30000" />
+          <!-- Main 3D body -->
+          <rect x="-15" y="-30" width="30" height="60" rx="10" fill="url(#car-body-grad)" stroke="#FFB3AE" stroke-width="1.2" />
+          <!-- Hood crease -->
+          <path d="M -8 -26 L -6 -10 M 8 -26 L 6 -10" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" fill="none" />
+          <!-- Windshield & rear glass -->
+          <path d="M -11 -13 Q 0 -17 11 -13 L 9 -3 Q 0 -5 -9 -3 Z" fill="#0B1320" stroke="rgba(160,210,255,0.45)" stroke-width="1" />
+          <path d="M -9 14 Q 0 16 9 14 L 10 22 Q 0 24 -10 22 Z" fill="#0B1320" />
+          <!-- Sculpted Roof -->
+          <rect x="-10" y="-3" width="20" height="17" rx="5" fill="url(#car-roof-grad)" stroke="rgba(255,255,255,0.35)" stroke-width="0.9" />
+          <!-- Headlights & Taillights -->
+          <rect x="-12" y="-29" width="6" height="3.5" rx="1.5" fill="#FFF7C2" />
+          <rect x="6" y="-29" width="6" height="3.5" rx="1.5" fill="#FFF7C2" />
+          <rect x="-12" y="26" width="7" height="3" rx="1" fill="#FF1E1E" />
+          <rect x="5" y="26" width="7" height="3" rx="1" fill="#FF1E1E" />
+        </g>
+
+        <!-- Place Pins -->
+        <g id="pin-azhiyoor" opacity="1">
+          <rect x="1145" y="1040" width="240" height="44" rx="8" fill="rgba(11,14,20,0.9)" stroke="#5fb6f2" stroke-width="2" />
+          <text x="1265" y="1069" text-anchor="middle" fill="#5fb6f2" font-family="Montserrat, sans-serif" font-weight="800" font-size="19">AZHIYOOR (KL)</text>
+        </g>
+
+        <g id="pin-bridge" opacity="0">
+          <circle cx="1118" cy="796" r="14" fill="#00E5FF" stroke="#FFFFFF" stroke-width="3" filter="url(#glow-cyan)" />
+          <rect x="785" y="758" width="265" height="46" rx="8" fill="rgba(11,14,20,0.92)" stroke="#00E5FF" stroke-width="2" />
+          <text x="917" y="788" text-anchor="middle" fill="#00E5FF" font-family="Montserrat, sans-serif" font-weight="900" font-size="20">MAHE BRIDGE</text>
+        </g>
+
+        <g id="pin-mahe" opacity="0">
+          <rect x="820" y="905" width="285" height="48" rx="8" fill="rgba(11,14,20,0.94)" stroke="#FFB800" stroke-width="2.5" />
+          <text x="962" y="937" text-anchor="middle" fill="#FFB800" font-family="Montserrat, sans-serif" font-weight="900" font-size="21">MAHE • PUDUCHERRY</text>
+        </g>
+
+        <g id="pin-kannur" opacity="0">
+          <circle cx="650" cy="360" r="13" fill="#30D158" stroke="#FFFFFF" stroke-width="3" />
+          <rect x="678" y="336" width="245" height="46" rx="8" fill="rgba(11,14,20,0.92)" stroke="#30D158" stroke-width="2" />
+          <text x="800" y="366" text-anchor="middle" fill="#30D158" font-family="Montserrat, sans-serif" font-weight="900" font-size="20">KANNUR (KERALA)</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="vignette" data-layout-ignore="true"></div>
+
+    <div class="header-banner" id="corridor-title">
+      NH 66 • <span class="hl">MAYYAZHI</span> CORRIDOR
+    </div>
+
+    <div class="hud-pill" id="corridor-hud">
+      <div class="hud-col">
+        <span class="hud-tag">DISTANCE</span>
+        <span class="hud-val" id="dist-val">0.0 KM</span>
+      </div>
+      <div class="hud-col" style="align-items:center;">
+        <span class="hud-tag">DRIVE TIME</span>
+        <span class="hud-val" id="drive-val">00:00</span>
+      </div>
+      <div class="hud-col" style="align-items:flex-end;">
+        <span class="hud-tag">STATE</span>
+        <span class="hud-state" id="state-pill">KERALA (KL)</span>
+      </div>
+    </div>
+
+    <div class="stat-card" id="sqkm-card">
+      <div class="stat-big">9 SQ. KM</div>
+      <div class="stat-sub">ENTIRE MAHE ENCLAVE AREA</div>
+    </div>
+
+    <div class="esri-credit" data-layout-ignore="true">Esri, Maxar, Earthstar Geographics</div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // Composed opening frame (per Z-sign rule: no conflicting scale-up during first 0.5s)
+      gsap.set("#map-stage", { scale: 1.32, x: -170, y: -220 });
+      gsap.set("#sqkm-card", { scale: 0.85, opacity: 0 });
+
+      // Continuous camera glide tracking northward up NH 66 (0 -> 17.9s)
+      tl.to("#map-stage", {
+        scale: 1.55,
+        x: -110,
+        y: 110,
+        duration: 10.0,
+        ease: "power1.inOut"
+      }, 0);
+      tl.to("#map-stage", {
+        scale: 1.38,
+        x: 75,
+        y: 340,
+        duration: 7.9,
+        ease: "power2.inOut"
+      }, 10.0);
+
+      // NH 66 draw-on + vehicle dot tracking (0.4s -> 16.5s)
+      tl.to("#nh66-track", { attr: { "stroke-dashoffset": 0 }, duration: 16.0, ease: "none" }, 0.4);
+
+      const pathPts = [
+        [1215, 1375], [1165, 1235], [1135, 1080], [1118, 796],
+        [1095, 675], [985, 570], [810, 480], [650, 360]
+      ];
+      const carObj = { p: 0 };
+      const car3d = document.getElementById("car-3d");
+      tl.to(carObj, {
+        p: 1,
+        duration: 16.0,
+        ease: "none",
+        onUpdate: function () {
+          const total = pathPts.length - 1;
+          const idx = Math.min(total - 1, Math.floor(carObj.p * total));
+          const frac = (carObj.p * total) - idx;
+          const dx = pathPts[idx + 1][0] - pathPts[idx][0];
+          const dy = pathPts[idx + 1][1] - pathPts[idx][1];
+          const x = pathPts[idx][0] + dx * frac;
+          const y = pathPts[idx][1] + dy * frac;
+          const angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
+          car3d.setAttribute("transform", "translate(" + x.toFixed(1) + ", " + y.toFixed(1) + ") rotate(" + angle.toFixed(1) + ")");
+        }
+      }, 0.4);
+
+      // Mayyazhi River glow + Mahe Bridge pin at 3.2s (10.2s master: "മയ്യഴിപ്പാലം കടന്നാൽ")
+      tl.to("#mayyazhi-river", { attr: { "stroke-dashoffset": 0 }, duration: 1.8, ease: "power2.out" }, 2.6);
+      tl.to("#pin-bridge", { opacity: 1, duration: 0.35, ease: "back.out(1.6)" }, 3.3);
+
+      // Border Snap at 5.35s (12.35s master: "കേരളത്തിലല്ല, പുതുച്ചേരിയിലാണ്")
+      const statePill = document.getElementById("state-pill");
+      tl.to("#pin-azhiyoor", { opacity: 0, duration: 0.3 }, 4.8);
+      tl.to("#mahe-zone", {
+        attr: { fill: "rgba(255, 184, 0, 0.28)", stroke: "#FFB800", "stroke-width": 4.5, "stroke-dasharray": "none" },
+        opacity: 1,
+        duration: 0.4,
+        ease: "power3.out"
+      }, 5.35);
+      tl.to("#pin-mahe", { opacity: 1, duration: 0.3, ease: "back.out(1.5)" }, 5.5);
+      tl.call(function () {
+        statePill.textContent = "PUDUCHERRY (PY)";
+        statePill.style.color = "#FFB800";
+        statePill.style.borderColor = "#FFB800";
+        statePill.style.background = "rgba(255, 184, 0, 0.2)";
+      }, null, 5.35);
+
+      // 9 SQ KM stat card pop at 9.05s (16.05s master: "വെറും 9 ചതുരശ്ര കിലോമീറ്റർ")
+      tl.to("#sqkm-card", { scale: 1.06, opacity: 1, duration: 0.22, ease: "power3.out" }, 9.05);
+      tl.to("#sqkm-card", { scale: 1.0, duration: 0.14, ease: "power2.out" }, 9.27);
+      tl.to("#sqkm-card", { opacity: 0, y: -20, duration: 0.25, ease: "power2.in" }, 12.6);
+
+      // Kannur return at 14.5s (21.5s master: "കണ്ണൂർ ജില്ലയിലൂടെ കേരളത്തിലേക്ക്")
+      tl.to("#pin-kannur", { opacity: 1, duration: 0.35, ease: "back.out(1.6)" }, 14.5);
+      tl.call(function () {
+        statePill.textContent = "KERALA (KL)";
+        statePill.style.color = "#30D158";
+        statePill.style.borderColor = "#30D158";
+        statePill.style.background = "rgba(48, 209, 88, 0.2)";
+      }, null, 14.6);
+
+      // Odometer & Drive timer
+      const odo = { km: 0, sec: 0 };
+      const distEl = document.getElementById("dist-val");
+      const driveEl = document.getElementById("drive-val");
+      tl.to(odo, {
+        km: 2.1,
+        sec: 120,
+        duration: 16.0,
+        ease: "none",
+        onUpdate: function () {
+          distEl.textContent = odo.km.toFixed(1) + " KM";
+          const s = Math.round(odo.sec);
+          driveEl.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+        }
+      }, 0.4);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-corridor"] = tl;
+    })();
+  </script>
+</template>

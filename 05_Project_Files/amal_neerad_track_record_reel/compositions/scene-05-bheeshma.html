@@ -1,0 +1,119 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px; height: 1920px; background: #F4F1EA; position: relative; overflow: hidden;
+      font-family: 'Montserrat', sans-serif; color: #111111;
+    }
+    #cam { position: absolute; inset: 0; width: 1080px; height: 1920px; transform-origin: 50% 48%; }
+    .paper-grid {
+      position: absolute; inset: -120px;
+      background-image: linear-gradient(rgba(17, 17, 17, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark { position: absolute; top: 380px; left: -40px; font-size: 210px; font-weight: 900; color: rgba(6, 78, 59, 0.055); white-space: nowrap; pointer-events: none; }
+    .top-pill {
+      position: absolute; top: 188px; left: 112px; background: #064E3B; color: #F2A51C;
+      font-family: 'JetBrainsMono', monospace; font-weight: 800; font-size: 26px; letter-spacing: 0.05em;
+      padding: 10px 22px; border: 4px solid #111111; border-radius: 12px; box-shadow: 6px 6px 0 #111111;
+    }
+    .title-block { position: absolute; top: 274px; left: 112px; width: 856px; }
+    .title-block h1 { font-size: 62px; font-weight: 900; line-height: 1.04; text-transform: uppercase; }
+    .title-block .yr { display: inline-block; background: #F2A51C; padding: 2px 14px; border: 4px solid #111111; box-shadow: 5px 5px 0 #111111; margin-right: 10px; }
+    .poster-card {
+      position: absolute; top: 470px; left: 112px; width: 440px;
+      background: #041E16; border: 5px solid #111111; border-radius: 18px; padding: 14px; box-shadow: 12px 12px 0 #111111;
+    }
+    .poster-card img { width: 100%; height: 570px; object-fit: cover; border-radius: 10px; border: 3px solid #111111; display: block; }
+    .michael-inset {
+      position: absolute; top: 470px; left: 410px; width: 170px; height: 220px;
+      border: 4px solid #111111; border-radius: 12px; overflow: hidden; box-shadow: 6px 6px 0 #111111; z-index: 4; opacity: 0;
+    }
+    .michael-inset img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .stat-card {
+      position: absolute; top: 1130px; left: 112px; width: 480px;
+      background: #FFFFFF; border: 4px solid #111111; border-radius: 16px; padding: 18px 22px; box-shadow: 8px 8px 0 #111111; opacity: 0;
+    }
+    .stat-card .lbl { font-family: 'JetBrainsMono', monospace; font-size: 22px; font-weight: 800; color: #064E3B; }
+    .stat-card .val { font-size: 46px; font-weight: 900; color: #111111; margin-top: 4px; }
+    .stat-card .sub { font-family: 'JetBrainsMono', monospace; font-size: 20px; font-weight: 700; color: #444444; margin-top: 4px; }
+    .verdict-stamp {
+      position: absolute; top: 660px; left: 112px; background: #064E3B; color: #F2A51C;
+      font-size: 48px; font-weight: 900; padding: 14px 26px; border: 5px solid #111111; border-radius: 14px;
+      box-shadow: 10px 10px 0 #F2A51C; opacity: 0; z-index: 9;
+    }
+    .vak-rig { position: absolute; left: 520px; top: 545px; width: 520px; height: 840px; z-index: 6; }
+    .vak-head { position: absolute; left: 0; top: 0; width: 250px; height: 308px; transform-origin: 50% 85%; z-index: 4; pointer-events: none; }
+    .vak-head img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.22)); }
+    .vak-svg { position: absolute; inset: 0; width: 520px; height: 840px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-05-bheeshma" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm1" class="watermark" data-layout-ignore="true">₹88.1 CR · 4/6</div>
+
+      <div class="top-pill">FILM 04 / 06 · MAMMOOTTY</div>
+
+      <div class="title-block">
+        <h1><span class="yr">2022</span> BHEESHMA<br/>PARVAM</h1>
+      </div>
+
+      <div id="poster" class="poster-card">
+        <img src="assets/images/poster_bheeshma.jpg" alt="Bheeshma Parvam Poster" />
+      </div>
+
+      <div id="michael" class="michael-inset">
+        <img src="assets/images/poster_bheeshma_michael.jpg" alt="Anjootty Michael" />
+      </div>
+
+      <div id="stat-card" class="stat-card">
+        <div class="lbl">WORLDWIDE GROSS</div>
+        <div class="val">~₹88.1 CRORE</div>
+        <div class="sub">POST-PANDEMIC KERALA RECORD</div>
+      </div>
+
+      <div id="verdict" class="verdict-stamp">BLOCKBUSTER</div>
+
+      <div class="vak-rig"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const rig = window.createVakkachanRig("scene-05-bheeshma", tl, { x: 50, armL: -25, elbowL: -40, armR: 25, elbowR: 40 });
+
+      tl.to("#wm1", { x: -160, duration: 11.61, ease: "none" }, 0);
+      tl.fromTo("#cam", { scale: 1.04, x: 18, y: 0 }, { scale: 1.0, x: 0, y: 0, duration: 0.70, ease: "power3.out" }, 0);
+
+      // Boss swagger walk-in + Anjootty Michael inset ("2022 — ഭീഷ്മപർവ്വം! മമ്മൂക്കയുടെ ഒറ്റയാൾ വിളയാട്ടം")
+      rig.walk(0.15, 1.35, 50, 0, 2);
+      tl.fromTo("#michael", { opacity: 0, scale: 0.8, rotation: 8 }, { opacity: 1, scale: 1, rotation: 4, duration: 0.36, ease: "back.out(1.6)" }, 2.64);
+      rig.pose(2.60, 0.55, { lean: 7, shrug: 6, armL: -78, elbowL: -45, armR: 50, elbowR: 85, headTilt: -8 }, "power2.inOut");
+      rig.talk(3.40, 1.15, 8);
+
+      // 4.82s local (50.27s global): "88 കോടിക്ക് മുകളിൽ ഗ്രോസ്സ്" — Big jump + sweep to ₹88.1 CR
+      tl.fromTo("#stat-card", { opacity: 0, y: 50, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.7)" }, 4.82);
+      tl.to("#cam", { scale: 1.07, x: -12, y: 10, duration: 0.45, ease: "power3.out" }, 4.82);
+      rig.hop(4.82, 42, 0.48);
+      rig.pose(5.00, 0.45, { lean: -8, armL: -122, elbowL: -20, armR: 122, elbowR: 20, headTilt: 7 }, "back.out(1.5)");
+      rig.talk(6.90, 1.80, 9);
+
+      // 10.50s local (55.95s global): "Verdict: BLOCKBUSTER!" — Chest-thump + power squat slam
+      tl.fromTo("#verdict", { opacity: 0, scale: 1.75, rotation: -15 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.24, ease: "power4.out" }, 10.50);
+      tl.to("#cam", { x: -18, y: 12, duration: 0.05 }, 10.52);
+      tl.to("#cam", { x: 16, y: -10, duration: 0.05 }, 10.57);
+      tl.to("#cam", { x: 0, y: 0, scale: 1.03, duration: 0.16, ease: "power2.out" }, 10.62);
+      rig.pose(10.38, 0.14, { squash: 0.85, lean: 6 }, "power2.in");
+      rig.pose(10.52, 0.26, { squash: 1.12, y: -26, legL: -24, legR: 24, armL: -155, elbowL: -15, armR: 155, elbowR: 15, headTilt: -10 }, "back.out(1.7)");
+      rig.pose(10.90, 0.38, { squash: 1.0, y: 0, lean: 0, headTilt: 0 }, "power2.out");
+
+      window.__timelines["scene-05-bheeshma"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

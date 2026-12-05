@@ -1,0 +1,243 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      background: #F4F1EA;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+      color: #111111;
+    }
+    #cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 50%;
+    }
+    .paper-grid {
+      position: absolute;
+      inset: -120px;
+      background-image:
+        linear-gradient(rgba(17, 17, 17, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark {
+      position: absolute;
+      top: 390px;
+      left: -40px;
+      font-size: 205px;
+      font-weight: 900;
+      color: rgba(6, 78, 59, 0.055);
+      white-space: nowrap;
+    }
+    .step-chip {
+      position: absolute;
+      top: 196px;
+      left: 112px;
+      background: #064E3B;
+      color: #F2A51C;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 28px;
+      font-weight: 800;
+      padding: 10px 22px;
+      border: 4px solid #111111;
+      border-radius: 12px;
+      box-shadow: 6px 6px 0 #111111;
+    }
+    .title {
+      position: absolute;
+      top: 278px;
+      left: 112px;
+      width: 856px;
+      font-size: 60px;
+      font-weight: 900;
+      line-height: 1.06;
+      text-transform: uppercase;
+    }
+    .title span { color: #D92B2B; }
+    .bars-stage {
+      position: absolute;
+      top: 520px;
+      left: 112px;
+      width: 856px;
+      height: 750px;
+      background: #FFFFFF;
+      border: 5px solid #111111;
+      border-radius: 22px;
+      padding: 34px 30px 26px;
+      box-shadow: 12px 12px 0 #111111;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .wk-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+    .wk-pct { font-size: 42px; font-weight: 900; color: #FFFFFF; text-shadow: 2px 2px 0 #111111; }
+    .wk-bar.w2 .wk-pct { color: #111111; text-shadow: none; }
+    .wk-bar {
+      width: 100%;
+      background: #064E3B;
+      border: 4px solid #111111;
+      border-radius: 12px 12px 6px 6px;
+      transform-origin: bottom center;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 16px;
+    }
+    .wk-bar.w1 { height: 420px; background: #16A34A; }
+    .wk-bar.w2 { height: 320px; background: #F2A51C; }
+    .wk-bar.w3 { height: 240px; background: #EA580C; }
+    .wk-bar.w4 { height: 170px; background: #D92B2B; }
+    .wk-lbl { margin-top: 12px; font-family: 'JetBrainsMono', monospace; font-size: 28px; font-weight: 800; }
+    .single-card {
+      position: absolute;
+      top: 1300px;
+      left: 112px;
+      width: 856px;
+      background: #042F2E;
+      color: #FFFFFF;
+      border: 5px solid #111111;
+      border-radius: 18px;
+      padding: 20px 26px;
+      box-shadow: 10px 10px 0 #111111;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      opacity: 0;
+    }
+    .single-card .k { font-family: 'JetBrainsMono', monospace; font-size: 28px; color: #F2A51C; font-weight: 800; }
+    .single-card .v { font-size: 32px; font-weight: 900; }
+    .raja-rig {
+      position: absolute;
+      left: 72px;
+      top: 395px;
+      width: 360px;
+      height: 580px;
+      z-index: 8;
+      transform-origin: 50% 85%;
+    }
+    .raja-head-wrap {
+      position: absolute;
+      left: 85px;
+      top: 0;
+      width: 190px;
+      height: 235px;
+      transform-origin: 50% 86%;
+      z-index: 4;
+    }
+    .raja-head-wrap img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.22)); }
+    .raja-body-svg { position: absolute; left: 0; top: 185px; width: 360px; height: 420px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-04-theatre-share" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm" class="watermark" data-layout-ignore="true">THEATRE CUT</div>
+
+      <div class="step-chip">STEP 02 · EXHIBITOR WEEKLY SPLIT</div>
+      <div class="title">THEATRES TAKE <span>HALF &amp; MORE!</span></div>
+
+      <div class="bars-stage">
+        <div class="wk-col"><div id="wb1" class="wk-bar w1"><div class="wk-pct">50%</div></div><div class="wk-lbl">WEEK 1</div></div>
+        <div class="wk-col"><div id="wb2" class="wk-bar w2"><div class="wk-pct">40%</div></div><div class="wk-lbl">WEEK 2</div></div>
+        <div class="wk-col"><div id="wb3" class="wk-bar w3"><div class="wk-pct">35%</div></div><div class="wk-lbl">WEEK 3</div></div>
+        <div class="wk-col"><div id="wb4" class="wk-bar w4"><div class="wk-pct">30%</div></div><div class="wk-lbl">WEEK 4+</div></div>
+      </div>
+
+      <div id="single-card" class="single-card">
+        <div>
+          <div class="k">SINGLE SCREENS · WK 1</div>
+          <div class="v">60–70% → DROPS ON WORD OF MOUTH</div>
+        </div>
+      </div>
+
+      <div id="raja" class="raja-rig">
+        <div id="raja-head" class="raja-head-wrap">
+          <img src="assets/images/raja_head.png" alt="Bellari Raja" />
+        </div>
+        <svg class="raja-body-svg" viewBox="0 0 360 420">
+          <g id="leg-l">
+            <path d="M 155 194 L 140 285 L 132 370" stroke="#111111" stroke-width="12" stroke-linecap="round" fill="none"/>
+            <ellipse cx="118" cy="376" rx="26" ry="11" fill="#111111"/>
+          </g>
+          <g id="leg-r">
+            <path d="M 205 194 L 222 285 L 230 370" stroke="#111111" stroke-width="12" stroke-linecap="round" fill="none"/>
+            <ellipse cx="244" cy="376" rx="26" ry="11" fill="#111111"/>
+          </g>
+          <g id="arm-l">
+            <path d="M 118 92 L 70 116 L 44 58" stroke="#111111" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <circle cx="42" cy="50" r="19" fill="#E8B89A" stroke="#111111" stroke-width="4.5"/>
+          </g>
+          <g id="arm-r">
+            <path d="M 242 92 L 290 116 L 316 58" stroke="#111111" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <circle cx="318" cy="50" r="19" fill="#E8B89A" stroke="#111111" stroke-width="4.5"/>
+          </g>
+          <g id="torso">
+            <path d="M 115 44 Q 128 28 154 26 Q 180 38 206 26 Q 232 28 245 44 L 262 94 L 234 106 L 228 200 Q 180 210 132 200 L 126 106 L 98 94 Z"
+                  fill="#FFFFFF" stroke="#111111" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M 155 31 Q 180 65 205 31" stroke="#F2A51C" stroke-width="6" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const AL = "114 98", AR = "246 98", LL = "155 196", LR = "205 196";
+
+      tl.to("#wm", { x: -180, duration: 13.67, ease: "none" }, 0);
+      tl.fromTo("#cam", { scale: 1.0, x: 24 }, { scale: 1.05, x: -16, duration: 3.5, ease: "power2.out" }, 0);
+
+      // 0.00 - 2.65s: "ഇനി ഇതിന്റെ പകുതി തിയേറ്ററുകാര് പൊക്കും, അല്ലേ പിള്ളേ!"
+      tl.fromTo("#wb1", { scaleY: 0.3 }, { scaleY: 1, duration: 0.36, ease: "back.out(1.5)" }, 0.10);
+      tl.to("#arm-l", { rotation: 26, svgOrigin: AL, duration: 0.18 }, 0.25);
+      tl.to("#arm-r", { rotation: -26, svgOrigin: AR, duration: 0.18 }, 0.25);
+      tl.to("#raja-head", { rotation: 9, duration: 0.18 }, 1.75);
+      tl.to("#raja-head", { rotation: -9, duration: 0.18 }, 1.98);
+
+      // Arcing hop onto WK2 (40%), then WK3 (35%), camera tracks him across!
+      tl.fromTo("#wb2", { scaleY: 0.1 }, { scaleY: 1, duration: 0.34, ease: "back.out(1.5)" }, 4.55);
+      tl.to("#cam", { x: -8, y: -12, scale: 1.07, duration: 0.40, ease: "power2.out" }, 4.65);
+      tl.to("#raja", { x: 215, y: 40, duration: 0.20, ease: "power2.out" }, 4.65);
+      tl.to("#raja", { y: 100, duration: 0.20, ease: "power2.in" }, 4.85);
+      tl.to("#leg-l", { rotation: 18, svgOrigin: LL, duration: 0.18 }, 4.65);
+      tl.to("#leg-l", { rotation: 0, svgOrigin: LL, duration: 0.20 }, 4.85);
+      tl.to("#arm-r", { rotation: 26, svgOrigin: AR, duration: 0.18 }, 4.80);
+
+      tl.fromTo("#wb3", { scaleY: 0.1 }, { scaleY: 1, duration: 0.34, ease: "back.out(1.5)" }, 6.25);
+      tl.to("#cam", { x: -24, y: -22, scale: 1.09, duration: 0.40, ease: "power2.out" }, 6.35);
+      tl.to("#raja", { x: 430, y: 115, duration: 0.20, ease: "power2.out" }, 6.35);
+      tl.to("#raja", { y: 180, duration: 0.20, ease: "power2.in" }, 6.55);
+      tl.to("#leg-r", { rotation: -20, svgOrigin: LR, duration: 0.18 }, 6.35);
+      tl.to("#leg-r", { rotation: 0, svgOrigin: LR, duration: 0.20 }, 6.55);
+
+      tl.fromTo("#wb4", { scaleY: 0.1 }, { scaleY: 1, duration: 0.34, ease: "back.out(1.5)" }, 7.50);
+      tl.to("#raja-head", { rotation: -9, duration: 0.18 }, 7.60);
+
+      // 8.93s: Single Screen card pops + Raja jumps to WK4 & shakes head hard!
+      tl.to("#cam", { x: 0, y: -30, scale: 1.02, duration: 0.40, ease: "power3.out" }, 8.93);
+      tl.fromTo("#single-card", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.30, ease: "back.out(1.6)" }, 8.93);
+      tl.to("#raja", { x: 645, y: 195, duration: 0.18, ease: "power2.out" }, 9.15);
+      tl.to("#raja", { y: 250, duration: 0.20, ease: "power2.in" }, 9.33);
+      tl.to("#arm-l", { rotation: -32, svgOrigin: AL, duration: 0.22 }, 11.05);
+      tl.to("#arm-r", { rotation: 32, svgOrigin: AR, duration: 0.22 }, 11.05);
+      tl.to("#raja-head", { rotation: 10, duration: 0.18 }, 11.25);
+      tl.to("#raja-head", { rotation: -10, duration: 0.18 }, 11.45);
+      tl.to("#raja-head", { rotation: 6, duration: 0.18 }, 11.65);
+
+      window.__timelines["scene-04-theatre-share"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

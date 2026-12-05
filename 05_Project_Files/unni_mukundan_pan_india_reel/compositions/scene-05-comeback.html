@@ -1,0 +1,265 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      background: #F4F1EA;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+      color: #111111;
+    }
+    #cam { position: absolute; inset: 0; width: 1080px; height: 1920px; transform-origin: 50% 48%; }
+    .paper-grid {
+      position: absolute;
+      inset: -120px;
+      background-image:
+        linear-gradient(rgba(17, 17, 17, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark {
+      position: absolute;
+      top: 410px;
+      left: -40px;
+      font-size: 205px;
+      font-weight: 900;
+      color: rgba(6, 78, 59, 0.055);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .top-pill {
+      position: absolute;
+      top: 224px;
+      left: 120px;
+      background: #064E3B;
+      color: #F2A51C;
+      font-family: 'JetBrainsMono', monospace;
+      font-weight: 800;
+      font-size: 28px;
+      padding: 10px 22px;
+      border: 4px solid #111111;
+      border-radius: 12px;
+      box-shadow: 6px 6px 0 #111111;
+    }
+    .beat-stage { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
+    .beat-stage.active { opacity: 1; visibility: visible; }
+
+    .hero-poster {
+      position: absolute;
+      top: 304px;
+      left: 120px;
+      width: 405px;
+      background: #042F2E;
+      border: 5px solid #111111;
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 12px 12px 0 #111111;
+    }
+    .hero-poster img { width: 100%; height: 495px; object-fit: cover; border-radius: 10px; display: block; }
+    .info-stack {
+      position: absolute;
+      top: 304px;
+      left: 550px;
+      width: 410px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .icard {
+      background: #FFFFFF;
+      border: 5px solid #111111;
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: 8px 8px 0 #111111;
+    }
+    .icard.gold { background: #F2A51C; }
+    .icard.dark { background: #042F2E; color: #FFFFFF; }
+    .icard .k { font-family: 'JetBrainsMono', monospace; font-size: 28px; font-weight: 800; color: #064E3B; }
+    .icard.dark .k { color: #F2A51C; }
+    .icard .v { font-size: 36px; font-weight: 900; line-height: 1.1; margin-top: 4px; }
+    .icard .n { font-family: 'JetBrainsMono', monospace; font-size: 28px; font-weight: 700; margin-top: 4px; }
+
+    /* Beat 3: Dual South India Lockup */
+    .dual-row {
+      position: absolute;
+      top: 304px;
+      left: 120px;
+      width: 840px;
+      display: flex;
+      gap: 24px;
+    }
+    .dual-card {
+      flex: 1;
+      background: #FFFFFF;
+      border: 5px solid #111111;
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 10px 10px 0 #111111;
+    }
+    .dual-card img { width: 100%; height: 455px; object-fit: cover; border-radius: 10px; border: 3px solid #111111; display: block; }
+    .dual-card .df {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrainsMono', monospace;
+      font-weight: 800;
+      font-size: 28px;
+    }
+    .dual-card .df .amt { background: #064E3B; color: #F2A51C; padding: 4px 10px; border-radius: 6px; }
+
+    .bal-rig {
+      position: absolute;
+      left: 340px;
+      top: 858px;
+      width: 420px;
+      height: 650px;
+      z-index: 8;
+      transform-origin: 50% 85%;
+    }
+    .bal-head-wrap {
+      position: absolute;
+      left: 95px;
+      top: 40px;
+      width: 230px;
+      height: 224px;
+      transform-origin: 50% 86%;
+      z-index: 4;
+    }
+    .bal-head-wrap img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0,0,0,0.22)); }
+    .bal-body-svg { position: absolute; left: 0; top: 220px; width: 420px; height: 450px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-05-comeback" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm" class="watermark" data-layout-ignore="true">COMEBACK</div>
+
+      <div class="top-pill">2022–2024 · THE PRODUCER PIVOT</div>
+
+      <!-- Beat 1: Meppadiyan -->
+      <div id="b-mep" class="beat-stage active">
+        <div class="hero-poster">
+          <img src="assets/images/poster_meppadiyan_2.jpg" alt="Meppadiyan" />
+        </div>
+        <div class="info-stack">
+          <div class="icard">
+            <div class="k">UMF DEBUT PRODUCTION</div>
+            <div class="v">MEPPADIYAN</div>
+            <div class="n">PLEDGED 56 CENTS LAND</div>
+          </div>
+          <div class="icard gold">
+            <div class="k">69TH NATIONAL AWARD</div>
+            <div class="v">BEST DEBUT DIR.</div>
+            <div class="n">₹3 CR → ₹9+ CR BIZ</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beat 2: Malikappuram -->
+      <div id="b-mal" class="beat-stage">
+        <div class="hero-poster">
+          <img src="assets/images/poster_malikappuram.jpg" alt="Malikappuram" />
+        </div>
+        <div class="info-stack">
+          <div class="icard dark">
+            <div class="k">2022 BLOCKBUSTER</div>
+            <div class="v">MALIKAPPURAM</div>
+            <div class="n">BUDGET ~₹3.5 CR</div>
+          </div>
+          <div class="icard gold">
+            <div class="k">WORLDWIDE GROSS</div>
+            <div class="v">₹52+ CR GROSS</div>
+            <div class="n">SACNILK: ~₹52.4 CR WW</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beat 3: Yashoda & Garudan -->
+      <div id="b-pan" class="beat-stage">
+        <div class="dual-row">
+          <div id="dc-1" class="dual-card">
+            <img src="assets/images/poster_yashoda.jpg" alt="Yashoda" />
+            <div class="df"><span>YASHODA</span><span class="amt">₹32+ CR</span></div>
+          </div>
+          <div id="dc-2" class="dual-card">
+            <img src="assets/images/poster_garudan.jpg" alt="Garudan" />
+            <div class="df"><span>GARUDAN</span><span class="amt">₹61+ CR</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="bal" class="bal-rig">
+        <div id="bal-head" class="bal-head-wrap">
+          <img src="assets/images/balaraman_head.png" alt="Balaraman" />
+        </div>
+        <svg class="bal-body-svg" viewBox="0 0 480 575">
+          <g id="leg-l">
+            <path d="M 205 250 L 188 375 L 178 490" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="160" cy="496" rx="34" ry="14" fill="#111111"/>
+          </g>
+          <g id="leg-r">
+            <path d="M 275 250 L 295 375 L 305 490" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="323" cy="496" rx="34" ry="14" fill="#111111"/>
+          </g>
+          <g id="arm-l">
+            <path d="M 156 116 L 96 146 L 66 76" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="63" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="arm-r">
+            <path d="M 324 116 L 386 146 L 414 76" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="417" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="torso">
+            <rect x="216" y="4" width="48" height="44" rx="14" fill="#E8B89A" stroke="#111111" stroke-width="6"/>
+            <path d="M 155 55 Q 170 35 205 32 Q 240 48 275 32 Q 310 35 325 55 L 348 118 L 310 132 L 304 260 Q 240 272 176 260 L 170 132 L 132 118 Z"
+                  fill="#042F2E" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M 206 38 Q 240 82 274 38" stroke="#F2A51C" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const rig = window.BalaramanRig.mount(document.querySelector("#bal"), tl, 13.15, { initialPose: "neutral" });
+
+      tl.to("#wm", { x: -160, duration: 13.15, ease: "none" }, 0);
+      tl.fromTo("#cam", { scale: 1.03 }, { scale: 1.0, duration: 0.65, ease: "power3.out" }, 0);
+
+      // 0.00 - 4.30s: Meppadiyan earnest presentation & National Award fist beat
+      rig.act(0.42, "question_open", { dur: 0.44 });
+      rig.act(2.35, "count_one", { dur: 0.38, override: { rHand: "fist", rArmAng: 48, rBend: -42 } });
+
+      // 4.35s local (48.00s global): Malikappuram surge
+      tl.to("#b-mep", { x: -80, opacity: 0, duration: 0.22, ease: "power3.in" }, 4.18);
+      tl.set("#b-mep", { visibility: "hidden" }, 4.40);
+      tl.set("#b-mal", { visibility: "visible" }, 4.42);
+      tl.fromTo("#b-mal", { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 4.42);
+      tl.to("#cam", { scale: 1.04, x: -12, duration: 0.50, ease: "power3.out" }, 4.50);
+      rig.act(4.50, "double_present", { dur: 0.42 });
+      rig.act(6.25, "point_right_up", { dur: 0.38, override: { rHand: "fist" } });
+
+      // 8.30s local (51.95s global): Yashoda & Garudan dual sweep
+      tl.to("#b-mal", { x: -80, opacity: 0, duration: 0.22, ease: "power3.in" }, 8.10);
+      tl.set("#b-mal", { visibility: "hidden" }, 8.32);
+      tl.set("#b-pan", { visibility: "visible", opacity: 1 }, 8.36);
+      tl.fromTo("#dc-1", { y: 45, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "back.out(1.4)" }, 8.38);
+      tl.fromTo("#dc-2", { y: 45, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "back.out(1.4)" }, 9.50);
+      rig.act(8.42, "point_left_up", { dur: 0.36 });
+      rig.act(9.55, "point_right_up", { dur: 0.36 });
+      rig.act(11.35, "neutral", { dur: 0.44 });
+      tl.to("#cam", { scale: 1.02, x: 0, duration: 0.50, ease: "power3.out" }, 9.90);
+
+      window.__timelines["scene-05-comeback"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

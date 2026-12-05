@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ml">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+      @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+      @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0B0E14;
+        font-family: 'Montserrat', sans-serif;
+        color: #FFFFFF;
+      }
+      .canvas {
+        width: 1080px;
+        height: 1920px;
+        position: relative;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 48%, rgba(2, 44, 34, 0.72) 0%, #0B0E14 70%);
+      }
+      .bg-cctv {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+        opacity: 0.14;
+        filter: saturate(0.3) contrast(1.3);
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 184, 0, 0.055) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 184, 0, 0.055) 1px, transparent 1px);
+        background-size: 64px 64px;
+      }
+      .vignette {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(11,14,20,0.88) 0%, rgba(11,14,20,0.18) 45%, rgba(11,14,20,0.92) 100%);
+      }
+
+      /* Top subtle telemetry */
+      .top-bar {
+        position: absolute;
+        top: 130px;
+        left: 90px;
+        width: 900px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: 'JetBrainsMono', monospace;
+        font-size: 26px;
+        font-weight: 700;
+        color: #B0B7C3;
+        letter-spacing: 0.08em;
+      }
+      .rec-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 59, 48, 0.18);
+        border: 1.5px solid #FF3B30;
+        border-radius: 999px;
+        padding: 8px 20px;
+        color: #FFFFFF;
+      }
+      .rec-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #FF3B30;
+        box-shadow: 0 0 12px #FF3B30;
+      }
+
+      /* Center Grid-Safe Hero Block (Y: 310 - 1510, visible in 4:5 & 1:1) */
+      .title-block {
+        position: absolute;
+        top: 315px;
+        left: 60px;
+        width: 960px;
+        text-align: center;
+      }
+      .kicker {
+        display: inline-block;
+        background: #FFB800;
+        color: #0B0E14;
+        font-family: 'JetBrainsMono', monospace;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        padding: 8px 22px;
+        border-radius: 8px;
+        margin-bottom: 18px;
+      }
+      .main-title {
+        font-size: 132px;
+        font-weight: 900;
+        line-height: 0.95;
+        letter-spacing: 0.03em;
+        color: #FFFFFF;
+        text-shadow: 0 10px 40px rgba(0, 0, 0, 0.9), 0 0 50px rgba(255, 184, 0, 0.25);
+      }
+      .sub-ml {
+        margin-top: 18px;
+        font-family: 'Manjari', sans-serif;
+        font-size: 46px;
+        font-weight: 700;
+        color: #FFB800;
+        text-shadow: 0 4px 18px rgba(0, 0, 0, 0.95);
+      }
+
+      /* 3-Host Polaroid Stage with clean separation */
+      .hosts-stage {
+        position: absolute;
+        top: 635px;
+        left: 40px;
+        width: 1000px;
+        height: 540px;
+      }
+      .card {
+        position: absolute;
+        background: #0B0E14;
+        border: 3px solid #FFFFFF;
+        border-radius: 12px;
+        box-shadow: 0 24px 54px rgba(0, 0, 0, 0.88);
+        overflow: hidden;
+      }
+      .card img {
+        width: 100%;
+        object-fit: cover;
+        object-position: top;
+        display: block;
+      }
+      .card-cap {
+        padding: 10px 12px;
+        background: #161922;
+        font-family: 'JetBrainsMono', monospace;
+        font-size: 21px;
+        font-weight: 800;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .card-left {
+        top: 65px;
+        left: 15px;
+        width: 285px;
+        transform: rotate(-3deg);
+        z-index: 1;
+      }
+      .card-left img { height: 320px; }
+
+      .card-right {
+        top: 65px;
+        right: 15px;
+        width: 285px;
+        transform: rotate(3deg);
+        z-index: 1;
+      }
+      .card-right img { height: 320px; }
+
+      .card-center {
+        top: 15px;
+        left: 315px;
+        width: 370px;
+        border: 4px solid #FFB800;
+        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.95), 0 0 40px rgba(255, 184, 0, 0.25);
+        z-index: 3;
+      }
+      .card-center img { height: 420px; }
+
+      /* Stats + Brand Badge inside 4:5 safe zone */
+      .stats-row {
+        position: absolute;
+        top: 1215px;
+        left: 70px;
+        width: 940px;
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+      }
+      .stat-chip {
+        background: rgba(15, 20, 25, 0.92);
+        border: 1.5px solid rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+        padding: 14px 22px;
+        font-family: 'JetBrainsMono', monospace;
+        font-size: 26px;
+        font-weight: 800;
+        color: #FFFFFF;
+      }
+
+      .brand-footer {
+        position: absolute;
+        top: 1345px;
+        left: 90px;
+        width: 900px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        background: rgba(2, 44, 34, 0.72);
+        border: 2px solid rgba(250, 204, 72, 0.65);
+        border-radius: 20px;
+        padding: 18px 32px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+      }
+      .brand-dp {
+        width: 96px;
+        height: 96px;
+        border-radius: 20px;
+        border: 2px solid #FACC48;
+        object-fit: cover;
+      }
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .brand-title {
+        font-size: 34px;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        color: #FFFFFF;
+      }
+      .brand-sub {
+        font-family: 'JetBrainsMono', monospace;
+        font-size: 24px;
+        font-weight: 700;
+        color: #FACC48;
+      }
+
+      .bottom-tag {
+        position: absolute;
+        top: 1730px;
+        left: 90px;
+        width: 900px;
+        text-align: center;
+        font-family: 'JetBrainsMono', monospace;
+        font-size: 24px;
+        letter-spacing: 0.14em;
+        color: rgba(255, 255, 255, 0.45);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <img class="bg-cctv" src="assets/images/cctv_camera.jpg" alt="" />
+      <div class="grid"></div>
+      <div class="vignette"></div>
+
+      <div class="top-bar">
+        <div class="rec-pill"><div class="rec-dot"></div><span>100 DAYS • 24×7</span></div>
+        <span>1949 → 2026</span>
+      </div>
+
+      <div class="title-block">
+        <div class="kicker">INSIDE THE REALITY MACHINE</div>
+        <div class="main-title">BIGG BOSS</div>
+        <div class="sub-ml">₹200 കോടിയുടെ സൈക്കോളജി ഗെയിം!</div>
+      </div>
+
+      <div class="hosts-stage">
+        <div class="card card-left">
+          <img src="assets/images/salman_khan.jpg" alt="Salman Khan" />
+          <div class="card-cap"><span>SALMAN</span><span style="color:#FFB800;">₹200+ CR</span></div>
+        </div>
+
+        <div class="card card-right">
+          <img src="assets/images/kamal_haasan.jpg" alt="Kamal Haasan" />
+          <div class="card-cap"><span>KAMAL</span><span style="color:#00E5FF;">₹50 CR</span></div>
+        </div>
+
+        <div class="card card-center">
+          <img src="assets/images/mohanlal.jpg" alt="Mohanlal" />
+          <div class="card-cap" style="padding:14px 18px; font-size:28px;">
+            <span style="color:#FFB800;">LALETTAN</span>
+            <span style="color:#30D158;">₹24 CR</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-chip" style="border-color:#30D158; color:#30D158;">₹50–200 CR BUDGET</div>
+        <div class="stat-chip" style="border-color:#00E5FF; color:#00E5FF;">NO PHONE • NO WATCH</div>
+      </div>
+
+      <div class="brand-footer">
+        <img class="brand-dp" src="../../03_Graphics_Assets/Logos/insta_dp.png" alt="Kerala In Frames" />
+        <div class="brand-text">
+          <div class="brand-title">KERALA IN FRAMES</div>
+          <div class="brand-sub">@keralainframe • DOCUMENTARY</div>
+        </div>
+      </div>
+
+      <div class="bottom-tag">SWIPE UP TO WATCH FULL STORY</div>
+    </div>
+  </body>
+</html>

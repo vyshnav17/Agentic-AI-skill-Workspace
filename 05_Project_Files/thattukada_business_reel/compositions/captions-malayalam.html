@@ -1,0 +1,77 @@
+<template>
+  <style>
+    @font-face { font-family: 'AnekMal'; src: url('assets/fonts/AnekMalayalam.ttf') format('truetype'); font-weight: 100 800; }
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root { width: 1080px; height: 1920px; position: relative; background: transparent; overflow: visible; }
+    .cap-group {
+      position: absolute; top: 1360px; left: 112px; width: 856px; text-align: center;
+      background: rgba(244, 241, 234, 0.94); border: 4px solid #111111; border-radius: 16px;
+      padding: 14px 22px; box-shadow: 6px 6px 0 #111111; opacity: 0; visibility: hidden;
+    }
+    .cap-ml { font-family: 'AnekMal', sans-serif; font-weight: 800; font-size: 38px; line-height: 1.25; color: #D92B2B; }
+    .cap-ml .dk { color: #111111; }
+    .cap-en { margin-top: 4px; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 20px; letter-spacing: 0.20em; text-transform: uppercase; color: #064E3B; }
+  </style>
+
+  <div id="root" data-composition-id="captions-malayalam" data-width="1080" data-height="1920"></div>
+
+  <script>
+    (function () {
+      const cues = [
+        // Scene 01 (0 - 10)
+        { s: 0.05, e: 3.10, ml: 'തള്ളേ... <span class="dk">എന്തരപ്പാ ഇത്!</span>', en: 'BELLARI RAJA · NIGHT STALL RUSH' },
+        { s: 3.20, e: 6.80, ml: 'MNC-യെക്കാൾ <span class="dk">ഇരട്ടി കാശ്</span> തട്ടുകടയിലോ?', en: '2X CORPORATE SALARY?' },
+        { s: 6.90, e: 9.85, ml: '<span class="dk">കണ്ടില്ലാന്ന്</span> പറയരുത് കേട്ടോ!', en: 'REALITY AUDIT BEGINS' },
+
+        // Scene 02 (10 - 25)
+        { s: 10.10, e: 14.50, ml: 'ദിവസം <span class="dk">₹10K–₹25K</span> വരെ കച്ചവടം!', en: 'DAILY CITY STALL REVENUE' },
+        { s: 14.60, e: 19.50, ml: 'മാസം <span class="dk">₹3L – ₹7.5L</span> Gross Turnover!', en: 'UP TO 7.5 LAKHS TURNOVER' },
+        { s: 19.60, e: 24.80, ml: '<span class="dk">അങ്ങനങ്ങ് പോയാലോ?</span> ബാക്ക്സ്റ്റേജ് കേക്ക്!', en: 'HOLD ON · CHECK THE COSTS' },
+
+        // Scene 03 (25 - 44)
+        { s: 25.10, e: 30.00, ml: 'ആദ്യം വരുന്നത് <span class="dk">Raw Material</span> ചെലവ്!', en: 'FOOD COST GUILLOTINE' },
+        { s: 30.10, e: 36.50, ml: 'ബീഫ്, മൈദ, ഓയിൽ... <span class="dk">ദിവസം ₹6K–₹10K!</span>', en: 'DAILY KITCHEN EXPENSE' },
+        { s: 36.60, e: 43.80, ml: 'മാസം <span class="dk">₹3 ലക്ഷം വരെ</span> അടുപ്പിൽ എരിയും!', en: '40–45% BURNED IN KITCHEN' },
+
+        // Scene 04 (44 - 60)
+        { s: 44.10, e: 49.50, ml: 'കളിയുടെ കിംഗ്: <span class="dk">പൊറോട്ട മാസ്റ്റർ!</span>', en: 'THE REAL BOSS OF THE STALL' },
+        { s: 49.60, e: 55.00, ml: 'ശമ്പളം: <span class="dk">₹35,000 – ₹50,000</span> ക്യാഷ്!', en: 'HARD CASH MONTHLY PAYROLL' },
+        { s: 55.10, e: 59.80, ml: 'മാസ്റ്റർ പിണങ്ങിയാൽ <span class="dk">ആ രാത്രി കട ക്ലോസ്!</span>', en: 'HIGH DEPENDENCY RISK' },
+
+        // Scene 05 (60 - 74)
+        { s: 60.10, e: 64.50, ml: 'കറന്റ്, വാടക, <span class="dk">FSSAI ലൈസൻസ്</span> വേറെ!', en: 'FIXED OVERHEADS & LICENCES' },
+        { s: 64.60, e: 69.50, ml: 'ഏറ്റവും വലിയ വില്ലൻ: <span class="dk">കേരള മഴക്കാലം!</span>', en: 'MONSOON SHUTDOWN RISK' },
+        { s: 69.60, e: 73.80, ml: 'ഒരേ റോഡിൽ <span class="dk">5–6 കടകളുടെ മത്സരം!</span>', en: 'HYPER-LOCAL COMPETITION' },
+
+        // Scene 06 (74 - 84)
+        { s: 74.10, e: 78.50, ml: 'എല്ലാ ചിലവും കഴിഞ്ഞ് <span class="dk">കയ്യിൽ കിട്ടുന്നത്...</span>', en: 'BOTTOM LINE REALITY' },
+        { s: 78.60, e: 83.80, ml: '<span class="dk">₹1L – ₹2L Net Profit!</span> പൊളി ലാഭം!', en: 'VERIFIED TAKE-HOME PROFIT' },
+
+        // Scene 07 (84 - 90)
+        { s: 84.10, e: 87.20, ml: '12 മണിക്കൂർ <span class="dk">കട്ടയ്ക്ക് നിന്നാൽ മാത്രം!</span>', en: '12-HOUR DAILY GRIND' },
+        { s: 87.30, e: 89.90, ml: 'Save this video <span class="dk">for more like these videos!</span>', en: '@KERALLAINFRAME · SAVE NOW' }
+      ];
+
+      const root = document.getElementById("root");
+      const tl = gsap.timeline({ paused: true });
+
+      cues.forEach(function (c, i) {
+        const el = document.createElement("div");
+        el.id = "cap-" + i;
+        el.className = "cap-group";
+        el.innerHTML = '<div class="cap-ml">' + c.ml + '</div><div class="cap-en">' + c.en + '</div>';
+        root.appendChild(el);
+
+        tl.set(el, { visibility: "visible", opacity: 0 }, c.s);
+        tl.to(el, { opacity: 1, y: 0, duration: 0.10, ease: "power2.out" }, c.s);
+        tl.to(el, { opacity: 0, duration: 0.10, ease: "power2.in" }, Math.max(c.s + 0.14, c.e - 0.10));
+        tl.set(el, { opacity: 0, visibility: "hidden" }, c.e);
+      });
+
+      window.__timelines["captions-malayalam"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

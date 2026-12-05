@@ -1,0 +1,303 @@
+<template>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      background: transparent;
+      overflow: hidden;
+    }
+    svg#stage-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="stick-host" data-width="1080" data-height="1920">
+    <svg id="stage-svg" viewBox="0 0 1080 1920"></svg>
+  </div>
+
+  <script>
+    (function () {
+      const svg = document.getElementById('stage-svg');
+      const NS = 'http://www.w3.org/2000/svg';
+      const INK = '#16161d';
+      const LINE = 7;
+
+      function el(tag, attrs, parent) {
+        const node = document.createElementNS(NS, tag);
+        for (const k in attrs) node.setAttribute(k, attrs[k]);
+        if (parent) parent.appendChild(node);
+        return node;
+      }
+
+      // 1. Clean floor glow under stick-figure feet only (NO overlay cone on top of the poster cards!)
+      const defs = el('defs', {}, svg);
+      const floorGrad = el('radialGradient', { id: 'floorGlow', cx: '0.5', cy: '0.5', r: '0.5' }, defs);
+      el('stop', { offset: '0%', 'stop-color': '#6C5CE7', 'stop-opacity': '0.18' }, floorGrad);
+      el('stop', { offset: '100%', 'stop-color': '#6C5CE7', 'stop-opacity': '0' }, floorGrad);
+
+      el('ellipse', { cx: '540', cy: '1488', rx: '360', ry: '42', fill: 'url(#floorGlow)' }, svg);
+
+      // Seeded deterministic floating dust motes kept strictly in the lower stick-figure stage (y: 1090-1460) so they never overlap the card
+      const motesGroup = el('g', { id: 'motes' }, svg);
+      const motes = [];
+      for (let i = 0; i < 12; i++) {
+        const mx = 80 + ((i * 197) % 920);
+        const my = 1100 + ((i * 113) % 340);
+        const r = 3 + (i % 3) * 1.5;
+        const c = el('circle', {
+          cx: mx, cy: my, r: r,
+          fill: i % 3 === 0 ? '#FFB800' : (i % 3 === 1 ? '#6C5CE7' : '#FF6B35'),
+          opacity: '0.28'
+        }, motesGroup);
+        motes.push({ el: c, baseX: mx, baseY: my, phase: i * 0.7 });
+      }
+
+      // 2. Real stick-figure-shorts character rig (exact kit.tsx proportions, scaled s=0.92, feet at y=1488)
+      const figRoot = el('g', { id: 'fig-root', transform: 'translate(540 1488) scale(0.92 0.92)' }, svg);
+      const shadow = el('ellipse', { cx: '0', cy: '2', rx: '74', ry: '12', fill: '#000', opacity: '0.20' }, figRoot);
+
+      const legsG = el('g', { id: 'fig-legs' }, figRoot);
+      const backArmG = el('g', { id: 'fig-arm-l' }, figRoot);
+      const torsoG = el('g', { id: 'fig-torso' }, figRoot);
+      const headG = el('g', { id: 'fig-head' }, figRoot);
+      const frontArmG = el('g', { id: 'fig-arm-r' }, figRoot);
+
+      function limbPoints(sx, sy, aDeg, len, bendDeg) {
+        const r1 = (aDeg * Math.PI) / 180;
+        const r2 = ((aDeg + bendDeg) * Math.PI) / 180;
+        const ex = sx + Math.sin(r1) * len * 0.52;
+        const ey = sy + Math.cos(r1) * len * 0.52;
+        const hx = ex + Math.sin(r2) * len * 0.48;
+        const hy = ey + Math.cos(r2) * len * 0.48;
+        return { d: `M ${sx},${sy} L ${ex},${ey} L ${hx},${hy}`, hx, hy };
+      }
+
+      // Build static reusable nodes & update via deterministic renderPose(t)
+      const legLPath = el('path', { stroke: INK, 'stroke-width': '9', 'stroke-linecap': 'round', fill: 'none' }, legsG);
+      const shoeLPath = el('path', { fill: '#fbfbf8', stroke: INK, 'stroke-width': '5.5', 'stroke-linejoin': 'round' }, legsG);
+      const legRPath = el('path', { stroke: INK, 'stroke-width': '9', 'stroke-linecap': 'round', fill: 'none' }, legsG);
+      const shoeRPath = el('path', { fill: '#fbfbf8', stroke: INK, 'stroke-width': '5.5', 'stroke-linejoin': 'round' }, legsG);
+
+      const armLPath = el('path', { stroke: INK, 'stroke-width': '9', fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, backArmG);
+      const handLCircle = el('circle', { r: '15', fill: '#fbfbf8', stroke: INK, 'stroke-width': '5.5' }, backArmG);
+
+      // Torso (vibrant #FF6B35 coral-orange cinema jacket)
+      const torsoPath = el('path', { fill: '#FF6B35', stroke: INK, 'stroke-width': LINE, 'stroke-linejoin': 'round' }, torsoG);
+      const seamPath = el('path', { stroke: '#A83A12', 'stroke-width': '4', fill: 'none' }, torsoG);
+      const pocketPath = el('path', { stroke: '#A83A12', 'stroke-width': '4', 'stroke-linecap': 'round', fill: 'none' }, torsoG);
+      // Cinema scarf / collar detail
+      const scarfPath = el('path', { fill: '#6C5CE7', stroke: INK, 'stroke-width': '5', 'stroke-linejoin': 'round' }, torsoG);
+
+      // Head
+      const headCircle = el('circle', { r: '62', fill: '#fbfbf8', stroke: INK, 'stroke-width': LINE }, headG);
+      const hairPath = el('path', { fill: 'none', stroke: INK, 'stroke-width': '6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, headG);
+      const eyeL = el('ellipse', { rx: '6.5', ry: '10', fill: INK }, headG);
+      const eyeR = el('ellipse', { rx: '6.5', ry: '10', fill: INK }, headG);
+      const browL = el('path', { stroke: INK, 'stroke-width': '6', 'stroke-linecap': 'round', fill: 'none' }, headG);
+      const browR = el('path', { stroke: INK, 'stroke-width': '6', 'stroke-linecap': 'round', fill: 'none' }, headG);
+      const mouthPath = el('path', { stroke: INK, 'stroke-width': '5.5', fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, headG);
+      const mouthO = el('ellipse', { rx: '8', ry: '10', fill: INK, opacity: '0' }, headG);
+      const sweatDrop = el('path', { fill: '#8fd0ff', stroke: INK, 'stroke-width': '4', opacity: '0' }, headG);
+
+      // Front arm + held prop
+      const armRPath = el('path', { stroke: INK, 'stroke-width': '9', fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, frontArmG);
+      const propHolder = el('g', { id: 'prop-holder' }, frontArmG);
+      const handRCircle = el('circle', { r: '15', fill: '#fbfbf8', stroke: INK, 'stroke-width': '5.5' }, frontArmG);
+
+      // Props drawn at front hand (local 0,0)
+      const propPopcorn = el('g', { opacity: '0' }, propHolder);
+      el('polygon', { points: '-20,-5 20,-5 15,34 -15,34', fill: '#EF4444', stroke: INK, 'stroke-width': '4.5', 'stroke-linejoin': 'round' }, propPopcorn);
+      el('line', { x1: '-7', y1: '-5', x2: '-5', y2: '34', stroke: '#FFFFFF', 'stroke-width': '4' }, propPopcorn);
+      el('line', { x1: '7', y1: '-5', x2: '5', y2: '34', stroke: '#FFFFFF', 'stroke-width': '4' }, propPopcorn);
+      el('circle', { cx: '-10', cy: '-12', r: '9', fill: '#FEF08A', stroke: INK, 'stroke-width': '3.5' }, propPopcorn);
+      el('circle', { cx: '2', cy: '-16', r: '10', fill: '#FEF9C3', stroke: INK, 'stroke-width': '3.5' }, propPopcorn);
+      el('circle', { cx: '12', cy: '-10', r: '8', fill: '#FEF08A', stroke: INK, 'stroke-width': '3.5' }, propPopcorn);
+
+      const propClapper = el('g', { opacity: '0' }, propHolder);
+      el('rect', { x: '-26', y: '-18', width: '52', height: '38', rx: '5', fill: '#1C1E30', stroke: INK, 'stroke-width': '4.5' }, propClapper);
+      el('rect', { x: '-26', y: '-28', width: '52', height: '12', rx: '3', fill: '#FFFFFF', stroke: INK, 'stroke-width': '4' }, propClapper);
+      el('line', { x1: '-14', y1: '-28', x2: '-22', y2: '-16', stroke: INK, 'stroke-width': '5' }, propClapper);
+      el('line', { x1: '2', y1: '-28', x2: '-6', y2: '-16', stroke: INK, 'stroke-width': '5' }, propClapper);
+      el('line', { x1: '18', y1: '-28', x2: '10', y2: '-16', stroke: INK, 'stroke-width': '5' }, propClapper);
+
+      const propTicket = el('g', { opacity: '0' }, propHolder);
+      el('rect', { x: '-26', y: '-14', width: '52', height: '28', rx: '5', fill: '#FFB800', stroke: INK, 'stroke-width': '4.5' }, propTicket);
+      el('line', { x1: '8', y1: '-14', x2: '8', y2: '14', stroke: INK, 'stroke-width': '3', 'stroke-dasharray': '4,3' }, propTicket);
+
+      // Choreographed beats synced to the exact narration timeline!
+      const beats = [
+        // [tStart, tEnd, x, mood, armL, elbowL, armR, elbowR, lookX, lookY, headTilt, prop, walkSpeed, sweat]
+        [0.0,  5.6,  540, 'happy',     -25, -25, 130, -35,  4, -10, -4, 'popcorn', 0, 0],
+        [5.6,  9.5,  540, 'surprised', -135, -20, 145, -20, 0, -14, 4,  'popcorn', 0, 0],
+        [9.5,  17.3, 420, 'sly',       -30, -20, 155, -25,  6, -12, -5, 'ticket',  3.5, 0],
+        [17.3, 25.7, 740, 'worried',   -20, -40, 140, -30, -8, -10, 6,  'clapper', 0, 0.4],
+        [25.7, 36.1, 320, 'surprised', -140, -15, 140, -20, 8, -12, -5, 'ticket',  4.2, 0.8],
+        [36.1, 47.5, 540, 'happy',     -45, -35, 150, -30,  0, -14, 3,  'popcorn', 0, 0],
+        [47.5, 70.8, 760, 'sly',       -35, -30, 145, -25, -8, -12, -4, 'clapper', 0, 0],
+        [70.8, 80.5, 360, 'worried',   -25, -35, 120, -45,  6, -10, 5,  'none',    0, 0.7],
+        [80.5, 95.0, 540, 'surprised', -150, -10, 155, -15, 0, -14, 0,  'ticket',  0, 0.9],
+        [95.0, 107.1,540, 'happy',     -130, -25, 145, -25, 4, -12, -4, 'popcorn', 0, 0],
+        [107.1,138.3,310, 'happy',     -40, -30, 155, -20,  8, -12, 4,  'clapper', 0, 0],
+        [138.3,153.8,740, 'happy',     -135, -20, 145, -25,-8, -12, -4, 'popcorn', 0, 0],
+        [153.8,164.3,540, 'happy',     -145, -20, 155, -25, 0, -4,  3,  'none',    0, 0]
+      ];
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+
+      function renderAt(t) {
+        const f = Math.round(t * 30);
+        // Motes drift
+        for (const m of motes) {
+          const dy = Math.sin(t * 0.9 + m.phase) * 26;
+          const dx = Math.cos(t * 0.6 + m.phase) * 16;
+          m.el.setAttribute('cx', (m.baseX + dx).toFixed(1));
+          m.el.setAttribute('cy', (m.baseY + dy).toFixed(1));
+        }
+
+        // Find active beat & smooth transition over 0.35s
+        let bi = 0;
+        for (let i = 0; i < beats.length; i++) {
+          if (t >= beats[i][0]) bi = i;
+        }
+        const cur = beats[bi];
+        const prev = bi > 0 ? beats[bi - 1] : cur;
+        const bt = Math.min(1, Math.max(0, (t - cur[0]) / 0.35));
+        const e = 1 - Math.pow(1 - bt, 3);
+
+        const px = lerp(prev[2], cur[2], e);
+        const mood = cur[3];
+        const facing = px > 580 ? -1 : 1;
+
+        // Continuous subtle gesture oscillation so character feels alive every second
+        const wave = Math.sin(t * 3.8) * 10;
+        const armL = lerp(prev[4], cur[4], e) + wave * 0.6;
+        const elbowL = lerp(prev[5], cur[5], e);
+        const armR = lerp(prev[6], cur[6], e) - wave * 0.8;
+        const elbowR = lerp(prev[7], cur[7], e);
+        const lookX = lerp(prev[8], cur[8], e);
+        const lookY = lerp(prev[9], cur[9], e);
+        const headTilt = lerp(prev[10], cur[10], e) + Math.sin(t * 2.1) * 2.5;
+        const prop = cur[11];
+        const walkRate = cur[12];
+        const sweat = lerp(prev[13], cur[13], e);
+
+        const walking = walkRate > 0 && (t - cur[0]) < 1.2;
+        const w = walking ? t * walkRate * 3.2 : 0;
+        const bob = Math.sin(t * 4.2) * 4 + (walking ? Math.abs(Math.sin(w)) * 8 : 0);
+
+        // Natural blink every ~3.4s
+        const q = (f + 17) % 104;
+        const blink = q < 4 ? Math.abs(Math.cos((q / 4) * Math.PI)) * 0.9 + 0.1 : 1;
+
+        figRoot.setAttribute('transform', `translate(${px.toFixed(1)} 1488) scale(${(0.92 * facing).toFixed(3)} 0.92)`);
+        shadow.setAttribute('rx', (72 - bob * 0.5).toFixed(1));
+
+        const hipY = -150 - bob;
+        const shY = -282 - bob;
+        const headY = -352 - bob;
+
+        const step = walking ? Math.sin(w) * 34 : 0;
+        const liftL = walking ? Math.max(0, Math.sin(w + Math.PI)) * 14 : 0;
+        const liftR = walking ? Math.max(0, Math.sin(w)) * 14 : 0;
+        const fxL = -22 - step, fyL = -10 - liftL;
+        const fxR = 22 + step, fyR = -10 - liftR;
+
+        legLPath.setAttribute('d', `M -14,${hipY} L ${fxL},${fyL - 6}`);
+        shoeLPath.setAttribute('d', `M ${fxL - 16},${fyL + 4} q -2,-16 14,-16 l 10,0 q 20,2 22,16 z`);
+        legRPath.setAttribute('d', `M 14,${hipY} L ${fxR},${fyR - 6}`);
+        shoeRPath.setAttribute('d', `M ${fxR - 16},${fyR + 4} q -2,-16 14,-16 l 10,0 q 20,2 22,16 z`);
+
+        const armSwing = walking ? Math.sin(w) * 22 : 0;
+        const aL = limbPoints(-40, shY + 10, armL + armSwing, 120, elbowL);
+        const aR = limbPoints(40, shY + 10, armR - armSwing, 120, elbowR);
+
+        armLPath.setAttribute('d', aL.d);
+        handLCircle.setAttribute('cx', aL.hx.toFixed(1));
+        handLCircle.setAttribute('cy', aL.hy.toFixed(1));
+
+        armRPath.setAttribute('d', aR.d);
+        handRCircle.setAttribute('cx', aR.hx.toFixed(1));
+        handRCircle.setAttribute('cy', aR.hy.toFixed(1));
+        propHolder.setAttribute('transform', `translate(${aR.hx.toFixed(1)} ${aR.hy.toFixed(1)})`);
+
+        propPopcorn.setAttribute('opacity', prop === 'popcorn' ? '1' : '0');
+        propClapper.setAttribute('opacity', prop === 'clapper' ? '1' : '0');
+        propTicket.setAttribute('opacity', prop === 'ticket' ? '1' : '0');
+
+        torsoPath.setAttribute('d', `M -46,${shY} Q 0,${shY - 16} 46,${shY} L 56,${hipY + 6} Q 0,${hipY + 18} -56,${hipY + 6} Z`);
+        seamPath.setAttribute('d', `M 0,${shY + 4} L 0,${hipY + 10}`);
+        pocketPath.setAttribute('d', `M -30,${hipY - 34} l 20,0 M 10,${hipY - 34} l 20,0`);
+        scarfPath.setAttribute('d', `M -38,${shY - 6} Q 0,${shY + 18} 38,${shY - 6} L 34,${shY + 10} Q 0,${shY + 32} -34,${shY + 10} Z M 18,${shY + 14} l 8,44 l 16,-4 l -10,-40`);
+
+        headG.setAttribute('transform', `rotate(${headTilt.toFixed(1)} 0 ${headY + 50})`);
+        headCircle.setAttribute('cx', '0');
+        headCircle.setAttribute('cy', headY.toFixed(1));
+        hairPath.setAttribute('d', `M -10,${headY - 60} q 2,-26 22,-24 q -16,6 -8,22`);
+
+        const cy = headY + 6;
+        const ey = cy - 4 + lookY;
+        const eh = Math.max(1.5, (mood === 'surprised' ? 13 : 10) * blink);
+        eyeL.setAttribute('cx', (-21 + lookX).toFixed(1));
+        eyeL.setAttribute('cy', ey.toFixed(1));
+        eyeL.setAttribute('ry', eh.toFixed(1));
+        eyeR.setAttribute('cx', (21 + lookX).toFixed(1));
+        eyeR.setAttribute('cy', ey.toFixed(1));
+        eyeR.setAttribute('ry', eh.toFixed(1));
+
+        const innerMap = { neutral: 0, worried: -9, sly: 7, happy: -3, surprised: -10, sad: -8 };
+        const outerMap = { neutral: 0, worried: 5, sly: -4, happy: -3, surprised: -10, sad: 6 };
+        const inn = innerMap[mood] || 0;
+        const out = outerMap[mood] || 0;
+        const by = cy - 30 + lookY;
+        browL.setAttribute('d', `M ${-22 + lookX + 12},${by + inn} L ${-22 + lookX - 12},${by + out}`);
+        browR.setAttribute('d', `M ${22 + lookX - 12},${by + inn} L ${22 + lookX + 12},${by + out}`);
+
+        const my = cy + 26 + lookY * 0.6;
+        const mx = lookX * 0.8;
+        const mouths = {
+          neutral: `M ${mx - 9},${my} L ${mx + 9},${my}`,
+          worried: `M ${mx - 12},${my + 3} q 6,-6 12,0 q 6,6 12,0`,
+          sly: `M ${mx - 12},${my + 2} Q ${mx + 2},${my + 8} ${mx + 14},${my - 4}`,
+          happy: `M ${mx - 14},${my - 3} Q ${mx},${my + 14} ${mx + 14},${my - 3}`,
+          sad: `M ${mx - 12},${my + 6} Q ${mx},${my - 6} ${mx + 12},${my + 6}`,
+        };
+        if (mood === 'surprised') {
+          mouthPath.setAttribute('d', '');
+          mouthO.setAttribute('cx', mx.toFixed(1));
+          mouthO.setAttribute('cy', (my + 2).toFixed(1));
+          mouthO.setAttribute('opacity', '1');
+        } else {
+          mouthPath.setAttribute('d', mouths[mood] || mouths.neutral);
+          mouthO.setAttribute('opacity', '0');
+        }
+
+        if (sweat > 0.05) {
+          sweatDrop.setAttribute('d', `M 66,${headY - 34} q -12,18 0,24 q 12,-6 0,-24 z`);
+          sweatDrop.setAttribute('opacity', sweat.toFixed(2));
+        } else {
+          sweatDrop.setAttribute('opacity', '0');
+        }
+      }
+
+      // Drive renderAt(t) directly from the GSAP timeline progress so every frame seek is 100% deterministic!
+      const state = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(state, {
+        t: 164.24,
+        duration: 164.24,
+        ease: 'none',
+        onUpdate: () => renderAt(state.t)
+      }, 0);
+      renderAt(0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['stick-host'] = tl;
+    })();
+  </script>
+</template>

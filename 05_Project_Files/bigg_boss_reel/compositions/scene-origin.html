@@ -1,0 +1,238 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      background: #0B0E14;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+      color: #FFFFFF;
+    }
+    .backdrop-img {
+      position: absolute;
+      inset: -80px;
+      width: 1240px;
+      height: 2080px;
+      object-fit: cover;
+      opacity: 0.16;
+      filter: saturate(0.4) contrast(1.2);
+    }
+    .grid-bg {
+      position: absolute;
+      inset: -100px;
+      background-image:
+        linear-gradient(rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11,14,20,0.88) 0%, rgba(11,14,20,0.35) 50%, rgba(11,14,20,0.92) 100%);
+      pointer-events: none;
+    }
+    .timeline-hud {
+      position: absolute;
+      top: 150px;
+      left: 90px;
+      width: 900px;
+      background: rgba(15, 20, 25, 0.9);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .yr-step {
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: #B0B7C3;
+      opacity: 0.45;
+    }
+    .yr-step.active { color: #FFB800; opacity: 1; }
+    .title-bar {
+      position: absolute;
+      top: 255px;
+      left: 90px;
+      width: 900px;
+      text-align: center;
+      font-size: 52px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .accent { color: #FFB800; }
+    .cyan { color: #00E5FF; }
+    .cards-stage {
+      position: absolute;
+      top: 350px;
+      left: 60px;
+      width: 960px;
+      height: 1000px;
+    }
+    .polaroid {
+      position: absolute;
+      background: #0B0E14;
+      border: 3px solid #FFFFFF;
+      border-radius: 10px;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+    }
+    .polaroid img {
+      width: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .polaroid-cap {
+      padding: 14px 18px;
+      background: #161922;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+    }
+    /* Clean non-overlapping spacing for 1949 cards (left vs right + vertical stagger) */
+    #card-orwell { top: 20px; left: 20px; width: 430px; }
+    #card-orwell img { height: 480px; object-position: top; }
+    #card-1984 { top: 180px; right: 20px; width: 420px; }
+    #card-1984 img { height: 480px; }
+
+    /* Clean non-overlapping spacing for 1997 NL flag + John de Mol */
+    #card-nl-flag { top: 15px; left: 300px; width: 360px; }
+    #card-nl-flag img { height: 170px; }
+    #card-demol { top: 285px; left: 140px; width: 680px; }
+    #card-demol img { height: 470px; object-position: top; }
+
+    .experiment-badge {
+      position: absolute;
+      top: 865px;
+      left: 70px;
+      width: 820px;
+      background: rgba(15, 20, 25, 0.94);
+      border: 2px solid #00E5FF;
+      border-radius: 16px;
+      padding: 22px 30px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0, 229, 255, 0.25);
+    }
+    .exp-big {
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #00E5FF;
+    }
+    .exp-sub {
+      margin-top: 8px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 0.06em;
+    }
+    .footer-bar {
+      position: absolute;
+      top: 1660px;
+      left: 90px;
+      width: 900px;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 28px;
+      color: rgba(255, 255, 255, 0.35);
+      letter-spacing: 0.08em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-origin" data-width="1080" data-height="1920">
+    <img id="origin-backdrop" class="backdrop-img" src="assets/images/1984_book.jpg" alt="" />
+    <div id="origin-bg" class="grid-bg"></div>
+    <div class="vignette"></div>
+
+    <div class="timeline-hud">
+      <div id="yr-1949" class="yr-step active">1949</div>
+      <div style="color:#B0B7C3;">→</div>
+      <div id="yr-1997" class="yr-step">1997</div>
+      <div style="color:#B0B7C3;">→</div>
+      <div id="yr-1999" class="yr-step">1999</div>
+    </div>
+
+    <div id="origin-title-1" class="title-bar">THE <span class="accent">1984</span> ORIGIN</div>
+    <div id="origin-title-2" class="title-bar" style="opacity:0;">1997 • <span class="cyan">NETHERLANDS</span></div>
+
+    <div class="cards-stage">
+      <!-- Beat 2A: 1949 Orwell & 1984 (well separated, zero overlap) -->
+      <div id="group-1949">
+        <div id="card-orwell" class="polaroid">
+          <img src="assets/images/george_orwell.jpg" alt="George Orwell" />
+          <div class="polaroid-cap">GEORGE ORWELL (1949)</div>
+        </div>
+        <div id="card-1984" class="polaroid">
+          <img src="assets/images/1984_book.jpg" alt="1984 Novel" />
+          <div class="polaroid-cap">"BIG BROTHER IS WATCHING"</div>
+        </div>
+      </div>
+
+      <!-- Beat 2B: 1997 John de Mol / Netherlands (stacked with clean vertical gap) -->
+      <div id="group-1997" style="opacity:0;">
+        <div id="card-nl-flag" class="polaroid">
+          <img src="assets/images/netherlands.jpg" alt="Netherlands" />
+          <div class="polaroid-cap" style="text-align:center;">NETHERLANDS</div>
+        </div>
+        <div id="card-demol" class="polaroid">
+          <img src="assets/images/john_de_mol.jpg" alt="John de Mol" />
+          <div class="polaroid-cap">JOHN DE MOL • CREATOR (1997)</div>
+        </div>
+      </div>
+
+      <!-- Beat 2C: 1999 Social Experiment -->
+      <div id="exp-badge" class="experiment-badge" style="opacity:0;">
+        <div class="exp-big">1999 • BIG BROTHER</div>
+        <div class="exp-sub">BORN AS A SOCIAL EXPERIMENT</div>
+      </div>
+    </div>
+
+    <div class="footer-bar" data-layout-ignore="true">
+      <span>ORIGIN TIMELINE</span>
+      <span>@KERALAINFRAME</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#origin-backdrop", { scale: 1.05 }, { scale: 1.18, duration: 23.19, ease: "none" }, 0);
+      tl.fromTo("#origin-bg", { scale: 1.0, x: 0 }, { scale: 1.1, x: -30, duration: 23.19, ease: "none" }, 0);
+
+      tl.fromTo("#card-orwell", { scale: 0.85, rotation: -4, opacity: 0, y: 40 }, { scale: 1, rotation: -1.5, opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, 0.15);
+      tl.fromTo("#card-1984", { scale: 0.85, rotation: 4, opacity: 0, y: 50 }, { scale: 1, rotation: 1.5, opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, 0.9);
+      tl.to("#group-1949", { scale: 1.03, duration: 6.0, ease: "none" }, 1.0);
+
+      tl.to("#group-1949", { x: -950, opacity: 0, duration: 0.35, ease: "power4.in" }, 7.0);
+      tl.set("#yr-1997", { color: "#FFB800", opacity: 1 }, 7.3);
+      tl.set("#origin-title-1", { opacity: 0 }, 7.3);
+      tl.set("#origin-title-2", { opacity: 1 }, 7.3);
+      tl.fromTo("#group-1997", { x: 950, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power4.out" }, 7.3);
+      tl.fromTo("#card-demol", { scale: 0.94, rotation: 1 }, { scale: 1.02, rotation: -1, duration: 8.5, ease: "power1.inOut" }, 7.7);
+
+      tl.set("#yr-1999", { color: "#00E5FF", opacity: 1 }, 16.7);
+      tl.fromTo("#exp-badge",
+        { scale: 0.82, opacity: 0, y: 30 },
+        { scale: 1.0, opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" },
+        16.72
+      );
+
+      tl.to("#root > *", { opacity: 0, duration: 0.25, ease: "power4.in" }, 22.9);
+
+      window.__timelines["scene-origin"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

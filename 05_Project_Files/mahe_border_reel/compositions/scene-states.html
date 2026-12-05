@@ -1,0 +1,238 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'JetBrains Mono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 700; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      overflow: hidden;
+      background: #0B0E14;
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    #map-stage {
+      position: absolute;
+      width: 1536px;
+      height: 1536px;
+      left: -250px;
+      top: 192px;
+      transform-origin: 820px 760px;
+    }
+    #map-stage img {
+      width: 1536px;
+      height: 1536px;
+      display: block;
+    }
+    #map-svg {
+      position: absolute;
+      inset: 0;
+      width: 1536px;
+      height: 1536px;
+      overflow: visible;
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(11,14,20,0.06) 28%, rgba(11,14,20,0.82) 94%);
+      pointer-events: none;
+    }
+
+    .header-banner {
+      position: absolute;
+      top: 130px;
+      left: 60px;
+      right: 60px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 48px;
+      line-height: 1.12;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow: 0 4px 18px rgba(0,0,0,0.92);
+    }
+    .header-banner .hl { color: #FFB800; }
+
+    .hud-pill {
+      position: absolute;
+      top: 258px;
+      left: 120px;
+      width: 840px;
+      background: rgba(15, 20, 25, 0.9);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.65);
+    }
+    .hud-tag { color: #B0B7C3; font-size: 17px; letter-spacing: 0.08em; }
+    .hud-val { color: #FFB800; font-size: 30px; font-weight: 700; }
+    .hud-blue { color: #5fb6f2; font-size: 28px; font-weight: 700; }
+
+    .arc-badge {
+      position: absolute;
+      left: 190px;
+      right: 190px;
+      top: 1135px;
+      background: rgba(15, 20, 25, 0.94);
+      border: 2.5px solid #00E5FF;
+      border-radius: 16px;
+      padding: 18px 26px;
+      text-align: center;
+      box-shadow: 0 18px 42px rgba(0,0,0,0.75);
+      opacity: 0;
+    }
+    .arc-big {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 52px;
+      font-weight: 700;
+      color: #00E5FF;
+    }
+    .arc-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+
+    .esri-credit {
+      position: absolute;
+      right: 36px;
+      top: 1580px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      background: rgba(11,14,20,0.55);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-states" data-width="1080" data-height="1920">
+    <div id="map-stage">
+      <img src="assets/maps/sat_south_india.jpg" alt="South India 1956" />
+      <svg id="map-svg" viewBox="0 0 1536 1536">
+        <defs>
+          <filter id="glow-amber" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="7" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <filter id="glow-cyan" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="7" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Kerala 1956 Highlight -->
+        <path id="kerala-1956"
+          d="M321.9,475.2L359.9,488.8L397.9,527.9L412.4,560.3L418.9,561.1L439.2,583.9L455.6,596.2L479.9,602.5L482.5,613.4L495.6,624.5L515.9,628.6L533.6,622.1L544.1,641.7L555.2,642L580.8,662.5L594.6,663L599.1,677.3L585.4,691.3L567,688.9L570.3,712.3L597.8,720.1L613.6,729.7L620.8,743L608.3,763L640.4,762.3L654.2,775.4L648.9,813.5L672.5,824.1L685.6,841.9L683,860.7L672.5,869.2L670.6,905.3L676.5,928.9L692.2,942.6L702.7,943.6L717.1,931.5L740,921.2L755.8,947.4L745.9,975.6L752.5,993.1L746.6,1012.3L748.6,1029.6L739.4,1057.7L753.1,1068.1L767.6,1063.8L778.1,1078.6L762.3,1115.4L751.8,1148.2L735.5,1170.5L742,1190.4L750.5,1196.9L748.6,1210.6L738.1,1226.9L742.7,1242.2L756.4,1258L735.5,1292.9L725.6,1302.5L717.1,1296.8L699.4,1280L635.8,1199.1L624,1188.8L611.6,1154L609,1141.3L605.7,1136L599.8,1132.4L596.5,1127.1L582.8,1087.5L576.9,1046L567.7,999.6L574.9,1003L586,1018.1L591.3,1040.2L591.9,1071.2L599.8,1074.8L607,1071.9L586.7,1000.6L568.3,983L563.7,981.8L559.2,970.3L558.5,956.1L559.8,949.1L546.1,925.8L540.8,911.8L509.4,841.2L494.9,790.3L473.3,734.1L458.9,714.3L436.6,670.5L418.3,650.2L398.6,623.1L382.9,611L377,604.7L331.1,510.2L321.9,475.2Z"
+          fill="rgba(95, 182, 242, 0.34)" stroke="#FFFFFF" stroke-width="3" opacity="0" />
+
+        <!-- Puducherry + Karaikal UT Highlights -->
+        <path id="puducherry-ut"
+          d="M1223.7,623.8L1217.8,646.6L1202.1,644.9L1194.2,615.3L1213.2,630.8L1223.7,623.8Z M1224.4,804.8L1224.4,843.9L1209.3,821.7L1198.1,817.8L1204,803.6L1224.4,804.8Z"
+          fill="rgba(255, 184, 0, 0.75)" stroke="#FFFFFF" stroke-width="3" opacity="0" />
+
+        <!-- 600 km Parabolic Arc: Puducherry (1216.7, 626.2) -> Mahe (438.9, 670.9) -->
+        <path id="arc-600"
+          d="M 1216.7 626.2 Q 828 415 438.9 670.9"
+          fill="none" stroke="#FFB800" stroke-width="7" stroke-linecap="round"
+          stroke-dasharray="900 950" stroke-dashoffset="920" filter="url(#glow-amber)" />
+
+        <!-- Pins & Labels -->
+        <g id="lbl-kerala" opacity="0">
+          <rect x="445" y="745" width="195" height="44" rx="8" fill="rgba(11,14,20,0.9)" stroke="#5fb6f2" stroke-width="2" />
+          <text x="542" y="774" text-anchor="middle" fill="#5fb6f2" font-family="Montserrat, sans-serif" font-weight="900" font-size="21">KERALA (1956)</text>
+        </g>
+
+        <g id="lbl-puducherry" opacity="0">
+          <circle cx="1216.7" cy="626.2" r="11" fill="#FFB800" stroke="#FFFFFF" stroke-width="2.5" />
+          <rect x="990" y="545" width="230" height="44" rx="8" fill="rgba(11,14,20,0.92)" stroke="#FFB800" stroke-width="2" />
+          <text x="1105" y="574" text-anchor="middle" fill="#FFB800" font-family="Montserrat, sans-serif" font-weight="900" font-size="20">PUDUCHERRY UT</text>
+        </g>
+
+        <g id="lbl-mahe" opacity="0">
+          <circle cx="438.9" cy="670.9" r="11" fill="#00E5FF" stroke="#FFFFFF" stroke-width="2.5" />
+          <rect x="330" y="598" width="160" height="42" rx="8" fill="rgba(11,14,20,0.92)" stroke="#00E5FF" stroke-width="2" />
+          <text x="410" y="626" text-anchor="middle" fill="#00E5FF" font-family="Montserrat, sans-serif" font-weight="900" font-size="20">MAHE</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="vignette" data-layout-ignore="true"></div>
+
+    <div class="header-banner" id="states-title">
+      <span class="hl">1956</span> • THE 600 KM LINK
+    </div>
+
+    <div class="hud-pill">
+      <div>
+        <div class="hud-tag">YEAR</div>
+        <div class="hud-blue" id="year-val">1956</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="hud-tag">DISTANCE TO CAPITAL</div>
+        <div class="hud-val" id="km-val">0 KM</div>
+      </div>
+    </div>
+
+    <div class="arc-badge" id="arc-badge">
+      <div class="arc-big" id="arc-big">600 KM</div>
+      <div class="arc-sub">MAHE ↔ PUDUCHERRY UT</div>
+    </div>
+
+    <div class="esri-credit" data-layout-ignore="true">Esri, Maxar, Earthstar Geographics</div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // Wide South India framing showing both coasts (Kerala on left, Puducherry on right)
+      gsap.set("#map-stage", { scale: 1.08, x: -30, y: 40 });
+      gsap.set("#arc-badge", { y: 30, scale: 0.9, opacity: 0 });
+
+      // Continuous camera glide: start focused slightly toward Kerala, then widen/pan to show East-West 600km link
+      tl.to("#map-stage", { scale: 1.18, x: 110, y: 10, duration: 6.2, ease: "power2.inOut" }, 0);
+      tl.to("#map-stage", { scale: 1.05, x: -45, y: 50, duration: 10.9, ease: "power2.inOut" }, 6.2);
+
+      // 1956 Kerala Formation at 0.31s (44.21s master)
+      tl.to("#kerala-1956", { opacity: 1, duration: 0.7, ease: "power2.out" }, 0.35);
+      tl.to("#lbl-kerala", { opacity: 1, duration: 0.35, ease: "back.out(1.4)" }, 0.6);
+
+      // Puducherry UT at 6.43s (50.33s master)
+      tl.to("#puducherry-ut", { opacity: 1, duration: 0.6, ease: "power2.out" }, 6.43);
+      tl.to("#lbl-puducherry", { opacity: 1, duration: 0.35, ease: "back.out(1.4)" }, 6.6);
+      tl.to("#lbl-mahe", { opacity: 1, duration: 0.35, ease: "back.out(1.4)" }, 8.0);
+
+      // 600 KM Arc at 12.8s (56.7s master: "600 കിലോമീറ്റർ അകലെയുള്ള മാഹിയും")
+      tl.to("#lbl-kerala", { opacity: 0.35, duration: 0.3 }, 12.6);
+      tl.to("#arc-600", { attr: { "stroke-dashoffset": 0 }, duration: 1.8, ease: "power2.inOut" }, 12.7);
+      tl.to("#arc-badge", { y: 0, scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.5)" }, 13.0);
+
+      const kmObj = { v: 0 };
+      const kmEl = document.getElementById("km-val");
+      tl.to(kmObj, {
+        v: 600,
+        duration: 1.6,
+        ease: "power2.out",
+        onUpdate: function () { kmEl.textContent = Math.round(kmObj.v) + " KM"; }
+      }, 12.8);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-states"] = tl;
+    })();
+  </script>
+</template>

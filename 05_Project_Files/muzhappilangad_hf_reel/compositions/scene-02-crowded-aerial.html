@@ -1,0 +1,199 @@
+﻿<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root { width: 1080px; height: 1920px; background: #F4F1EA; position: relative; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #111111; }
+    #cam { position: absolute; inset: 0; width: 1080px; height: 1920px; transform-origin: 50% 48%; }
+    .paper-grid {
+      position: absolute; inset: -120px;
+      background-image: linear-gradient(rgba(17,17,17,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(17,17,17,0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark { position: absolute; top: 320px; left: -30px; font-size: 190px; font-weight: 900; color: rgba(6,78,59,0.055); white-space: nowrap; pointer-events: none; }
+    .top-pill {
+      position: absolute; top: 190px; left: 96px;
+      background: #064E3B; color: #F2A51C; font-family: 'JetBrainsMono', monospace; font-weight: 800; font-size: 26px;
+      padding: 10px 22px; border: 4px solid #111111; border-radius: 12px; box-shadow: 6px 6px 0 #111111;
+    }
+    .aerial-card {
+      position: absolute; top: 280px; left: 96px; width: 888px; height: 760px;
+      background: #041E16; border: 5px solid #111111; border-radius: 20px; padding: 14px;
+      box-shadow: 12px 12px 0 #111111;
+    }
+    #aerial-cv { width: 100%; height: 650px; border-radius: 12px; border: 3px solid #111111; display: block; }
+    .card-bar {
+      margin-top: 12px; display: flex; justify-content: space-between; align-items: center;
+      font-family: 'JetBrainsMono', monospace; font-weight: 800; font-size: 26px; color: #FFFFFF;
+    }
+    .card-bar .gold { background: #F2A51C; color: #111111; padding: 4px 14px; border-radius: 8px; }
+
+    .stat-row { position: absolute; top: 1080px; left: 96px; width: 520px; display: flex; flex-direction: column; gap: 18px; }
+    .stat-chip {
+      background: #FFFFFF; border: 4px solid #111111; border-radius: 14px; padding: 16px 22px;
+      box-shadow: 7px 7px 0 #111111;
+    }
+    .stat-chip .lbl { font-family: 'JetBrainsMono', monospace; font-size: 22px; font-weight: 800; color: #064E3B; }
+    .stat-chip .val { font-size: 40px; font-weight: 900; color: #111111; }
+
+    .raja-rig { position: absolute; left: 585px; top: 760px; width: 450px; height: 760px; z-index: 6; transform-origin: 50% 85%; }
+    .raja-head-wrap { position: absolute; left: 105px; top: 0px; width: 240px; height: 295px; transform-origin: 50% 86%; z-index: 4; }
+    .raja-head-wrap img { width: 100%; height: 100%; object-fit: contain; }
+    .raja-body-svg { position: absolute; left: 0; top: 235px; width: 480px; height: 575px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-02-crowded-aerial" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm1" class="watermark" data-layout-ignore="true">ASIA'S LONGEST</div>
+      <div class="top-pill">DRONE AERIAL · KANNUR</div>
+
+      <div class="aerial-card">
+        <canvas id="aerial-cv" width="854" height="650"></canvas>
+        <div class="card-bar">
+          <span>MUZHAPPILANGAD · MALABAR COAST</span>
+          <span class="gold">4.0 KM DRIVE-IN</span>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div id="st1" class="stat-chip">
+          <div class="lbl">STRETCH LENGTH</div>
+          <div class="val">3.8 – 4.0 KM</div>
+        </div>
+        <div id="st2" class="stat-chip">
+          <div class="lbl">RANKING</div>
+          <div class="val">ASIA'S LONGEST</div>
+        </div>
+      </div>
+
+      <div id="raja" class="raja-rig">
+        <div id="raja-head" class="raja-head-wrap">
+          <img src="assets/images/honey_bhasi_head.png" alt="Honey Bhasi" />
+        </div>
+        <svg class="raja-body-svg" viewBox="0 0 480 575">
+          <g id="leg-l"><path d="M 205 250 L 185 375 L 175 490" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/><ellipse cx="158" cy="496" rx="34" ry="14" fill="#111111"/></g>
+          <g id="leg-r"><path d="M 275 250 L 298 375 L 308 490" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/><ellipse cx="326" cy="496" rx="34" ry="14" fill="#111111"/></g>
+          <g id="arm-l"><path d="M 156 116 L 96 146 L 66 76" stroke="#111111" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="63" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/></g>
+          <g id="arm-r"><path d="M 324 116 L 386 146 L 414 76" stroke="#111111" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="417" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/></g>
+          <g id="torso">
+            <path d="M 155 55 Q 170 35 205 32 Q 240 48 275 32 Q 310 35 325 55 L 348 118 L 310 132 L 304 260 Q 240 272 176 260 L 170 132 L 132 118 Z" fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M 206 38 Q 240 82 274 38" stroke="#064E3B" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const cv = document.getElementById("aerial-cv");
+      const ctx = cv.getContext("2d");
+      const state = { t: 0 };
+
+      function drawAerial() {
+        const t = state.t;
+        const W = 854, H = 650;
+        ctx.save();
+        // Drone camera gentle pan & zoom
+        const zoom = 1.0 + t * 0.025;
+        ctx.translate(W / 2, H / 2);
+        ctx.scale(zoom, zoom);
+        ctx.translate(-W / 2, -H / 2 + t * 14);
+
+        // Turquoise Arabian sea (right)
+        const sea = ctx.createLinearGradient(380, 0, W, 0);
+        sea.addColorStop(0, "#0ea5e9"); sea.addColorStop(1, "#0369a1");
+        ctx.fillStyle = sea; ctx.fillRect(0, -120, W, H + 240);
+
+        // Curving wet packed sand highway
+        ctx.fillStyle = "#b89562";
+        ctx.beginPath();
+        ctx.moveTo(0, -120);
+        ctx.lineTo(440, -120);
+        ctx.quadraticCurveTo(380, 320, 490, H + 120);
+        ctx.lineTo(0, H + 120);
+        ctx.closePath(); ctx.fill();
+
+        // Dry upper sand (left)
+        ctx.fillStyle = "#e8cf9a";
+        ctx.beginPath();
+        ctx.moveTo(0, -120);
+        ctx.lineTo(250, -120);
+        ctx.quadraticCurveTo(190, 320, 290, H + 120);
+        ctx.lineTo(0, H + 120);
+        ctx.closePath(); ctx.fill();
+
+        // Shoreline foam curve
+        ctx.strokeStyle = "rgba(255,255,255,0.88)"; ctx.lineWidth = 8;
+        ctx.beginPath();
+        const waveOff = Math.sin(t * 2.4) * 6;
+        ctx.moveTo(440 + waveOff, -120);
+        ctx.quadraticCurveTo(380 + waveOff, 320, 490 + waveOff, H + 120);
+        ctx.stroke();
+
+        // Offshore black rock barrier
+        ctx.fillStyle = "#27272f";
+        for (let r = 0; r < 10; r++) {
+          const ry = -60 + r * 80;
+          const rx = 640 + Math.sin(r * 1.4) * 28;
+          ctx.beginPath(); ctx.ellipse(rx, ry, 28 + (r % 3) * 8, 18, r * 0.4, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "rgba(255,255,255,0.7)"; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(rx, ry, 34, 0, Math.PI); ctx.stroke();
+        }
+
+        // Top-down palm canopies on left
+        for (let p = 0; p < 12; p++) {
+          const py = -80 + p * 75, px = 75 + (p % 3) * 45;
+          ctx.fillStyle = "#15803d";
+          for (let a = 0; a < 6; a++) {
+            ctx.beginPath(); ctx.ellipse(px + Math.cos(a) * 18, py + Math.sin(a) * 18, 22, 8, a, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+
+        // Crowded beachgoers on dry sand
+        for (let c = 0; c < 18; c++) {
+          const cy = 20 + c * 36;
+          const cx = 195 + (c % 3) * 18;
+          ctx.fillStyle = ["#D92B2B", "#F2A51C", "#064E3B", "#2563eb"][c % 4];
+          ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // 8+ colorful cars driving in convoy along wet highway!
+        const cols = ["#D92B2B", "#F2A51C", "#064E3B", "#2563eb", "#f97316", "#ec4899", "#14b8a6", "#eab308"];
+        for (let i = 0; i < 8; i++) {
+          const prog = ((i * 0.13 + t * 0.18) % 1.15) - 0.08;
+          const cy = prog * H;
+          const cx = 335 - Math.sin(prog * Math.PI) * 35 + (i % 2) * 38;
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.fillStyle = "rgba(0,0,0,0.28)"; ctx.fillRect(-13, -21, 28, 44);
+          ctx.fillStyle = cols[i]; ctx.strokeStyle = "#111"; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.roundRect(-14, -22, 28, 44, 6); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#bae6fd"; ctx.fillRect(-10, -10, 20, 14);
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const AL = "152 124", AR = "328 124";
+      tl.to(state, { t: 5.75, duration: 5.75, ease: "none", onUpdate: drawAerial }, 0);
+      tl.to("#wm1", { x: -120, duration: 5.75, ease: "none" }, 0);
+      tl.fromTo("#cam", { scale: 1.04 }, { scale: 1.0, duration: 1.2, ease: "power2.out" }, 0);
+      tl.fromTo("#st1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)" }, 0.4);
+      tl.fromTo("#st2", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)" }, 2.8);
+      tl.to("#raja", { y: -20, duration: 0.15 }, 0.3);
+      tl.to("#raja", { y: 0, duration: 0.16 }, 0.45);
+      tl.to("#arm-l", { rotation: -28, svgOrigin: AL, duration: 0.22 }, 0.3);
+      tl.to("#arm-r", { rotation: -24, svgOrigin: AR, duration: 0.22 }, 2.8);
+      tl.to("#raja-head", { rotation: -8, duration: 0.2 }, 1.2);
+      tl.to("#raja-head", { rotation: 8, duration: 0.2 }, 3.2);
+
+      drawAerial();
+      window.__timelines["scene-02-crowded-aerial"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

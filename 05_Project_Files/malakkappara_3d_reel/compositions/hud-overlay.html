@@ -1,0 +1,317 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      background: transparent;
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Opening Hook Title (0.5s - 6.8s) */
+    .hook-title {
+      position: absolute;
+      top: 320px;
+      left: 72px;
+      width: 936px;
+      text-align: center;
+      opacity: 0;
+    }
+    .hook-big {
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.9);
+    }
+    .hook-big span { color: #F2A51C; }
+
+    /* Sleek explain.the.planet-style Top Telemetry Dashboard */
+    .dash-card {
+      position: absolute;
+      top: 104px;
+      left: 56px;
+      width: 968px;
+      background: rgba(12, 16, 15, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 16px 24px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+    }
+    .dash-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .dash-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .sh-shield {
+      background: #F2A51C;
+      color: #0B1110;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 20px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      line-height: 1.05;
+      text-align: center;
+    }
+    .dash-route-sub {
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.62);
+    }
+    .dash-odo {
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 32px;
+      font-weight: 800;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+    }
+    .dash-odo span {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+    .dash-right {
+      display: flex;
+      gap: 28px;
+      text-align: right;
+    }
+    .d-lbl {
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.55);
+    }
+    .d-val {
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: #F2A51C;
+      font-variant-numeric: tabular-nums;
+    }
+    .dash-bottom {
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .dash-bottom .tag-warn { color: #F2A51C; }
+    .dash-bottom .tag-tl { color: #2DD4BF; }
+
+    /* Real Photo Polaroid Cutout Cards (explain.the.planet style) */
+    .photo-card {
+      position: absolute;
+      top: 330px;
+      left: 240px;
+      width: 600px;
+      background: #F4F1EA;
+      padding: 12px 12px 16px 12px;
+      border-radius: 10px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.72);
+      opacity: 0;
+    }
+    .photo-card img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+    .photo-cap {
+      margin-top: 10px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 22px;
+      color: #0B1110;
+      letter-spacing: 0.04em;
+    }
+    .photo-sub {
+      text-align: center;
+      font-family: 'JetBrainsMono', monospace;
+      font-weight: 700;
+      font-size: 13px;
+      color: #475569;
+      letter-spacing: 0.12em;
+      margin-top: 2px;
+    }
+
+    /* Big Center Stat Callout (e.g., ~948 M ABOVE SEA) */
+    .mid-callout {
+      position: absolute;
+      top: 1120px;
+      left: 90px;
+      width: 900px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 46px;
+      color: #FFFFFF;
+      letter-spacing: 0.05em;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
+      opacity: 0;
+    }
+    .mid-callout span { color: #F2A51C; }
+  </style>
+
+  <div id="root" data-composition-id="hud-overlay" data-width="1080" data-height="1920">
+    <!-- Hook Title -->
+    <div id="hook-title" class="hook-title">
+      <div class="hook-big">ONE ROAD FROM <span>CHALAKUDY</span></div>
+      <div style="margin-top:10px;font-family:'JetBrainsMono',monospace;font-weight:800;font-size:22px;letter-spacing:0.18em;color:#2DD4BF;text-shadow:0 3px 12px rgba(0,0,0,0.9);">TO THE TAMIL NADU BORDER · SH 21</div>
+    </div>
+
+    <!-- Route Overview Callout (7.4s - 12.6s) -->
+    <div id="overview-stat" class="mid-callout" style="top: 720px; font-size: 68px;">≈ <span>86 KM</span></div>
+
+    <!-- Checkpost Highlight Pill (24.5s - 31.5s) -->
+    <div id="checkpost-pill" class="mid-callout" style="top: 290px; font-size: 28px; background: rgba(12,16,15,0.9); border: 1.5px solid #F2A51C; border-radius: 14px; padding: 14px 24px; width: 760px; left: 160px;">
+      <span>⚠ FOREST GATE:</span> CARS 6AM–6PM · BIKES <span>6AM–4PM</span>
+    </div>
+
+    <!-- Border Pill (50.5s - 57.5s) -->
+    <div id="border-pill" class="mid-callout" style="top: 290px; font-size: 30px; background: rgba(12,16,15,0.9); border: 1.5px solid #2DD4BF; border-radius: 14px; padding: 14px 24px; width: 760px; left: 160px;">
+      KERALA <span style="color:#2DD4BF;">|</span> <span>TAMIL NADU BORDER</span>
+    </div>
+
+    <!-- Outro Save CTA (73.8s - 82.5s) -->
+    <div id="outro-cta" class="mid-callout" style="top: 1100px; font-size: 32px; background: rgba(12,16,15,0.92); border: 2px solid #F2A51C; border-radius: 16px; padding: 18px 26px; width: 780px; left: 150px;">
+      <span>SAVE THIS ROUTE</span> · @KERALAINFRAME
+    </div>
+
+    <!-- Top Telemetry Dashboard -->
+    <div id="dash-card" class="dash-card">
+      <div class="dash-top">
+        <div class="dash-left">
+          <div class="sh-shield">SH<br/>21</div>
+          <div>
+            <div class="dash-route-sub" data-layout-ignore="true">CHALAKUDY → MALAKKAPPARA</div>
+            <div class="dash-odo"><span id="odo-val" style="font-size:32px;color:#FFF;">000</span> <span>/ 086 KM</span></div>
+          </div>
+        </div>
+        <div class="dash-right">
+          <div>
+            <div class="d-lbl" data-layout-ignore="true">ELEVATION</div>
+            <div id="elev-val" class="d-val">15 M</div>
+          </div>
+          <div>
+            <div class="d-lbl" data-layout-ignore="true">STATE</div>
+            <div id="state-val" class="d-val" style="color:#2DD4BF;">KERALA</div>
+          </div>
+        </div>
+      </div>
+      <div class="dash-bottom" data-layout-ignore="true">
+        <span>CAR / 4W: <strong class="tag-tl">6AM – 6PM</strong></span>
+        <span>BIKE / 2W: <strong class="tag-warn">6AM – 4PM</strong></span>
+        <span>@KERALAINFRAME</span>
+      </div>
+    </div>
+
+    <!-- Real Photo Cards -->
+    <div id="photo-athira" class="photo-card" style="transform: rotate(-1.5deg);">
+      <img src="assets/images/athirappilly_falls.jpg" alt="Athirappilly Falls" />
+      <div class="photo-cap">ATHIRAPPILLY & VAZHACHAL</div>
+      <div class="photo-sub" data-layout-ignore="true">REAL PHOTO · 32 KM FROM CHALAKUDY</div>
+    </div>
+
+    <div id="photo-malak" class="photo-card" style="transform: rotate(1.5deg);">
+      <img src="assets/images/malakkappara.jpg" alt="Malakkappara Tea Estates" />
+      <div class="photo-cap">MALAKKAPPARA TEA ESTATES</div>
+      <div class="photo-sub" data-layout-ignore="true">REAL PHOTO · 948 M ELEVATION</div>
+    </div>
+
+    <div id="photo-valparai" class="photo-card" style="transform: rotate(-1.2deg);">
+      <img src="assets/images/valparai.jpg" alt="Valparai Tea Estates" />
+      <div class="photo-cap">VALPARAI → 40 HAIRPIN BENDS</div>
+      <div class="photo-sub" data-layout-ignore="true">REAL PHOTO · TAMIL NADU SIDE</div>
+    </div>
+
+    <!-- Big Mid-Screen Elevation Callout -->
+    <div id="mid-elev" class="mid-callout">≈ <span>948 M</span> ABOVE SEA LEVEL</div>
+  </div>
+
+  <script>
+    (function () {
+      const odoEl = document.getElementById('odo-val');
+      const elevEl = document.getElementById('elev-val');
+      const stateEl = document.getElementById('state-val');
+
+      const st = { km: 0, elev: 15 };
+      function sync() {
+        odoEl.textContent = String(Math.round(st.km)).padStart(3, '0');
+        elevEl.textContent = Math.round(st.elev) + ' M';
+      }
+
+      const tl = gsap.timeline({ paused: true, onUpdate: sync });
+
+      // Hook title (0.5s - 6.8s)
+      tl.fromTo('#hook-title', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 0.5);
+      tl.to('#hook-title', { opacity: 0, y: -12, duration: 0.35, ease: 'power2.in' }, 6.6);
+
+      // Overview 86 KM Callout (7.4s - 12.6s)
+      tl.fromTo('#overview-stat', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(1.4)' }, 7.4);
+      tl.to('#overview-stat', { opacity: 0, duration: 0.3, ease: 'power2.in' }, 12.5);
+
+      // Dashboard appears at 12.8s and stays
+      tl.fromTo('#dash-card', { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 12.8);
+
+      // Odometer & Elevation climb synced to steady cruise speed
+      tl.to(st, { km: 32, elev: 165, duration: 9.5, ease: 'power1.inOut' }, 13.0);
+      tl.to(st, { km: 55, elev: 480, duration: 15.0, ease: 'none' }, 22.5);
+      tl.to(st, { km: 86, elev: 948, duration: 13.0, ease: 'power1.out' }, 37.5);
+      tl.to(st, { km: 113, elev: 1050, duration: 17.0, ease: 'power1.inOut' }, 50.5);
+
+      // State updates
+      tl.call(() => { stateEl.textContent = 'KERALA'; stateEl.style.color = '#2DD4BF'; }, null, 0.0);
+      tl.call(() => { stateEl.textContent = 'KL | TN'; stateEl.style.color = '#F2A51C'; }, null, 50.5);
+      tl.call(() => { stateEl.textContent = 'TAMIL NADU'; stateEl.style.color = '#F2A51C'; }, null, 57.8);
+
+      // Checkpost Highlight Pill (24.5s - 31.5s)
+      tl.fromTo('#checkpost-pill', { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, 24.5);
+      tl.to('#checkpost-pill', { opacity: 0, y: -10, duration: 0.3, ease: 'power2.in' }, 31.2);
+
+      // Border Pill (50.5s - 57.5s)
+      tl.fromTo('#border-pill', { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(1.4)' }, 50.5);
+      tl.to('#border-pill', { opacity: 0, duration: 0.3, ease: 'power2.in' }, 57.2);
+
+      // Outro CTA (73.8s - 82.5s)
+      tl.fromTo('#outro-cta', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 73.8);
+
+      // Real Photo Cards
+      tl.fromTo('#photo-athira', { opacity: 0, scale: 0.9, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: 'back.out(1.4)' }, 16.8);
+      tl.to('#photo-athira', { opacity: 0, scale: 0.94, duration: 0.3, ease: 'power2.in' }, 21.8);
+
+      tl.fromTo('#photo-malak', { opacity: 0, scale: 0.9, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: 'back.out(1.4)' }, 46.3);
+      tl.to('#photo-malak', { opacity: 0, scale: 0.94, duration: 0.3, ease: 'power2.in' }, 50.2);
+
+      tl.fromTo('#photo-valparai', { opacity: 0, scale: 0.9, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: 'back.out(1.4)' }, 60.2);
+      tl.to('#photo-valparai', { opacity: 0, scale: 0.94, duration: 0.3, ease: 'power2.in' }, 65.8);
+
+      // Mid-screen Elevation Callout
+      tl.fromTo('#mid-elev', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, 43.8);
+      tl.to('#mid-elev', { opacity: 0, duration: 0.3, ease: 'power2.in' }, 46.2);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['hud-overlay'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,48 @@
+{
+  "fps": 60,
+  "seams": [
+    {
+      "id": "hook→aerial",
+      "cut": 8.71,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-01", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-02", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "aerial→chettan",
+      "cut": 14.46,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-02", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-03", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "chettan→cruise",
+      "cut": 25.30,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-03", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-04", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "cruise→physics",
+      "cut": 38.32,
+      "technique": "inverse zoom-through",
+      "blur": 14,
+      "exit": { "selector": "#wrap-04", "axis": "z", "dir": -1, "dur": 0.21 },
+      "entry": { "selector": "#wrap-05", "axis": "z", "dir": -1, "dur": 0.48, "scanRoot": "#wrap-05" }
+    },
+    {
+      "id": "physics→capillary",
+      "cut": 54.99,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-05", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-06", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    },
+    {
+      "id": "capillary→sunset",
+      "cut": 68.59,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-06", "axis": "x", "dir": -1, "dur": 0.30 },
+      "entry": { "selector": "#wrap-07", "axis": "x", "dir": -1, "dur": 0.38, "travel": 12 }
+    }
+  ]
+}

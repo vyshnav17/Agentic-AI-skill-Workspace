@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ml">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+      @font-face { font-family: 'NotoMal'; src: url('assets/fonts/NotoSansMalayalam-Black.ttf') format('truetype'); font-weight: 900; }
+      @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0B0E14;
+        font-family: 'Montserrat', sans-serif;
+        color: #FFFFFF;
+      }
+      .canvas {
+        width: 1080px;
+        height: 1920px;
+        position: relative;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 42%, rgba(108, 92, 231, 0.34) 0%, #0B0E14 68%);
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 184, 0, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 184, 0, 0.05) 1px, transparent 1px);
+        background-size: 64px 64px;
+      }
+      .top-bar {
+        position: absolute;
+        top: 120px;
+        left: 80px;
+        width: 920px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: 'JetBrainsMono', monospace;
+        font-size: 24px;
+        font-weight: 700;
+      }
+      .brand-pill {
+        background: rgba(255, 184, 0, 0.14);
+        border: 1.5px solid #FFB800;
+        color: #FFB800;
+        padding: 10px 24px;
+        border-radius: 999px;
+      }
+      .meta-pill {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1.5px solid rgba(255, 255, 255, 0.2);
+        color: #E2E8F0;
+        padding: 10px 24px;
+        border-radius: 999px;
+      }
+
+      /* Grid-safe center hero block */
+      .hero {
+        position: absolute;
+        top: 320px;
+        left: 60px;
+        width: 960px;
+        text-align: center;
+      }
+      .kicker {
+        display: inline-block;
+        background: #FFB800;
+        color: #0B0E14;
+        font-family: 'JetBrainsMono', monospace;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        padding: 8px 24px;
+        border-radius: 10px;
+        margin-bottom: 22px;
+      }
+      .title {
+        font-size: 86px;
+        font-weight: 900;
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+      }
+      .title .gold { color: #FFB800; }
+      .ml-sub {
+        margin-top: 18px;
+        font-family: 'NotoMal', sans-serif;
+        font-size: 38px;
+        color: #E2E8F0;
+      }
+
+      /* Polaroid / Card Collage matching previous @keralainframe posters */
+      .collage {
+        position: absolute;
+        top: 760px;
+        left: 60px;
+        width: 960px;
+        height: 700px;
+      }
+      .card-shot {
+        position: absolute;
+        background: #FFFFFF;
+        padding: 12px 12px 44px 12px;
+        border-radius: 14px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      }
+      .card-shot img {
+        display: block;
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .card-shot .lbl {
+        position: absolute;
+        bottom: 10px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        color: #0B0E14;
+        font-size: 20px;
+        font-weight: 900;
+      }
+      .c1 { width: 440px; top: 20px; left: 20px; transform: rotate(-4deg); }
+      .c2 { width: 440px; top: 40px; right: 20px; transform: rotate(4deg); }
+      .c3 { width: 420px; top: 380px; left: 50px; transform: rotate(3deg); }
+      .c4 { width: 420px; top: 370px; right: 50px; transform: rotate(-3deg); }
+
+      /* Bottom 3-tag pill bar */
+      .bottom-bar {
+        position: absolute;
+        bottom: 140px;
+        left: 80px;
+        width: 920px;
+        background: rgba(15, 20, 32, 0.9);
+        border: 1.5px solid rgba(255, 255, 255, 0.16);
+        border-radius: 999px;
+        padding: 18px 36px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 24px;
+        font-weight: 800;
+      }
+      .t1 { color: #FFB800; }
+      .t2 { color: #00E5FF; }
+      .t3 { color: #30D158; }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <div class="grid"></div>
+      <div class="top-bar">
+        <div class="brand-pill">@keralainframe</div>
+        <div class="meta-pill">DEC 2026 • 25+ RELEASES</div>
+      </div>
+
+      <div class="hero">
+        <div class="kicker">MEGA RELEASE CALENDAR</div>
+        <div class="title">DECEMBER <span class="gold">2026</span><br/>MOVIES &amp; SERIES</div>
+        <div class="ml-sub">ഡിസംബറിലെ 25+ വമ്പൻ റിലീസുകൾ!</div>
+      </div>
+
+      <div class="collage">
+        <div class="card-shot c1">
+          <img src="assets/posters/15_dune_part_three.jpg" alt="Dune 3" />
+          <div class="lbl">DUNE: PART THREE</div>
+        </div>
+        <div class="card-shot c2">
+          <img src="assets/posters/16_avengers_doomsday.jpg" alt="Avengers Doomsday" />
+          <div class="lbl">AVENGERS: DOOMSDAY</div>
+        </div>
+        <div class="card-shot c3">
+          <img src="assets/posters/17_king.jpg" alt="King" />
+          <div class="lbl">KING • DEC 24</div>
+        </div>
+        <div class="card-shot c4">
+          <img src="assets/posters/25_harry_potter_hbo.jpg" alt="Harry Potter" />
+          <div class="lbl">HARRY POTTER • DEC 25</div>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <span class="t1">DEC 04 (12 FILMS)</span>
+        <span class="t2">DUNESDAY (DEC 18)</span>
+        <span class="t3">XMAS CLASH (DEC 24–25)</span>
+      </div>
+    </div>
+  </body>
+</html>

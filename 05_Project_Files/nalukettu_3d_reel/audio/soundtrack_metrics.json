@@ -1,0 +1,10 @@
+{
+  "duration_sec": 64.0,
+  "overall_rms_dbfs": -20.22,
+  "peak_dbfs": -10.02,
+  "placed_sfx_events": 57,
+  "detected_transients": 41,
+  "cuts_count": 17,
+  "cuts_synced_150ms": 7,
+  "cut_sync_pct": 41.2
+}

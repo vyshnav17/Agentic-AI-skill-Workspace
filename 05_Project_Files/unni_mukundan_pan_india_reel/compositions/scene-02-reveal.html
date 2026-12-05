@@ -1,0 +1,291 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'NotoMal'; src: url('assets/fonts/NotoSansMalayalam-ExtraBold.ttf') format('truetype'); font-weight: 800; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      background: #F4F1EA;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+      color: #111111;
+    }
+    #cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 48%;
+    }
+    .paper-grid {
+      position: absolute;
+      inset: -120px;
+      background-image:
+        linear-gradient(rgba(17, 17, 17, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark {
+      position: absolute;
+      top: 410px;
+      left: -40px;
+      font-size: 215px;
+      font-weight: 900;
+      color: rgba(217, 43, 43, 0.055);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .top-pill {
+      position: absolute;
+      top: 224px;
+      left: 120px;
+      background: #111111;
+      color: #F2A51C;
+      font-family: 'JetBrainsMono', monospace;
+      font-weight: 800;
+      font-size: 28px;
+      padding: 10px 22px;
+      border: 4px solid #111111;
+      border-radius: 12px;
+      box-shadow: 6px 6px 0 #F2A51C;
+    }
+    .ledger-card {
+      position: absolute;
+      top: 312px;
+      left: 120px;
+      width: 840px;
+      background: #FFFFFF;
+      border: 5px solid #111111;
+      border-radius: 22px;
+      padding: 28px 32px;
+      box-shadow: 12px 12px 0 #111111;
+    }
+    .ledger-title {
+      font-family: 'NotoMal', sans-serif;
+      font-size: 46px;
+      font-weight: 800;
+      color: #111111;
+      line-height: 1.2;
+    }
+    .ledger-title span { color: #D92B2B; }
+    .ledger-bars {
+      margin-top: 22px;
+      display: flex;
+      gap: 16px;
+    }
+    .l-badge {
+      flex: 1;
+      background: #042F2E;
+      color: #FFFFFF;
+      border: 4px solid #111111;
+      border-radius: 14px;
+      padding: 16px;
+      font-family: 'JetBrainsMono', monospace;
+      font-weight: 800;
+      font-size: 28px;
+      text-align: center;
+    }
+    .l-badge.gold { background: #F2A51C; color: #111111; }
+
+    /* Stage 2: Marco Reveal */
+    .reveal-stage {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+    }
+    .marco-card {
+      position: absolute;
+      top: 300px;
+      left: 120px;
+      width: 485px;
+      background: #111111;
+      border: 6px solid #111111;
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 14px 14px 0 #D92B2B;
+    }
+    .marco-card img {
+      width: 100%;
+      height: 670px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+    .marco-tag {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .marco-tag .r {
+      background: #D92B2B;
+      color: #FFFFFF;
+      padding: 4px 14px;
+      border-radius: 8px;
+    }
+    .reveal-title-box {
+      position: absolute;
+      top: 308px;
+      left: 632px;
+      width: 328px;
+      background: #F2A51C;
+      border: 5px solid #111111;
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: 8px 8px 0 #111111;
+    }
+    .reveal-title-box .k {
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: #064E3B;
+    }
+    .reveal-title-box .v {
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: #111111;
+      margin-top: 6px;
+    }
+    .reveal-stamp {
+      position: absolute;
+      top: 1065px;
+      left: 112px;
+      background: #D92B2B;
+      color: #FFFFFF;
+      font-size: 42px;
+      font-weight: 900;
+      padding: 14px 28px;
+      border: 5px solid #111111;
+      border-radius: 14px;
+      box-shadow: 10px 10px 0 #111111;
+      opacity: 0;
+    }
+    .bal-rig {
+      position: absolute;
+      left: 550px;
+      top: 590px;
+      width: 450px;
+      height: 780px;
+      z-index: 8;
+      transform-origin: 50% 85%;
+    }
+    .bal-head-wrap {
+      position: absolute;
+      left: 105px;
+      top: 44px;
+      width: 240px;
+      height: 234px;
+      transform-origin: 50% 86%;
+      z-index: 4;
+    }
+    .bal-head-wrap img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0,0,0,0.22)); }
+    .bal-body-svg { position: absolute; left: 0; top: 232px; width: 450px; height: 545px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-02-reveal" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm" class="watermark" data-layout-ignore="true">ONLY FACTS</div>
+
+      <div class="top-pill">NO PR · COLD TRADE LEDGER</div>
+
+      <div id="stage-ledger" class="ledger-card">
+        <div class="ledger-title">വെറുതെ പൊക്കിപ്പറയില്ല...<br/><span>കണക്ക് സത്യമാണെങ്കിൽ പറയും!</span></div>
+        <div class="ledger-bars">
+          <div class="l-badge">ZERO PR HYPE</div>
+          <div class="l-badge gold">100% VERIFIED</div>
+        </div>
+      </div>
+
+      <div id="stage-reveal" class="reveal-stage">
+        <div id="marco-card" class="marco-card">
+          <img src="assets/images/poster_marco.jpg" alt="Marco Poster" />
+          <div class="marco-tag">
+            <span>UNNI MUKUNDAN</span>
+            <span class="r">MARCO</span>
+          </div>
+        </div>
+        <div id="reveal-box" class="reveal-title-box">
+          <div class="k">THE ANSWER</div>
+          <div class="v">UNNI<br/>MUKUNDAN</div>
+        </div>
+        <div id="reveal-stamp" class="reveal-stamp">MARCO (DEC 2024)</div>
+      </div>
+
+      <div id="bal" class="bal-rig">
+        <div id="bal-head" class="bal-head-wrap">
+          <img src="assets/images/balaraman_head.png" alt="Balaraman" />
+        </div>
+        <svg class="bal-body-svg" viewBox="0 0 480 575">
+          <g id="leg-l">
+            <path d="M 205 250 L 188 375 L 178 490" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="160" cy="496" rx="34" ry="14" fill="#111111"/>
+          </g>
+          <g id="leg-r">
+            <path d="M 275 250 L 295 375 L 305 490" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="323" cy="496" rx="34" ry="14" fill="#111111"/>
+          </g>
+          <g id="arm-l">
+            <path d="M 156 116 L 96 146 L 66 76" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="63" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="arm-r">
+            <path d="M 324 116 L 386 146 L 414 76" stroke="#111111" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="417" cy="66" r="24" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="torso">
+            <rect x="216" y="4" width="48" height="44" rx="14" fill="#E8B89A" stroke="#111111" stroke-width="6"/>
+            <path d="M 155 55 Q 170 35 205 32 Q 240 48 275 32 Q 310 35 325 55 L 348 118 L 310 132 L 304 260 Q 240 272 176 260 L 170 132 L 132 118 Z"
+                  fill="#042F2E" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M 206 38 Q 240 82 274 38" stroke="#F2A51C" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const rig = window.BalaramanRig.mount(document.querySelector("#bal"), tl, 7.00, { initialPose: "neutral" });
+
+      tl.to("#wm", { x: -120, duration: 7.00, ease: "none" }, 0);
+      tl.fromTo("#cam", { scale: 1.03 }, { scale: 1.0, duration: 0.6, ease: "power3.out" }, 0);
+
+      // 0.00 - 2.90s: "വെറുതെ പൊക്കിപ്പറയുന്ന സ്വഭാവം ബലരാമനില്ല..."
+      rig.act(0.22, "dismiss_wave", { dur: 0.44 });
+
+      // 2.98 - 5.05s: "കണക്ക് സത്യമാണെങ്കിൽ, അത് പറയണം" — Firm smooth blade chop
+      rig.act(2.96, "chop_verdict", { dur: 0.36 });
+      tl.to("#cam", { scale: 1.04, y: -12, duration: 0.45, ease: "power3.out" }, 3.00);
+
+      // 5.15 - 7.00s (16.60 - 18.45s global): "ഉണ്ണി മുകുന്ദൻ... മാർക്കോ!"
+      tl.to("#stage-ledger", { y: -60, opacity: 0, duration: 0.26, ease: "power3.in" }, 5.05);
+      tl.set("#stage-reveal", { opacity: 1 }, 5.20);
+      tl.fromTo("#marco-card", { scale: 0.85, opacity: 0, rotation: -5 }, { scale: 1, opacity: 1, rotation: -1.5, duration: 0.36, ease: "back.out(1.5)" }, 5.22);
+      tl.fromTo("#reveal-box", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, 5.30);
+      tl.fromTo("#reveal-stamp", { opacity: 0, scale: 1.4, rotation: -10 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.24, ease: "power4.out" }, 5.45);
+      rig.act(5.18, "point_left_up", { dur: 0.38 });
+
+      // 6.29s local (17.74s global): "മാർക്കോ!" impact brace + fist slam
+      tl.to("#reveal-stamp", { scale: 1.08, duration: 0.14, ease: "power2.out" }, 6.25);
+      tl.to("#reveal-stamp", { scale: 1.0, duration: 0.18, ease: "power2.inOut" }, 6.40);
+      tl.to("#cam", { x: -14, y: 10, duration: 0.05 }, 6.29);
+      tl.to("#cam", { x: 12, y: -8, duration: 0.05 }, 6.34);
+      tl.to("#cam", { x: 0, y: 0, scale: 1.05, duration: 0.16, ease: "power2.out" }, 6.39);
+      rig.act(6.24, "marco_impact", { dur: 0.28, ease: "back.out(1.5)" });
+
+      window.__timelines["scene-02-reveal"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

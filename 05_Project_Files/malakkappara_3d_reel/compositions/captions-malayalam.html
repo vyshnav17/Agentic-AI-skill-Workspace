@@ -1,0 +1,118 @@
+<template>
+  <style>
+    @font-face { font-family: 'NotoMal'; src: url('assets/fonts/NotoSansMalayalam-ExtraBold.ttf') format('truetype'); font-weight: 800; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      background: transparent;
+      overflow: hidden;
+    }
+    /* Subtle bottom gradient scrim like explain.the.planet */
+    .bottom-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 600px;
+      background: linear-gradient(to top, rgba(4, 10, 9, 0.96) 0%, rgba(4, 10, 9, 0.84) 48%, rgba(4, 10, 9, 0) 100%);
+      pointer-events: none;
+    }
+    .source-bar {
+      position: absolute;
+      top: 1390px;
+      left: 110px;
+      width: 860px;
+      text-align: center;
+      font-family: 'JetBrainsMono', monospace;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.62);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .cap-group {
+      position: absolute;
+      top: 1422px;
+      left: 84px;
+      width: 912px;
+      text-align: center;
+      opacity: 0;
+    }
+    .cap-ml {
+      font-family: 'NotoMal', 'Manjari', sans-serif;
+      font-weight: 800;
+      font-size: 40px;
+      line-height: 1.35;
+      color: #FFFFFF;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.95), 0 1px 4px rgba(0, 0, 0, 0.9);
+    }
+    .cap-ml .hl { color: #F2A51C; }
+  </style>
+
+  <div id="root" data-composition-id="captions-malayalam" data-width="1080" data-height="1920">
+    <div class="bottom-scrim"></div>
+    <div class="source-bar" data-layout-ignore="true">SOURCE ROUTE: OPENSTREETMAP · IMAGERY: ESRI WORLD IMAGERY · DEM: AWS TERRARIUM</div>
+  </div>
+
+  <script>
+    (function () {
+      const cues = [
+        { s: 0.00, e: 2.62, ml: 'മച്ചാനെ, കേരളത്തിൽ <span class="hl">ഒരൊറ്റ റോഡ്</span> എടുത്താൽ...' },
+        { s: 2.95, e: 7.05, ml: 'കാടും മഞ്ഞും കടന്ന് നേരെ <span class="hl">തമിഴ്നാട് ബോർഡറിൽ</span> എത്തുന്ന ഒരു സീൻ സ്ഥലം!' },
+        { s: 7.38, e: 8.85, ml: 'ഇതാണ് <span class="hl">മലക്കപ്പാറ!</span>' },
+        { s: 9.15, e: 12.68, ml: 'വെറും <span class="hl">86 കിലോമീറ്റർ</span>... പക്ഷെ കാഴ്ച കണ്ടാൽ കിളി പോവും!' },
+
+        { s: 13.05, e: 16.45, ml: 'ചാലക്കുടി വിട്ട് <span class="hl">32 കിലോമീറ്റർ</span> കേറുമ്പോഴേ ആദ്യത്തെ പഞ്ച് —' },
+        { s: 16.78, e: 18.20, ml: '<span class="hl">അതിരപ്പിള്ളിയും വാഴച്ചാലും!</span>' },
+        { s: 18.58, e: 22.35, ml: 'വെള്ളച്ചാട്ടത്തിന്റെ സൗണ്ടും, പിന്നെ നേരെ <span class="hl">കൊടുംകാട്ടിലേക്കുള്ള എൻട്രിയും.</span>' },
+
+        { s: 22.74, e: 24.90, ml: 'പക്ഷെ ഇവിടെ ഒരു <span class="hl">ചെക്ക്പോസ്റ്റ് റൂൾ</span> ഉണ്ട് കേട്ടോ!' },
+        { s: 25.30, e: 28.08, ml: 'കാറുകൾക്ക് രാവിലെ <span class="hl">6 മുതൽ വൈകിട്ട് 6 വരെ.</span>' },
+        { s: 28.42, e: 30.45, ml: 'ബൈക്കുകാർക്ക് <span class="hl">4 മണിക്ക് ഗേറ്റ് അടയ്ക്കും!</span>' },
+        { s: 30.80, e: 34.58, ml: 'കാരണം? ആനയും കാട്ടുപോത്തും ഇറങ്ങുന്ന <span class="hl">റിയൽ റെയിൻ ഫോറസ്റ്റ്</span> ആണിത്.' },
+
+        { s: 34.92, e: 36.48, ml: '<span class="hl">ഫോൺ സിഗ്നൽ</span> പോലും കിട്ടാത്ത ഏരിയ!' },
+        { s: 36.82, e: 41.45, ml: 'രണ്ട് സൈഡും കട്ടപ്പച്ച കാട്... നടുവിലൂടെ <span class="hl">നമ്മുടെ വണ്ടി മാത്രം.</span>' },
+
+        { s: 41.78, e: 45.92, ml: 'പതുക്കെ വണ്ടി മേലോട്ട്... <span class="hl">500 മീറ്റർ, 800 മീറ്റർ...</span>' },
+        { s: 46.28, e: 50.12, ml: 'പെട്ടെന്ന് കാട് മാറി, ചുറ്റും മഞ്ഞും <span class="hl">തേയിലത്തോട്ടങ്ങളും!</span>' },
+
+        { s: 50.50, e: 55.42, ml: 'ഇവിടെയാണ് ട്വിസ്റ്റ്! മലക്കപ്പാറ <span class="hl">കേരള–തമിഴ്നാട് ബോർഡറിലാണ്.</span>' },
+        { s: 55.76, e: 57.48, ml: 'ഒരു സ്റ്റെപ്പ് അപ്പുറം വെച്ചാൽ <span class="hl">തമിഴ്നാട്!</span>' },
+        { s: 57.82, e: 61.72, ml: '5 കിലോമീറ്റർ മാറിയാൽ <span class="hl">ഷോളയാർ ഡാം</span>, അവിടുന്ന് നേരെ <span class="hl">വാൽപ്പാറ!</span>' },
+
+        { s: 62.02, e: 67.15, ml: 'പൊള്ളാച്ചിക്ക് ഇറങ്ങിയാൽ <span class="hl">40 ഹെയർപിൻ വളവുകളുള്ള</span> കിടിലൻ ഘാട്ട് റോഡും!' },
+        { s: 67.50, e: 73.05, ml: 'രാവിലെ നേരത്തെ ഇറങ്ങുക — <span class="hl">മഴക്കാലത്തും തണുപ്പുകാലത്തുമാണ്</span> വൈബ് പീക്ക്!' },
+        { s: 73.80, e: 80.93, ml: 'ഈ റൂട്ട് <span class="hl">സേവ് ചെയ്തോ മച്ചാനെ!</span> @keralainframe ഫോളോ ചെയ്യാൻ മറക്കണ്ട.' }
+      ];
+
+      const root = document.getElementById('root');
+      const tl = gsap.timeline({ paused: true });
+
+      cues.forEach((c, idx) => {
+        const el = document.createElement('div');
+        el.id = 'cap-' + idx;
+        el.className = 'clip cap-group';
+        el.setAttribute('data-start', c.s.toFixed(2));
+        el.setAttribute('data-duration', (c.e - c.s).toFixed(2));
+        el.innerHTML = `<div class="cap-ml">${c.ml}</div>`;
+        root.appendChild(el);
+
+        const inner = el.firstElementChild;
+        tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: 'power2.out' }, c.s);
+        tl.fromTo(inner, { y: 8 }, { y: 0, duration: 0.14, ease: 'power2.out' }, c.s);
+        tl.to(el, { opacity: 0, duration: 0.12, ease: 'power2.in' }, Math.max(c.s + 0.2, c.e - 0.12));
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['captions-malayalam'] = tl;
+    })();
+  </script>
+</template>

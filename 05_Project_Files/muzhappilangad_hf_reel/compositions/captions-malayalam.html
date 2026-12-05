@@ -1,0 +1,97 @@
+<template>
+  <style>
+    @font-face { font-family: 'NotoMal'; src: url('assets/fonts/NotoSansMalayalam-ExtraBold.ttf') format('truetype'); font-weight: 800; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      background: transparent;
+      overflow: visible;
+    }
+    .cap-group {
+      position: absolute;
+      top: 1475px;
+      left: 112px;
+      width: 856px;
+      text-align: center;
+      background: rgba(244, 241, 234, 0.94);
+      border: 3px solid #111111;
+      border-radius: 14px;
+      padding: 12px 20px;
+      box-shadow: 6px 6px 0 #111111;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .cap-ml {
+      font-family: 'NotoMal', 'Manjari', sans-serif;
+      font-weight: 800;
+      font-size: 38px;
+      line-height: 1.28;
+      color: #D92B2B;
+    }
+    .cap-ml .dk { color: #111111; }
+    .cap-en {
+      margin-top: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: #064E3B;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions-malayalam" data-width="1080" data-height="1920"></div>
+
+  <script>
+    (function () {
+      const cues = [
+        { s: 0.00, e: 2.20, ml: 'മച്ചാനെ, ബീച്ചിലേക്ക് <span class="dk">വണ്ടി ഇറക്കിയാ</span>', en: 'DRIVING ON NORMAL BEACH SAND' },
+        { s: 2.20, e: 4.30, ml: 'ടയർ മണലിൽ <span class="dk">താണു ആപ്പിലാവും!</span>', en: 'TIRES SINK IMMEDIATELY' },
+        { s: 4.35, e: 8.65, ml: 'പക്ഷെ ഈ <span class="dk">4 KM ബീച്ചിൽ</span> ചെക്കന്മാർ നൂറിലാ!', en: '4 KM BEACH AT 100 KM/H' },
+
+        { s: 8.75, e: 12.10, ml: 'കണ്ണൂർ <span class="dk">മുഴപ്പിലങ്ങാട് ഡ്രൈവ് ഇൻ ബീച്ച്!</span>', en: 'MUZHAPPILANGAD · KANNUR' },
+        { s: 12.15, e: 14.45, ml: '<span class="dk">ഏഷ്യയിലെ തന്നെ</span> ഏറ്റവും വലിയ ബീച്ച്!', en: "ASIA'S LONGEST DRIVE-IN BEACH" },
+
+        { s: 14.50, e: 20.65, ml: 'കരയിൽ നിക്കണ ചേട്ടൻ <span class="dk">തലേൽ കൈ വെക്കും...</span>', en: 'LOCAL SPECTATOR WARNING' },
+        { s: 20.70, e: 25.25, ml: '"വണ്ടി പുതഞ്ഞ് സീൻ ആവും, <span class="dk">JCB വിളിക്കേണ്ടി വരും!"</span>', en: 'STUCK IN SAND · CALL JCB?!' },
+
+        { s: 25.35, e: 30.65, ml: '<span class="dk">ലൂസ് മണലിന്</span> കാറിന്റെ വെയ്റ്റ് താങ്ങാൻ പറ്റില്ല', en: 'LOOSE SAND = LOW BEARING CAPACITY' },
+        { s: 30.70, e: 34.10, ml: 'പക്ഷെ ഇവൻ ചവിട്ടി... <span class="dk">വണ്ടി താണുപോണില്ല!</span>', en: 'ZERO TIRE SINK ON WET SHORE' },
+        { s: 34.15, e: 38.25, ml: 'ഫോർ ലൈൻ ഹൈവേ പോലെ <span class="dk">കിടുവായിട്ട് പറക്കണു!</span>', en: 'SMOOTH COASTAL HIGHWAY' },
+
+        { s: 38.35, e: 42.15, ml: 'ഉഡായിപ്പല്ല... <span class="dk">വേറെ ലെവൽ ഫിസിക്സ്!</span>', en: 'REAL SOIL MECHANICS' },
+        { s: 42.20, e: 48.00, ml: 'സാധാരണ മണലിൽ <span class="dk">ഇടയിൽ ഫുൾ ഗ്യാപ്പ്!</span>', en: 'UNIFORM GRAINS = HIGH VOID RATIO' },
+        { s: 48.05, e: 54.95, ml: 'ഇവിടെ ചെറുതും വലുതും കക്കയും <span class="dk">ടൈറ്റായി ലോക്ക്!</span>', en: 'WELL-GRADED + SHELL MATRIX' },
+
+        { s: 55.05, e: 61.65, ml: 'ലോ ടൈഡ് നനവിൽ <span class="dk">കപ്പിലറി ടെൻഷൻ!</span>', en: 'CAPILLARY SURFACE TENSION' },
+        { s: 61.70, e: 68.55, ml: 'നാച്ചുറൽ <span class="dk">കരിങ്കൽ ബാരിയർ</span> തിരമാലയെ തടയും!', en: 'OFFSHORE BLACK ROCK WAVE BREAKER' },
+
+        { s: 68.65, e: 72.80, ml: 'ഉണങ്ങിയ മണലിൽ <span class="dk">വണ്ടി ഇന്നും ആപ്പിലാവും...</span>', en: 'DRY SAND STILL SINKS' },
+        { s: 72.85, e: 77.75, ml: 'പക്ഷെ ഈ 4 KM-ൽ <span class="dk">കടൽ തന്നെ ഹൈവേ!</span>', en: 'FOLLOW @KERALAINFRAME · SAVE' }
+      ];
+
+      const root = document.getElementById("root");
+      const tl = gsap.timeline({ paused: true });
+
+      cues.forEach(function (c) {
+        const el = document.createElement("div");
+        el.className = "cap-group";
+        el.innerHTML = '<div class="cap-ml">' + c.ml + '</div><div class="cap-en">' + c.en + '</div>';
+        root.appendChild(el);
+
+        tl.set(el, { visibility: "visible" }, c.s);
+        tl.fromTo(el, { opacity: 0, y: 18, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "back.out(1.6)" }, c.s);
+        tl.to(el, { opacity: 0, y: -8, duration: 0.10, ease: "power2.in" }, Math.max(c.s + 0.15, c.e - 0.10));
+        tl.set(el, { visibility: "hidden" }, c.e);
+      });
+
+      window.__timelines["captions-malayalam"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

@@ -1,0 +1,251 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      background: #F4F1EA;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+      color: #111111;
+    }
+    #cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 45%;
+    }
+    .paper-grid {
+      position: absolute;
+      inset: -120px;
+      background-image:
+        linear-gradient(rgba(17, 17, 17, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark {
+      position: absolute;
+      top: 400px;
+      left: -40px;
+      font-size: 215px;
+      font-weight: 900;
+      color: rgba(6, 78, 59, 0.055);
+      white-space: nowrap;
+    }
+    .step-chip {
+      position: absolute;
+      top: 196px;
+      left: 112px;
+      background: #064E3B;
+      color: #F2A51C;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 28px;
+      font-weight: 800;
+      padding: 10px 22px;
+      border: 4px solid #111111;
+      border-radius: 12px;
+      box-shadow: 6px 6px 0 #111111;
+    }
+    .title {
+      position: absolute;
+      top: 278px;
+      left: 112px;
+      width: 856px;
+      font-size: 58px;
+      font-weight: 900;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+    .title span { color: #064E3B; }
+    .compare-box {
+      position: absolute;
+      top: 430px;
+      left: 112px;
+      width: 550px;
+      height: 750px;
+      background: #FFFFFF;
+      border: 5px solid #111111;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 12px 12px 0 #111111;
+      display: flex;
+      gap: 18px;
+      align-items: flex-end;
+    }
+    .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+    .tower-budget {
+      width: 100%;
+      height: 540px;
+      background: #111111;
+      color: #FFFFFF;
+      border: 4px solid #111111;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: 900;
+      text-align: center;
+    }
+    .gap-zone {
+      width: 100%;
+      height: 350px;
+      border: 4px dashed #064E3B;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 8px;
+      justify-content: flex-end;
+    }
+    .ott-chip {
+      width: 100%;
+      background: #F2A51C;
+      color: #111111;
+      border: 3px solid #111111;
+      border-radius: 10px;
+      padding: 10px 6px;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 28px;
+      font-weight: 900;
+      text-align: center;
+      opacity: 0;
+    }
+    .ott-chip.green { background: #064E3B; color: #FFFFFF; }
+    .tower-theatrical {
+      width: 100%;
+      height: 185px;
+      background: #D92B2B;
+      color: #FFFFFF;
+      border: 4px solid #111111;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 900;
+      text-align: center;
+    }
+    .col-lbl { margin-top: 12px; font-family: 'JetBrainsMono', monospace; font-size: 28px; font-weight: 800; }
+    .raja-rig {
+      position: absolute;
+      left: 650px;
+      top: 660px;
+      width: 430px;
+      height: 740px;
+      z-index: 7;
+      transform-origin: 50% 85%;
+    }
+    .raja-head-wrap {
+      position: absolute;
+      left: 95px;
+      top: 0;
+      width: 240px;
+      height: 295px;
+      transform-origin: 50% 86%;
+      z-index: 4;
+    }
+    .raja-head-wrap img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0,0,0,0.22)); }
+    .raja-body-svg { position: absolute; left: 0; top: 235px; width: 430px; height: 505px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-07-ott-rescue" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div class="paper-grid"></div>
+      <div id="wm" class="watermark" data-layout-ignore="true">OTT RESCUE</div>
+
+      <div class="step-chip">WHY BIG FILMS NEED OTT</div>
+      <div class="title">BRIDGING THE <span>BUDGET GAP</span></div>
+
+      <div class="compare-box">
+        <div class="col">
+          <div class="tower-budget">₹50 CR<br/>BUDGET</div>
+          <div class="col-lbl">TOTAL COST</div>
+        </div>
+        <div class="col">
+          <div class="gap-zone">
+            <div id="c4" class="ott-chip green">SATELLITE</div>
+            <div id="c3" class="ott-chip">AHA / LIONS</div>
+            <div id="c2" class="ott-chip green">MANORAMA</div>
+            <div id="c1" class="ott-chip">PRIME</div>
+          </div>
+          <div class="tower-theatrical">~₹18–22 CR<br/>THEATRES</div>
+          <div class="col-lbl">RECOVERY</div>
+        </div>
+      </div>
+
+      <div id="raja" class="raja-rig">
+        <div id="raja-head" class="raja-head-wrap">
+          <img src="assets/images/raja_head.png" alt="Bellari Raja" />
+        </div>
+        <svg class="raja-body-svg" viewBox="0 0 430 505">
+          <g id="leg-l">
+            <path d="M 185 244 L 165 355 L 155 460" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <ellipse cx="138" cy="466" rx="31" ry="13" fill="#111111"/>
+          </g>
+          <g id="leg-r">
+            <path d="M 245 244 L 268 355 L 276 460" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <ellipse cx="294" cy="466" rx="31" ry="13" fill="#111111"/>
+          </g>
+          <g id="arm-l">
+            <path d="M 136 112 L 76 138 L 46 70" stroke="#111111" stroke-width="13" stroke-linecap="round" fill="none"/>
+            <circle cx="43" cy="61" r="22" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="arm-r">
+            <path d="M 294 112 L 354 138 L 382 70" stroke="#111111" stroke-width="13" stroke-linecap="round" fill="none"/>
+            <circle cx="385" cy="61" r="22" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="torso">
+            <path d="M 134 52 Q 148 32 182 30 Q 215 45 248 30 Q 282 32 296 52 L 318 114 L 282 128 L 276 250 Q 215 262 154 250 L 148 128 L 112 114 Z"
+                  fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M 183 36 Q 215 78 247 36" stroke="#F2A51C" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const AL = "132 120", AR = "298 120";
+
+      tl.to("#wm", { x: -130, duration: 8.49, ease: "none" }, 0);
+      tl.fromTo("#cam", { scale: 1.0, x: -14 }, { scale: 1.06, x: 16, duration: 2.5, ease: "power2.out" }, 0);
+
+      tl.to("#arm-l", { rotation: -26, svgOrigin: AL, duration: 0.22 }, 0.25);
+      tl.to("#raja-head", { rotation: -8, duration: 0.20 }, 0.35);
+      tl.to("#raja", { y: -18, duration: 0.14 }, 1.25);
+      tl.to("#raja", { y: 0, duration: 0.16 }, 1.39);
+
+      // 3.46s: Rescue OTT & Satellite pills drop in with energetic arm/head reactions + camera push!
+      tl.to("#cam", { scale: 1.09, x: 24, y: -18, duration: 0.45, ease: "power3.out" }, 3.46);
+      tl.fromTo("#c1", { opacity: 0, y: -55 }, { opacity: 1, y: 0, duration: 0.22, ease: "back.out(1.7)" }, 3.46);
+      tl.to("#raja", { y: -16, duration: 0.12 }, 3.55);
+      tl.to("#raja", { y: 0, duration: 0.14 }, 3.67);
+
+      tl.fromTo("#c2", { opacity: 0, y: -55 }, { opacity: 1, y: 0, duration: 0.22, ease: "back.out(1.7)" }, 4.25);
+      tl.to("#arm-r", { rotation: -24, svgOrigin: AR, duration: 0.18 }, 4.30);
+      tl.to("#raja-head", { rotation: 8, duration: 0.18 }, 4.30);
+
+      tl.fromTo("#c3", { opacity: 0, y: -55 }, { opacity: 1, y: 0, duration: 0.22, ease: "back.out(1.7)" }, 5.05);
+      tl.to("#raja", { y: -16, duration: 0.12 }, 5.10);
+      tl.to("#raja", { y: 0, duration: 0.14 }, 5.22);
+
+      tl.fromTo("#c4", { opacity: 0, y: -55 }, { opacity: 1, y: 0, duration: 0.22, ease: "back.out(1.7)" }, 5.85);
+      tl.to("#arm-l", { rotation: 16, svgOrigin: AL, duration: 0.18 }, 5.90);
+      tl.to("#raja-head", { rotation: -7, duration: 0.18 }, 6.00);
+      tl.to("#cam", { scale: 1.03, x: 0, y: 0, duration: 0.45, ease: "power2.out" }, 6.80);
+
+      window.__timelines["scene-07-ott-rescue"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

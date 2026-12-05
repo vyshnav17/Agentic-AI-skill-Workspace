@@ -1,0 +1,111 @@
+{
+ "theme": null,
+ "format": "wav",
+ "formats": [
+  "wav"
+ ],
+ "sounds": [
+  {
+   "name": "whoosh_zoom",
+   "file": "whoosh_zoom.wav",
+   "files": [
+    "whoosh_zoom.wav"
+   ],
+   "sound": "whoosh/soft",
+   "dur_s": 0.398,
+   "lufs_max": -18.4,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 3,
+    "recording": "recording 1 of 3"
+   }
+  },
+  {
+   "name": "whoosh_cut",
+   "file": "whoosh_cut.wav",
+   "files": [
+    "whoosh_cut.wav"
+   ],
+   "sound": "swish/fast",
+   "dur_s": 0.61,
+   "lufs_max": -15.0,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 4,
+    "of": 4,
+    "recording": "recording 4 of 4"
+   }
+  },
+  {
+   "name": "sub_impact",
+   "file": "sub_impact.wav",
+   "files": [
+    "sub_impact.wav"
+   ],
+   "sound": "sting/reveal",
+   "dur_s": 0.513,
+   "lufs_max": -19.1,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 2,
+    "recording": "recording 1 of 2"
+   }
+  },
+  {
+   "name": "border_snap",
+   "file": "border_snap.wav",
+   "files": [
+    "border_snap.wav"
+   ],
+   "sound": "lock/key",
+   "dur_s": 0.585,
+   "lufs_max": -14.1,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 2,
+    "recording": "recording 2 of 2"
+   }
+  },
+  {
+   "name": "card_pop",
+   "file": "card_pop.wav",
+   "files": [
+    "card_pop.wav"
+   ],
+   "sound": "cork/bottle",
+   "dur_s": 0.416,
+   "lufs_max": -19.7,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 3,
+    "recording": "recording 2 of 3"
+   }
+  },
+  {
+   "name": "ui_tick",
+   "file": "ui_tick.wav",
+   "files": [
+    "ui_tick.wav"
+   ],
+   "sound": "tick/soft",
+   "dur_s": 0.042,
+   "lufs_max": -20.2,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 4,
+    "recording": "recording 1 of 4"
+   }
+  }
+ ]
+}

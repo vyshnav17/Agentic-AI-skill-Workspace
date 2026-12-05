@@ -1,0 +1,280 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      background: #0B0E14;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+      color: #FFFFFF;
+    }
+    .backdrop-img {
+      position: absolute;
+      inset: -80px;
+      width: 1240px;
+      height: 2080px;
+      object-fit: cover;
+      opacity: 0.16;
+      filter: saturate(0.4) contrast(1.2);
+    }
+    .grid-bg {
+      position: absolute;
+      inset: -100px;
+      background-image:
+        linear-gradient(rgba(48, 209, 88, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(48, 209, 88, 0.06) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11,14,20,0.88) 0%, rgba(11,14,20,0.35) 50%, rgba(11,14,20,0.92) 100%);
+      pointer-events: none;
+    }
+    .money-hud {
+      position: absolute;
+      top: 150px;
+      left: 90px;
+      width: 900px;
+      background: rgba(15, 20, 25, 0.9);
+      border: 1.5px solid rgba(48, 209, 88, 0.5);
+      border-radius: 14px;
+      padding: 16px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrainsMono', monospace;
+    }
+    .title-bar {
+      position: absolute;
+      top: 260px;
+      left: 90px;
+      width: 900px;
+      text-align: center;
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+    .budget-panel {
+      position: absolute;
+      top: 420px;
+      left: 90px;
+      width: 900px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+    .stat-box {
+      background: rgba(22, 25, 34, 0.95);
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      border-radius: 22px;
+      padding: 48px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+    }
+    .stat-label {
+      font-size: 32px;
+      font-weight: 800;
+      color: #B0B7C3;
+      letter-spacing: 0.06em;
+    }
+    .stat-val {
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 62px;
+      font-weight: 800;
+      color: #30D158;
+      font-variant-numeric: tabular-nums;
+    }
+    .chart-panel {
+      position: absolute;
+      top: 390px;
+      left: 90px;
+      width: 900px;
+      background: rgba(15, 20, 25, 0.94);
+      border: 2px solid rgba(255, 184, 0, 0.45);
+      border-radius: 24px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 46px;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.75);
+    }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .bar-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid #FFFFFF;
+      object-fit: cover;
+      object-position: top;
+      flex-shrink: 0;
+    }
+    .bar-info { flex: 1; }
+    .bar-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-size: 30px;
+      font-weight: 900;
+    }
+    .bar-track {
+      width: 100%;
+      height: 32px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transform-origin: left center;
+    }
+    .trend-panel {
+      position: absolute;
+      top: 430px;
+      left: 90px;
+      width: 900px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+      align-items: center;
+    }
+    .trend-badge {
+      width: 100%;
+      background: rgba(255, 59, 48, 0.18);
+      border: 2px solid #FF3B30;
+      border-radius: 20px;
+      padding: 40px 36px;
+      text-align: center;
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+    .vs-card {
+      width: 100%;
+      background: rgba(15, 20, 25, 0.94);
+      border: 2px solid #FFB800;
+      border-radius: 20px;
+      padding: 46px 36px;
+      text-align: center;
+      font-size: 44px;
+      font-weight: 900;
+      color: #FFB800;
+    }
+    .footer-bar {
+      position: absolute;
+      top: 1660px;
+      left: 90px;
+      width: 900px;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 28px;
+      color: rgba(255, 255, 255, 0.35);
+      letter-spacing: 0.08em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-money" data-width="1080" data-height="1920">
+    <img id="money-backdrop" class="backdrop-img" src="assets/images/tv_studio.jpg" alt="" />
+    <div id="money-bg" class="grid-bg"></div>
+    <div class="vignette"></div>
+
+    <div class="money-hud">
+      <span style="font-size:28px; color:#30D158; font-weight:700;">● FINANCIALS</span>
+      <span style="font-size:28px; color:#FFB800; font-weight:700;">₹ CRORE SCALE</span>
+    </div>
+
+    <div class="title-bar">THE <span style="color:#30D158;">₹ CRORE</span> EMPIRE</div>
+
+    <div id="phase-budget" class="budget-panel">
+      <div id="box-season" class="stat-box">
+        <div class="stat-label">SEASON BUDGET</div>
+        <div class="stat-val">₹50–200 CR</div>
+      </div>
+      <div id="box-house" class="stat-box" style="border-color:rgba(255, 184, 0, 0.5);">
+        <div class="stat-label">HOUSE SET ONLY</div>
+        <div class="stat-val" style="color:#FFB800;">₹20 CR</div>
+      </div>
+    </div>
+
+    <div id="phase-salaries" class="chart-panel" style="opacity:0;">
+      <div style="font-size:32px; font-weight:900; color:#FFB800; letter-spacing:0.08em;">HOST SALARY PER SEASON</div>
+
+      <div class="bar-row">
+        <img class="bar-avatar" src="assets/images/salman_khan.jpg" alt="Salman Khan" />
+        <div class="bar-info">
+          <div class="bar-top"><span>SALMAN KHAN</span><span style="color:#FFB800;">₹200+ CR</span></div>
+          <div class="bar-track"><div id="bar-salman" class="bar-fill" style="width:100%; background:#FFB800;"></div></div>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <img class="bar-avatar" src="assets/images/kamal_haasan.jpg" alt="Kamal Haasan" />
+        <div class="bar-info">
+          <div class="bar-top"><span>KAMAL HAASAN</span><span style="color:#00E5FF;">₹50 CR</span></div>
+          <div class="bar-track"><div id="bar-kamal" class="bar-fill" style="width:32%; background:#00E5FF;"></div></div>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <img class="bar-avatar" src="assets/images/mohanlal.jpg" alt="Mohanlal" style="border-color:#30D158;" />
+        <div class="bar-info">
+          <div class="bar-top"><span>LALETTAN</span><span style="color:#30D158;">₹24 CR</span></div>
+          <div class="bar-track"><div id="bar-lala" class="bar-fill" style="width:18%; background:#30D158;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="phase-trend" class="trend-panel" style="opacity:0;">
+      <div class="trend-badge">CONTROVERSIES &amp; FAN ARMIES</div>
+      <div class="vs-card">SABUMON → AKHIL MARAR</div>
+      <div style="font-family:'JetBrainsMono', monospace; font-size:34px; color:#00E5FF; font-weight:700;">
+        ALWAYS TRENDING #1
+      </div>
+    </div>
+
+    <div class="footer-bar" data-layout-ignore="true">
+      <span>BUDGET &amp; PAYOUTS</span>
+      <span>@KERALAINFRAME</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#money-backdrop", { scale: 1.05 }, { scale: 1.18, duration: 28.19, ease: "none" }, 0);
+      tl.fromTo("#money-bg", { scale: 1.0 }, { scale: 1.12, duration: 28.19, ease: "none" }, 0);
+
+      tl.fromTo("#box-season", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(1.6)" }, 2.58);
+      tl.fromTo("#box-house", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(1.6)" }, 5.5);
+
+      tl.to("#phase-budget", { x: -950, opacity: 0, duration: 0.3, ease: "power4.in" }, 9.05);
+      tl.fromTo("#phase-salaries", { x: 950, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power4.out" }, 9.35);
+      tl.fromTo("#bar-salman", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power3.out" }, 10.2);
+      tl.fromTo("#bar-kamal", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power3.out" }, 12.6);
+      tl.fromTo("#bar-lala", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power3.out" }, 14.8);
+
+      tl.to("#phase-salaries", { x: -950, opacity: 0, duration: 0.3, ease: "power4.in" }, 18.5);
+      tl.fromTo("#phase-trend", { scale: 0.85, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 18.81);
+      tl.to("#phase-trend", { scale: 1.04, duration: 8.5, ease: "none" }, 19.3);
+
+      tl.to("#root > *", { opacity: 0, duration: 0.25, ease: "power4.in" }, 27.9);
+
+      window.__timelines["scene-money"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

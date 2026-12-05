@@ -1,0 +1,222 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 100 800; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      background: #F4F1EA;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+      color: #111111;
+    }
+    .paper-grid {
+      position: absolute;
+      inset: -120px;
+      background-image:
+        linear-gradient(rgba(17, 17, 17, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .watermark {
+      position: absolute;
+      top: 420px;
+      left: -30px;
+      font-size: 210px;
+      font-weight: 900;
+      color: rgba(217, 43, 43, 0.055);
+      white-space: nowrap;
+    }
+    #cam-stage {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 880px;
+    }
+    .top-pill {
+      position: absolute;
+      top: 196px;
+      left: 112px;
+      background: #D92B2B;
+      color: #FFFFFF;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 28px;
+      font-weight: 800;
+      padding: 10px 22px;
+      border: 4px solid #111111;
+      border-radius: 12px;
+      box-shadow: 6px 6px 0 #111111;
+    }
+    .funnel-card {
+      position: absolute;
+      top: 268px;
+      left: 112px;
+      width: 856px;
+      background: #FFFFFF;
+      border: 5px solid #111111;
+      border-radius: 22px;
+      padding: 20px 28px;
+      box-shadow: 12px 12px 0 #111111;
+    }
+    .f-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 3px solid rgba(17,17,17,0.12); font-size: 30px; font-weight: 800; }
+    .f-row:last-child { border-bottom: none; }
+    .f-row .val { font-family: 'JetBrainsMono', monospace; font-weight: 900; }
+    .f-row.neg .val { color: #D92B2B; }
+    .share-box {
+      position: absolute;
+      top: 520px;
+      left: 112px;
+      width: 856px;
+      background: #042F2E;
+      color: #FFFFFF;
+      border: 6px solid #111111;
+      border-radius: 22px;
+      padding: 22px 30px;
+      box-shadow: 12px 12px 0 #F2A51C;
+      text-align: center;
+    }
+    .share-box .k { font-family: 'JetBrainsMono', monospace; font-size: 28px; font-weight: 800; color: #F2A51C; }
+    .share-box .v { font-size: 72px; font-weight: 900; margin-top: 4px; }
+    .reticle {
+      position: absolute;
+      left: 340px;
+      top: 790px;
+      width: 400px;
+      height: 400px;
+      border: 4px dashed #D92B2B;
+      border-radius: 18px;
+      opacity: 0;
+      z-index: 9;
+      pointer-events: none;
+    }
+    .reticle-tag {
+      position: absolute;
+      top: -54px;
+      left: 0;
+      background: #D92B2B;
+      color: #FFFFFF;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 28px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border: 3px solid #111111;
+      border-radius: 8px;
+    }
+    .raja-rig {
+      position: absolute;
+      left: 310px;
+      top: 810px;
+      width: 460px;
+      height: 760px;
+      z-index: 7;
+      transform-origin: 50% 85%;
+    }
+    .raja-head-wrap {
+      position: absolute;
+      left: 110px;
+      top: 0;
+      width: 240px;
+      height: 295px;
+      transform-origin: 50% 86%;
+      z-index: 4;
+    }
+    .raja-head-wrap img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0,0,0,0.22)); }
+    .raja-body-svg { position: absolute; left: 0; top: 235px; width: 460px; height: 525px; overflow: visible; z-index: 2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-06-producer-reality" data-width="1080" data-height="1920">
+    <div id="cam-stage">
+      <div class="paper-grid"></div>
+      <div id="wm" class="watermark" data-layout-ignore="true">REAL SHARE</div>
+
+      <div class="top-pill">THE REAL PRODUCER MATH</div>
+
+      <div class="funnel-card">
+        <div class="f-row"><span>WORLDWIDE GROSS</span><span class="val">₹45.31 CR</span></div>
+        <div id="fr2" class="f-row neg"><span>− GST &amp; KERALA LBT</span><span class="val">−TAXES</span></div>
+        <div id="fr3" class="f-row neg"><span>− EXHIBITOR + OVERSEAS + P&amp;A</span><span class="val">~52–60%</span></div>
+      </div>
+
+      <div id="share-box" class="share-box">
+        <div class="k">EST. THEATRICAL PRODUCER SHARE</div>
+        <div class="v">~₹18–22 CR</div>
+      </div>
+
+      <div id="reticle" class="reticle">
+        <div class="reticle-tag">BELLARI RAJA · VERIFIED</div>
+      </div>
+
+      <div id="raja" class="raja-rig">
+        <div id="raja-head" class="raja-head-wrap">
+          <img src="assets/images/raja_head.png" alt="Bellari Raja" />
+        </div>
+        <svg class="raja-body-svg" viewBox="0 0 460 525">
+          <g id="leg-l">
+            <path d="M 195 244 L 175 360 L 165 470" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <ellipse cx="148" cy="476" rx="32" ry="13" fill="#111111"/>
+          </g>
+          <g id="leg-r">
+            <path d="M 265 244 L 288 360 L 296 470" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <ellipse cx="314" cy="476" rx="32" ry="13" fill="#111111"/>
+          </g>
+          <g id="arm-l">
+            <path d="M 150 112 L 88 140 L 58 72" stroke="#111111" stroke-width="13" stroke-linecap="round" fill="none"/>
+            <circle cx="55" cy="63" r="23" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="arm-r">
+            <path d="M 310 112 L 372 140 L 400 72" stroke="#111111" stroke-width="13" stroke-linecap="round" fill="none"/>
+            <circle cx="403" cy="63" r="23" fill="#E8B89A" stroke="#111111" stroke-width="5"/>
+          </g>
+          <g id="torso">
+            <path d="M 148 52 Q 163 32 197 30 Q 230 45 263 30 Q 297 32 312 52 L 334 114 L 298 128 L 292 250 Q 230 262 168 250 L 162 128 L 126 114 Z"
+                  fill="#FFFFFF" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M 198 36 Q 230 78 262 36" stroke="#F2A51C" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const AL = "146 120", AR = "314 120";
+
+      // Hold composed for 0.55s (Seam Gate Z-sign clean!), then energetic push + reactions!
+      tl.to("#wm", { x: -140, duration: 10.25, ease: "none" }, 0);
+      tl.to("#cam-stage", { scale: 1.05, y: 18, duration: 2.2, ease: "power2.out" }, 0.65);
+      tl.to("#raja-head", { rotation: 8, duration: 0.20 }, 0.80);
+      tl.to("#raja-head", { rotation: -8, duration: 0.22 }, 1.60);
+
+      // 3.89s: Emphasis pulse on ~₹18–22 CR SHARE + Raja bounce + hands wide!
+      tl.to("#cam-stage", { scale: 1.09, y: 36, duration: 0.35, ease: "power3.out" }, 3.90);
+      tl.to("#share-box", { scale: 1.05, duration: 0.24, ease: "back.out(1.6)" }, 3.90);
+      tl.to("#share-box", { scale: 1.0, duration: 0.30, ease: "power2.inOut" }, 4.20);
+      tl.to("#raja", { y: -24, duration: 0.14 }, 3.95);
+      tl.to("#raja", { y: 0, duration: 0.16 }, 4.09);
+      tl.to("#arm-l", { rotation: 28, svgOrigin: AL, duration: 0.22 }, 3.95);
+      tl.to("#arm-r", { rotation: -28, svgOrigin: AR, duration: 0.22 }, 3.95);
+      tl.to("#raja-head", { rotation: -9, duration: 0.20 }, 4.10);
+      tl.to("#raja-head", { rotation: 9, duration: 0.22 }, 5.60);
+      tl.to("#raja-head", { rotation: -6, duration: 0.20 }, 6.80);
+
+      // 8.93s: "നമ്മളിതിലില്ല കേട്ടാ!" — Rapid reticle punch-in + fast head shake + hand wave!
+      tl.to("#reticle", { opacity: 1, duration: 0.14 }, 8.85);
+      tl.to("#cam-stage", { scale: 1.28, y: -35, duration: 0.34, ease: "power3.out" }, 8.88);
+      tl.to("#arm-r", { rotation: -34, svgOrigin: AR, duration: 0.14 }, 8.95);
+      tl.to("#arm-r", { rotation: 10, svgOrigin: AR, duration: 0.14 }, 9.10);
+      tl.to("#arm-r", { rotation: -30, svgOrigin: AR, duration: 0.14 }, 9.25);
+      tl.to("#raja-head", { rotation: -11, duration: 0.14 }, 8.95);
+      tl.to("#raja-head", { rotation: 10, duration: 0.15 }, 9.10);
+      tl.to("#raja-head", { rotation: -7, duration: 0.16 }, 9.25);
+
+      window.__timelines["scene-06-producer-reality"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

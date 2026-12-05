@@ -1,0 +1,126 @@
+<template>
+  <style>
+    @font-face { font-family: 'NotoMal'; src: url('assets/fonts/NotoSansMalayalam-ExtraBold.ttf') format('truetype'); font-weight: 800; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      background: transparent;
+      overflow: visible;
+    }
+    .cap-group {
+      position: absolute;
+      top: 1475px;
+      left: 112px;
+      width: 856px;
+      text-align: center;
+      background: rgba(244, 241, 234, 0.94);
+      border: 3px solid #111111;
+      border-radius: 14px;
+      padding: 12px 20px;
+      box-shadow: 6px 6px 0 #111111;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .cap-ml {
+      font-family: 'NotoMal', 'Manjari', sans-serif;
+      font-weight: 800;
+      font-size: 36px;
+      line-height: 1.28;
+      color: #D92B2B;
+    }
+    .cap-ml .dk { color: #111111; }
+    .cap-en {
+      margin-top: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 19px;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: #064E3B;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions-malayalam" data-width="1080" data-height="1920"></div>
+
+  <script>
+    (function () {
+      const cues = [
+        // Scene 01 (0.00 - 11.45)
+        { s: 0.00, e: 2.00, ml: 'എന്താണ് <span class="dk">Pan-Indian Star?</span>', en: 'WHAT MAKES A PAN-INDIAN STAR?' },
+        { s: 2.15, e: 5.15, ml: 'മലയാളത്തിൽ നിന്ന് <span class="dk">ആരാണ് ആ താരം?</span>', en: 'FROM MALAYALAM CINEMA' },
+        { s: 5.35, e: 9.95, ml: '<span class="dk">North India-യിൽ</span> ഏറ്റവും കൂടുതൽ കളക്ഷൻ?', en: 'HIGHEST NORTH INDIA COLLECTION' },
+        { s: 10.10, e: 11.40, ml: 'സിനിമ <span class="dk">ഏതാണെന്ന് അറിയാമോ?</span>', en: 'WHICH FILM HOLDS THE RECORD?' },
+
+        // Scene 02 (11.45 - 18.45)
+        { s: 11.60, e: 14.20, ml: 'വെറുതെ പൊക്കിപ്പറയുന്ന സ്വഭാവം <span class="dk">ബലരാമനില്ല...</span>', en: 'BALARAMAN · ZERO HYPE' },
+        { s: 14.35, e: 16.45, ml: 'കണക്ക് സത്യമാണെങ്കിൽ, <span class="dk">അത് പറയണം!</span>', en: 'IF NUMBERS ARE TRUE · SAY IT' },
+        { s: 16.65, e: 18.40, ml: '<span class="dk">ഉണ്ണി മുകുന്ദൻ...</span> മാർക്കോ!', en: 'UNNI MUKUNDAN · MARCO' },
+
+        // Scene 03 (18.45 - 35.04)
+        { s: 18.58, e: 21.15, ml: '<span class="dk">എമ്പുരാനും മഞ്ഞുമ്മലും</span> വേൾഡ് വൈഡ് വലുതാണ്...', en: 'BIGGER WORLDWIDE GROSSERS' },
+        { s: 21.28, e: 22.88, ml: 'പക്ഷെ <span class="dk">Hindi Belt</span> നോക്ക്!', en: 'CHECK THE HINDI BELT LEDGER' },
+        { s: 23.00, e: 26.38, ml: '<span class="dk">ആടുജീവിതവും 2018-ഉം</span> ₹1 Cr താഴെ നിന്നപ്പോൾ...', en: 'BOTH STAYED UNDER ₹1 CR HINDI NETT' },
+        { s: 26.48, e: 30.42, ml: '<span class="dk">89 സ്ക്രീനിൽ തുടങ്ങി</span> ₹12 Cr+ Hindi Nett!', en: '89 SCREENS TO ₹12 CR+ HINDI NETT' },
+        { s: 30.50, e: 34.95, ml: '₹100 Cr WW നേടിയ ആദ്യ <span class="dk">A-Rated പടം... മാർക്കോ!</span>', en: 'FIRST A-RATED ₹100 CR MALAYALAM FILM' },
+
+        // Scene 04 (35.04 - 43.65)
+        { s: 35.12, e: 37.02, ml: 'പക്ഷെ ഇത് <span class="dk">പെട്ടെന്ന് കിട്ടിയതല്ല...</span>', en: 'NOT AN OVERNIGHT RISE' },
+        { s: 37.15, e: 39.60, ml: '<span class="dk">മല്ലു സിംഗും വിക്രമാദിത്യനും</span> ഹിറ്റാക്കിയെങ്കിലും...', en: 'EARLY BREAKOUTS · 2012–2014' },
+        { s: 39.68, e: 43.58, ml: '<span class="dk">മാമാങ്കം പോലെ</span> പടങ്ങൾ വീണ് കരിയർ പതറി!', en: 'BIG-BUDGET SETBACKS · CAREER SLUMP' },
+
+        // Scene 05 (43.65 - 56.80)
+        { s: 43.75, e: 47.88, ml: '<span class="dk">സ്വന്തം സ്ഥലം പണയം വെച്ച്</span> മേപ്പടിയാൻ · National Award!', en: 'MEPPADIYAN · 69TH NATIONAL AWARD' },
+        { s: 48.02, e: 51.88, ml: '₹3.5 Cr ബഡ്ജറ്റിൽ <span class="dk">മാളികപ്പുറം ₹52 Cr+ വാരി!</span>', en: 'MALIKAPPURAM · ₹52 CR+ WW GROSS' },
+        { s: 52.00, e: 53.44, ml: '<span class="dk">യശോദയിലൂടെ</span> തെലുങ്കിലും...', en: 'YASHODA · TELUGU ₹32–33 CR' },
+        { s: 53.50, e: 56.72, ml: '<span class="dk">₹61 Cr നേടിയ ഗരുഡനിലൂടെ</span> തമിഴിലും തിളങ്ങി!', en: 'GARUDAN · TAMIL ₹61+ CR BLOCKBUSTER' },
+
+        // Scene 06 (56.80 - 65.10)
+        { s: 56.90, e: 60.55, ml: 'ബലരാമൻ <span class="dk">ഒരു വശം മാത്രം പറഞ്ഞ്</span> നിർത്താറില്ല...', en: 'NO SELECTIVE MEMORY' },
+        { s: 60.70, e: 63.95, ml: '<span class="dk">Get-Set Baby-യും മിണ്ടിയും പറഞ്ഞും</span> ₹4 Cr തികച്ചില്ല!', en: '2025 RELEASES · UNDER ₹4 CR' },
+        { s: 64.00, e: 65.05, ml: '<span class="dk">അതാണ് സത്യം!</span>', en: 'HONEST BOX OFFICE REALITY' },
+
+        // Scene 07 (65.10 - 79.82)
+        { s: 65.20, e: 66.95, ml: 'എന്നിട്ടും <span class="dk">പീക്കിൽ നിൽക്കുമ്പോൾ...</span>', en: 'AT PEAK MOMENTUM' },
+        { s: 67.00, e: 69.75, ml: '<span class="dk">2 വർഷത്തെ Break!</span>', en: 'TWO-YEAR BREAK GAMBLE' },
+        { s: 69.90, e: 72.18, ml: '50-ാമത്തെ സിനിമ — <span class="dk">UM50!</span>', en: 'MILESTONE 50TH FILM' },
+        { s: 72.28, e: 76.68, ml: '<span class="dk">UMF × Panorama Studios</span> Pan-Indian Action Thriller!', en: 'PAN-INDIAN ACTION THRILLER' },
+        { s: 76.78, e: 79.75, ml: 'കഥ, സംവിധാനം, നായകൻ — <span class="dk">എല്ലാം സ്വന്തം!</span>', en: 'WRITER · DIRECTOR · LEAD ACTOR' },
+
+        // Scene 08 (79.82 - 88.54)
+        { s: 79.92, e: 82.15, ml: 'ഇത് Hype അല്ല, <span class="dk">വലിയൊരു Risk ആണ്!</span>', en: 'HIGH-STAKES CAREER RISK' },
+        { s: 82.22, e: 84.82, ml: 'പാളിയാൽ 2 വർഷം പോയി... <span class="dk">ക്ലിക്ക് ആയാലോ?</span>', en: '2 YEARS ON THE LINE' },
+        { s: 84.92, e: 88.45, ml: 'പറ്റുമോ?... പറ്റില്ല എന്നവർക്ക് <span class="dk">കൈക്കരുത്തിൽ ഉത്തരം!</span>', en: 'PROVE IT ON THE SCREEN' },
+
+        // Scene 09 (88.54 - 96.80)
+        { s: 88.65, e: 90.35, ml: 'ഉണ്ണിയുടെ <span class="dk">Career Best ഏതാണ്?</span>', en: 'YOUR VERDICT IN COMMENTS' },
+        { s: 90.45, e: 93.15, ml: '<span class="dk">മാളികപ്പുറം, മേപ്പടിയാൻ,</span> അതോ മാർക്കോ?', en: 'MALIKAPPURAM · MEPPADIYAN · MARCO?' },
+        { s: 93.25, e: 96.60, ml: 'കമന്റിൽ ഇട് · <span class="dk">@keralainframe</span> ഫോളോ ചെയ്യ്!', en: 'COMMENT · FOLLOW @KERALAINFRAME' }
+      ];
+
+      const root = document.getElementById("root");
+      const tl = gsap.timeline({ paused: true });
+
+      cues.forEach(function (c, i) {
+        const el = document.createElement("div");
+        el.id = "cap-" + i;
+        el.className = "cap-group";
+        el.setAttribute("data-layout-allow-safe-zone", "true");
+        el.innerHTML = '<div class="cap-ml">' + c.ml + '</div><div class="cap-en">' + c.en + '</div>';
+        root.appendChild(el);
+
+        tl.set(el, { visibility: "visible", opacity: 0 }, c.s);
+        tl.to(el, { opacity: 1, y: 0, duration: 0.10, ease: "power2.out" }, c.s);
+        tl.to(el, { opacity: 0, duration: 0.10, ease: "power2.in" }, Math.max(c.s + 0.14, c.e - 0.10));
+        tl.set(el, { opacity: 0, visibility: "hidden" }, c.e);
+      });
+
+      window.__timelines["captions-malayalam"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

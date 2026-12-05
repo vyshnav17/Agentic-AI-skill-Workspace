@@ -1,0 +1,292 @@
+<template>
+  <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+    @font-face { font-family: 'Manjari'; src: url('assets/fonts/Manjari-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'JetBrains Mono'; src: url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight: 700; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      overflow: hidden;
+      background: #0B0E14;
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    #viewport-3d {
+      position: absolute;
+      inset: 0;
+      perspective: 1400px;
+      overflow: hidden;
+    }
+
+    #map-stage {
+      position: absolute;
+      width: 1536px;
+      height: 2304px;
+      left: -228px;
+      top: -192px;
+      transform-origin: 768px 1152px;
+      will-change: transform;
+    }
+    #map-stage img {
+      width: 1536px;
+      height: 2304px;
+      display: block;
+    }
+    #map-svg {
+      position: absolute;
+      inset: 0;
+      width: 1536px;
+      height: 2304px;
+      overflow: visible;
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(11,14,20,0.04) 26%, rgba(11,14,20,0.82) 94%);
+      pointer-events: none;
+    }
+
+    .header-banner {
+      position: absolute;
+      top: 128px;
+      left: 60px;
+      right: 60px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 50px;
+      line-height: 1.14;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow: 0 4px 22px rgba(0,0,0,0.95);
+    }
+    .header-banner .hl {
+      color: #FFB800;
+      text-shadow: 0 0 28px rgba(255,184,0,0.55);
+    }
+
+    .hud-pill {
+      position: absolute;
+      top: 268px;
+      left: 90px;
+      width: 900px;
+      background: rgba(15, 20, 25, 0.88);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.65);
+    }
+    .hud-col { display: flex; flex-direction: column; gap: 2px; }
+    .hud-tag { color: #B0B7C3; font-size: 16px; letter-spacing: 0.08em; }
+    .hud-val { color: #FFB800; font-size: 28px; font-weight: 700; }
+    .hud-cyan { color: #00E5FF; font-size: 28px; font-weight: 700; }
+    .hud-white { color: #FFFFFF; font-size: 28px; font-weight: 700; }
+
+    .beat-badge {
+      position: absolute;
+      left: 160px;
+      right: 160px;
+      top: 1260px;
+      text-align: center;
+      background: rgba(11, 14, 20, 0.90);
+      border: 2px solid #FFB800;
+      border-radius: 14px;
+      padding: 18px 28px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 32px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #FFB800;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.78);
+      opacity: 0;
+    }
+    .beat-badge .sub {
+      display: block;
+      margin-top: 6px;
+      font-family: 'Manjari', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #FFFFFF;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .esri-credit {
+      position: absolute;
+      right: 36px;
+      top: 1860px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .poi-card {
+      position: absolute;
+      right: 56px;
+      top: 470px;
+      width: 390px;
+      background: #FFFFFF;
+      border: 4px solid #FFFFFF;
+      border-radius: 8px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.78);
+      overflow: hidden;
+      opacity: 0;
+      transform: rotate(2.2deg);
+    }
+    .poi-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+    }
+    .poi-cap {
+      padding: 10px 14px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: 0.06em;
+      color: #0B0E14;
+      text-transform: uppercase;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-hook" data-width="1080" data-height="1920">
+    <div id="viewport-3d">
+      <div id="map-stage">
+        <img src="assets/maps/sat_kerala_macro.jpg" alt="Kerala Satellite Relief" />
+        <svg id="map-svg" viewBox="0 0 1536 2304">
+          <defs>
+            <filter id="glow-amber" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="8" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Kerala border outline -->
+          <path id="kerala-outline" fill="rgba(255, 184, 0, 0.06)" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0.72" />
+
+          <!-- Spine route Kasaragod -> Thiruvananthapuram -->
+          <path id="spine-glow" d="M 422.88,532.5 L 561.53,765.34 L 605.8,811.98 L 710.8,994.16 L 763.63,1176.32 L 868.82,1265.27 L 888.08,1485.92 L 953.5,1666.61 L 1014.34,1869.0 L 1131.76,2004.96"
+                fill="none" stroke="#FFB800" stroke-width="14" stroke-opacity="0.35" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow-amber)" />
+          <path id="spine-line" d="M 422.88,532.5 L 561.53,765.34 L 605.8,811.98 L 710.8,994.16 L 763.63,1176.32 L 868.82,1265.27 L 888.08,1485.92 L 953.5,1666.61 L 1014.34,1869.0 L 1131.76,2004.96"
+                fill="none" stroke="#FFB800" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- City Pins -->
+          <g id="pin-ksd" opacity="0">
+            <circle cx="422.88" cy="532.5" r="14" fill="#FFB800" stroke="#0B0E14" stroke-width="4" />
+            <rect x="448" y="508" width="215" height="44" rx="8" fill="rgba(11,14,20,0.9)" stroke="#FFB800" stroke-width="2" />
+            <text x="555" y="537" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat" font-weight="800" font-size="22" letter-spacing="1.5">KASARAGOD</text>
+          </g>
+
+          <g id="pin-tvm" opacity="0">
+            <circle cx="1131.76" cy="2004.96" r="14" fill="#00E5FF" stroke="#0B0E14" stroke-width="4" />
+            <rect x="690" y="1980" width="415" height="46" rx="8" fill="rgba(11,14,20,0.9)" stroke="#00E5FF" stroke-width="2" />
+            <text x="898" y="2010" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat" font-weight="800" font-size="22" letter-spacing="1.5">THIRUVANANTHAPURAM</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="vignette"></div>
+
+    <div id="hdr" class="header-banner">
+      THE HIDDEN MAP OF<br /><span class="hl">THE KERALA SADYA</span>
+    </div>
+
+    <div id="hud" class="hud-pill">
+      <div class="hud-col">
+        <span class="hud-tag">CORRIDOR</span>
+        <span class="hud-white">KSD → TVM</span>
+      </div>
+      <div class="hud-col">
+        <span class="hud-tag">DISTANCE</span>
+        <span class="hud-val"><span id="km-val">0</span> KM</span>
+      </div>
+      <div class="hud-col">
+        <span class="hud-tag">DISTRICTS</span>
+        <span class="hud-cyan">14</span>
+      </div>
+    </div>
+
+    <div id="badge-hook" class="beat-badge">
+      THE BANANA LEAF CHANGES
+      <span class="sub">വാഴയിലയുടെ മാപ്പ് മാറുന്നു</span>
+    </div>
+
+    <div id="poi-sadya" class="poi-card">
+      <img src="assets/photos/sadya_full.jpg" alt="Traditional Kerala Sadya" />
+      <div class="poi-cap">TRADITIONAL KERALA SADYA</div>
+    </div>
+
+    <div class="esri-credit">IMAGERY: ESRI WORLD IMAGERY</div>
+  </div>
+
+  <script>
+    (function () {
+      // Inject Kerala outline polygon synchronously
+      fetch("assets/maps/kerala_svg_paths.json").catch(() => {});
+      // Embedded path fallback is populated directly via inline coords for deterministic 0ms render
+      const keralaD = "M 401.3,441.5 L 431.7,448.6 L 456.6,472.0 L 494.6,506.0 L 537.1,540.0 L 570.6,593.7 L 605.8,653.4 L 645.2,693.0 L 686.9,721.2 L 732.0,766.3 L 774.9,806.2 L 823.7,833.4 L 855.7,876.1 L 873.5,914.7 L 891.8,959.6 L 943.7,981.6 L 981.1,1021.3 L 1018.8,1054.1 L 1044.1,1096.6 L 1054.5,1149.1 L 1041.0,1194.2 L 1029.8,1244.7 L 1047.5,1294.7 L 1086.1,1341.0 L 1118.4,1376.4 L 1152.9,1404.2 L 1185.7,1452.9 L 1173.4,1513.5 L 1166.9,1574.1 L 1179.9,1638.9 L 1160.2,1688.8 L 1138.0,1744.7 L 1132.4,1796.7 L 1161.2,1847.2 L 1191.0,1898.3 L 1221.4,1951.1 L 1252.9,2006.1 L 1277.6,2064.5 L 1236.2,2095.6 L 1188.0,2067.7 L 1143.9,2024.3 L 1094.0,1964.3 L 1047.0,1903.4 L 1006.5,1841.3 L 966.2,1767.4 L 929.5,1693.1 L 903.0,1614.1 L 890.0,1529.0 L 878.8,1440.9 L 859.0,1360.7 L 827.5,1284.7 L 787.2,1208.8 L 751.6,1129.0 L 722.6,1047.0 L 685.6,966.8 L 635.9,886.9 L 585.8,811.7 L 533.1,729.9 L 478.2,647.5 L 430.9,559.1 L 395.9,472.7 Z";
+      document.getElementById("kerala-outline").setAttribute("d", keralaD);
+
+      const spine = document.getElementById("spine-line");
+      const spineGlow = document.getElementById("spine-glow");
+      const len = spine.getTotalLength();
+      gsap.set([spine, spineGlow], { strokeDasharray: len, strokeDashoffset: len });
+
+      const kmEl = document.getElementById("km-val");
+      const counter = { val: 0 };
+
+      const tl = gsap.timeline({ paused: true });
+
+      // Continuous 3D orbital plunge & glide across Kerala
+      tl.fromTo("#map-stage",
+        { scale: 0.72, y: 120, rotateX: 0 },
+        { scale: 0.92, y: -110, rotateX: 24, duration: 11.0, ease: "power1.inOut" },
+        0
+      );
+
+      // Header & HUD crisp entrance
+      tl.fromTo("#hdr", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+      tl.fromTo("#hud", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.25);
+
+      // Real Sadya photo pop-in during hook thesis (1.5s -> 4.1s)
+      tl.fromTo("#poi-sadya", { opacity: 0, scale: 0.85, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.5)" }, 1.5);
+      tl.to("#poi-sadya", { opacity: 0, scale: 0.92, duration: 0.35, ease: "power2.in" }, 4.0);
+
+      // Kasaragod -> TVM route trace on exact VO cue (4.30s)
+      tl.to("#pin-ksd", { opacity: 1, duration: 0.3, ease: "power2.out" }, 4.2);
+      tl.to([spine, spineGlow], { strokeDashoffset: 0, duration: 3.6, ease: "power2.inOut" }, 4.3);
+      tl.to(counter, {
+        val: 588, duration: 3.6, ease: "power2.inOut",
+        onUpdate: function () { kmEl.textContent = Math.round(counter.val); }
+      }, 4.3);
+      tl.to("#pin-tvm", { opacity: 1, duration: 0.35, ease: "power2.out" }, 7.6);
+
+      // Payoff badge on "വാഴയിലയുടെ മാപ്പ് തന്നെ മാറുന്നുണ്ട്" (8.25s)
+      tl.fromTo("#badge-hook",
+        { opacity: 0, scale: 0.88, y: 20 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.5)" },
+        8.25
+      );
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-hook"] = tl;
+    })();
+  </script>
+</template>
